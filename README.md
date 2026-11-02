@@ -7,21 +7,22 @@ Dev-13 runs in 61 arms of 29 models (26 open-weight models on a Mac mini or a 12
 out. Only metrics are published here; the ground truth and the papers are not.
 
 The page has two separate sections. **Dev-13** scores all 13 development papers. **Villain-6** scores six of them, the
-villain papers, on their own. The two are never pooled. Value-aware F1 is the headline metric in both.
+villain papers, on their own. The two are never pooled. Value-aware F1 is the headline metric in both. Figures and
+fans show each section's 20 models with the highest value-aware F1; the CSVs list every arm.
 
 ## Dev-13: all 13 development papers
 
-![Fan: value-aware F1, Dev-13](figures/fan_dev13_value_aware_f1.svg)
+![Fan: value-aware F1, Dev-13, top 20 models](figures/fan_dev13_value_aware_f1_top20.svg)
 
-Other Dev-13 fans: [row F1](figures/fan_dev13_row_f1.svg) · [UTS MAPE](figures/fan_dev13_uts_mape.svg) ·
-[false-fill](figures/fan_dev13_false_fill.svg)
+Other Dev-13 fans: [row F1](figures/fan_dev13_row_f1_top20.svg) · [UTS MAPE](figures/fan_dev13_uts_mape_top20.svg) ·
+[false-fill](figures/fan_dev13_false_fill_top20.svg)
 
 ### Findings
 
 1. **A desktop model leads on value-aware F1.** Qwen3.8-27B reaches 95.7% value-aware F1 and 96.1 ± 0.6% row F1 on a Mac mini. New this round, Holo4-35B-A3B reaches 93.1% at 1.7 min per run (Fig. 1).
 2. **Claude makes the fewest value errors and rarely fills blanks.** Its six agentic arms have UTS MAPE 0.33–1.13% and false-fill 0.0–3.7%; the five open-weight arms with the highest value-aware F1 fill 14–20% of blank cells. Ranking by value-aware F1 instead of row F1 moves Qwen3VL-30B-A3B from #2 to #15 and Claude Opus 5 (naive) from #12 to #5.
-3. **The engineered prompt wins 18 of 24 pairs; at matched accuracy it helps every open-weight model and hurts every Claude model.** In the 88.5–91.5% band of two-prompt mean row F1, the 7 open-weight models gain +4.6 to +9.2 points and the 3 Claude models lose (−3.1 to −1.8). Value-aware F1 gives the same sign in 23 of 24 pairs. The link to accuracy is weak: Spearman ρ = −0.37 (p = 0.08) against the two-prompt mean F1. Against naive F1 it reads −0.66, but that is inflated because the difference contains the naive score (Fig. 2).
-4. **Six villain papers carry the differences.** The 15 strongest models average 99.0% row F1 on the other seven papers and 80.8% on the villain papers, where single scores range from 14 to 100% (Fig. 3). The Villain-6 section scores these papers on their own.
+3. **The engineered prompt wins 18 of 24 pairs; at matched accuracy it helps every open-weight model and hurts every Claude model.** In the 88.5–91.5% band of two-prompt mean row F1, the 7 open-weight models gain +4.6 to +9.2 points and the 3 Claude models lose (−3.1 to −1.8). Value-aware F1 gives the same sign in 23 of 24 pairs. The link to accuracy is weak: Spearman ρ = −0.37 (p = 0.08) against the two-prompt mean F1. Against naive F1 it reads −0.66, but that is inflated because the difference contains the naive score (Fig. 2 shows the 16 pairs among the top 20 models).
+4. **Six villain papers carry the differences.** The top 20 models average 98.7% row F1 on the other seven papers and 81.7% on the villain papers, where single scores range from 14 to 100% (Fig. 3). The Villain-6 section scores these papers on their own.
 5. **Mixture-of-experts models are fast.** On the Mac they reach 92–94% row F1 at 1–5 min per run; the dense Qwen3.8-27B and Gemma4-31B need about 15. Holo4-35B-A3B runs 2.6× faster than its Qwen3.6-35B-A3B base and scores higher under both prompts (94.1 vs 91.7 engineered, 88.0 vs 84.6 naive) (Fig. 4).
 
 ### Figures
@@ -88,11 +89,9 @@ The six dev papers that separate the models. Every number in this section comes 
 six-paper subsets of the Dev-13 sweeps, pooled with dedicated six-paper sweeps where they exist. An arm is ranked only
 with runs on all six.
 
-![Fan: value-aware F1, Villain-6](figures/fan_villain6_value_aware_f1.svg)
+![Fan: value-aware F1, Villain-6, top 20 models](figures/fan_villain6_value_aware_f1_top20.svg)
 
-![Fan: value-aware F1, Villain-6, top 15 models](figures/fan_villain6_value_aware_f1_top15.svg)
-
-Other Villain-6 fan: [row F1](figures/fan_villain6_row_f1.svg)
+Other Villain-6 fan: [row F1](figures/fan_villain6_row_f1_top20.svg)
 
 ### Findings
 
