@@ -1,0 +1,725 @@
+model,prompt,cid,row_f1,runs
+Agents-A1-35B,eng,CF-P01,65.07,3
+Agents-A1-35B,eng,CF-P02,100,3
+Agents-A1-35B,eng,CF-P04,100,3
+Agents-A1-35B,eng,CF-P05,100,3
+Agents-A1-35B,eng,CF-P10,100,3
+Agents-A1-35B,eng,CF-P11,100,3
+Agents-A1-35B,eng,CF-P13,19.3,3
+Agents-A1-35B,eng,CF-P14,31.57,3
+Agents-A1-35B,eng,CF-P15,77.77,3
+Agents-A1-35B,eng,CF-P18,44.47,3
+Agents-A1-35B,eng,CF-P19,88.9,3
+Agents-A1-35B,eng,CF-P20,83.33,3
+Agents-A1-35B,eng,CF-P24,50.53,3
+Agents-A1-35B,naive,CF-P01,94.7,3
+Agents-A1-35B,naive,CF-P02,100,3
+Agents-A1-35B,naive,CF-P04,100,3
+Agents-A1-35B,naive,CF-P05,100,3
+Agents-A1-35B,naive,CF-P10,83.33,3
+Agents-A1-35B,naive,CF-P11,15.73,3
+Agents-A1-35B,naive,CF-P13,47.07,3
+Agents-A1-35B,naive,CF-P14,64.9,3
+Agents-A1-35B,naive,CF-P15,100,3
+Agents-A1-35B,naive,CF-P18,100,3
+Agents-A1-35B,naive,CF-P19,90.03,3
+Agents-A1-35B,naive,CF-P20,100,3
+Agents-A1-35B,naive,CF-P24,33.33,3
+Claude Fable 5,eng,CF-P01,100,3
+Claude Fable 5,eng,CF-P02,100,3
+Claude Fable 5,eng,CF-P04,100,3
+Claude Fable 5,eng,CF-P05,100,3
+Claude Fable 5,eng,CF-P10,100,3
+Claude Fable 5,eng,CF-P11,48.37,3
+Claude Fable 5,eng,CF-P13,51.2,3
+Claude Fable 5,eng,CF-P14,94.7,3
+Claude Fable 5,eng,CF-P15,100,3
+Claude Fable 5,eng,CF-P18,100,3
+Claude Fable 5,eng,CF-P19,88.9,3
+Claude Fable 5,eng,CF-P20,100,3
+Claude Fable 5,eng,CF-P24,66.7,3
+Claude Fable 5,naive,CF-P01,100,3
+Claude Fable 5,naive,CF-P02,100,3
+Claude Fable 5,naive,CF-P04,100,3
+Claude Fable 5,naive,CF-P05,100,3
+Claude Fable 5,naive,CF-P10,100,3
+Claude Fable 5,naive,CF-P11,49.77,3
+Claude Fable 5,naive,CF-P13,66.93,3
+Claude Fable 5,naive,CF-P14,100,3
+Claude Fable 5,naive,CF-P15,100,3
+Claude Fable 5,naive,CF-P18,100,3
+Claude Fable 5,naive,CF-P19,96,3
+Claude Fable 5,naive,CF-P20,100,3
+Claude Fable 5,naive,CF-P24,68.17,3
+Claude Opus 4.8,eng,CF-P01,100,3
+Claude Opus 4.8,eng,CF-P02,100,3
+Claude Opus 4.8,eng,CF-P04,100,3
+Claude Opus 4.8,eng,CF-P05,100,3
+Claude Opus 4.8,eng,CF-P10,100,3
+Claude Opus 4.8,eng,CF-P11,50.7,3
+Claude Opus 4.8,eng,CF-P13,57.8,3
+Claude Opus 4.8,eng,CF-P14,94.7,3
+Claude Opus 4.8,eng,CF-P15,100,3
+Claude Opus 4.8,eng,CF-P18,100,3
+Claude Opus 4.8,eng,CF-P19,88.9,3
+Claude Opus 4.8,eng,CF-P20,100,3
+Claude Opus 4.8,eng,CF-P24,55.57,3
+Claude Opus 4.8,naive,CF-P01,100,3
+Claude Opus 4.8,naive,CF-P02,100,3
+Claude Opus 4.8,naive,CF-P04,100,3
+Claude Opus 4.8,naive,CF-P05,100,3
+Claude Opus 4.8,naive,CF-P10,100,3
+Claude Opus 4.8,naive,CF-P11,48.97,3
+Claude Opus 4.8,naive,CF-P13,69.83,3
+Claude Opus 4.8,naive,CF-P14,100,3
+Claude Opus 4.8,naive,CF-P15,100,3
+Claude Opus 4.8,naive,CF-P18,100,3
+Claude Opus 4.8,naive,CF-P19,96,3
+Claude Opus 4.8,naive,CF-P20,100,3
+Claude Opus 4.8,naive,CF-P24,56.3,3
+Claude Opus 5,eng,CF-P01,100,3
+Claude Opus 5,eng,CF-P02,100,3
+Claude Opus 5,eng,CF-P04,100,3
+Claude Opus 5,eng,CF-P05,100,3
+Claude Opus 5,eng,CF-P10,100,3
+Claude Opus 5,eng,CF-P11,50.7,3
+Claude Opus 5,eng,CF-P13,57.67,3
+Claude Opus 5,eng,CF-P14,94.7,3
+Claude Opus 5,eng,CF-P15,100,3
+Claude Opus 5,eng,CF-P18,100,3
+Claude Opus 5,eng,CF-P19,88.9,3
+Claude Opus 5,eng,CF-P20,100,3
+Claude Opus 5,eng,CF-P24,55.57,3
+Claude Opus 5,naive,CF-P01,100,3
+Claude Opus 5,naive,CF-P02,100,3
+Claude Opus 5,naive,CF-P04,100,3
+Claude Opus 5,naive,CF-P05,100,3
+Claude Opus 5,naive,CF-P10,100,3
+Claude Opus 5,naive,CF-P11,50.7,3
+Claude Opus 5,naive,CF-P13,73.27,3
+Claude Opus 5,naive,CF-P14,100,3
+Claude Opus 5,naive,CF-P15,100,3
+Claude Opus 5,naive,CF-P18,100,3
+Claude Opus 5,naive,CF-P19,96,3
+Claude Opus 5,naive,CF-P20,100,3
+Claude Opus 5,naive,CF-P24,68.17,3
+GLM-4.6V-Flash,eng,CF-P01,98.82,9
+GLM-4.6V-Flash,eng,CF-P02,100,9
+GLM-4.6V-Flash,eng,CF-P04,100,9
+GLM-4.6V-Flash,eng,CF-P05,99.68,9
+GLM-4.6V-Flash,eng,CF-P10,94.44,9
+GLM-4.6V-Flash,eng,CF-P11,73.18,9
+GLM-4.6V-Flash,eng,CF-P13,37.52,9
+GLM-4.6V-Flash,eng,CF-P14,96.53,9
+GLM-4.6V-Flash,eng,CF-P15,100,9
+GLM-4.6V-Flash,eng,CF-P18,70.38,9
+GLM-4.6V-Flash,eng,CF-P19,90.03,9
+GLM-4.6V-Flash,eng,CF-P20,100,9
+GLM-4.6V-Flash,eng,CF-P24,29.52,9
+GLM-4.6V-Flash,naive,CF-P01,94.7,3
+GLM-4.6V-Flash,naive,CF-P02,100,3
+GLM-4.6V-Flash,naive,CF-P04,83.33,3
+GLM-4.6V-Flash,naive,CF-P05,100,3
+GLM-4.6V-Flash,naive,CF-P10,58.33,3
+GLM-4.6V-Flash,naive,CF-P11,23,3
+GLM-4.6V-Flash,naive,CF-P13,31.23,3
+GLM-4.6V-Flash,naive,CF-P14,86.3,3
+GLM-4.6V-Flash,naive,CF-P15,100,3
+GLM-4.6V-Flash,naive,CF-P18,0,3
+GLM-4.6V-Flash,naive,CF-P19,93.53,3
+GLM-4.6V-Flash,naive,CF-P20,100,3
+GLM-4.6V-Flash,naive,CF-P24,7.067,3
+Gemma3-4B (LM Studio),eng,CF-P01,31.32,6
+Gemma3-4B (LM Studio),eng,CF-P02,16.67,6
+Gemma3-4B (LM Studio),eng,CF-P04,51.12,6
+Gemma3-4B (LM Studio),eng,CF-P05,13.65,6
+Gemma3-4B (LM Studio),eng,CF-P10,61.13,6
+Gemma3-4B (LM Studio),eng,CF-P11,16.5,6
+Gemma3-4B (LM Studio),eng,CF-P13,7.917,6
+Gemma3-4B (LM Studio),eng,CF-P14,23.25,6
+Gemma3-4B (LM Studio),eng,CF-P15,70.63,6
+Gemma3-4B (LM Studio),eng,CF-P18,35.82,6
+Gemma3-4B (LM Studio),eng,CF-P19,34.82,6
+Gemma3-4B (LM Studio),eng,CF-P20,33.33,6
+Gemma3-4B (LM Studio),eng,CF-P24,9.5,6
+Gemma3-4B (LM Studio),naive,CF-P01,94.7,3
+Gemma3-4B (LM Studio),naive,CF-P02,100,3
+Gemma3-4B (LM Studio),naive,CF-P04,15.6,3
+Gemma3-4B (LM Studio),naive,CF-P05,80,3
+Gemma3-4B (LM Studio),naive,CF-P10,11.8,3
+Gemma3-4B (LM Studio),naive,CF-P11,77.07,3
+Gemma3-4B (LM Studio),naive,CF-P13,62.5,3
+Gemma3-4B (LM Studio),naive,CF-P14,54.57,3
+Gemma3-4B (LM Studio),naive,CF-P15,100,3
+Gemma3-4B (LM Studio),naive,CF-P18,24.13,3
+Gemma3-4B (LM Studio),naive,CF-P19,58.97,3
+Gemma3-4B (LM Studio),naive,CF-P20,100,3
+Gemma3-4B (LM Studio),naive,CF-P24,76.93,3
+Gemma4-12B QAT,eng,CF-P01,100,9
+Gemma4-12B QAT,eng,CF-P02,100,9
+Gemma4-12B QAT,eng,CF-P04,100,9
+Gemma4-12B QAT,eng,CF-P05,100,9
+Gemma4-12B QAT,eng,CF-P10,100,9
+Gemma4-12B QAT,eng,CF-P11,88.89,9
+Gemma4-12B QAT,eng,CF-P13,62.67,9
+Gemma4-12B QAT,eng,CF-P14,91.67,9
+Gemma4-12B QAT,eng,CF-P15,100,9
+Gemma4-12B QAT,eng,CF-P18,88.9,9
+Gemma4-12B QAT,eng,CF-P19,90.07,9
+Gemma4-12B QAT,eng,CF-P20,100,9
+Gemma4-12B QAT,eng,CF-P24,59.29,9
+Gemma4-12B QAT,naive,CF-P01,100,3
+Gemma4-12B QAT,naive,CF-P02,100,3
+Gemma4-12B QAT,naive,CF-P04,100,3
+Gemma4-12B QAT,naive,CF-P05,100,3
+Gemma4-12B QAT,naive,CF-P10,100,3
+Gemma4-12B QAT,naive,CF-P11,40.83,3
+Gemma4-12B QAT,naive,CF-P13,72.67,3
+Gemma4-12B QAT,naive,CF-P14,90.47,3
+Gemma4-12B QAT,naive,CF-P15,100,3
+Gemma4-12B QAT,naive,CF-P18,71.13,3
+Gemma4-12B QAT,naive,CF-P19,88.9,3
+Gemma4-12B QAT,naive,CF-P20,100,3
+Gemma4-12B QAT,naive,CF-P24,43.8,3
+Gemma4-26B-A4B,eng,CF-P01,100,9
+Gemma4-26B-A4B,eng,CF-P02,100,9
+Gemma4-26B-A4B,eng,CF-P04,100,9
+Gemma4-26B-A4B,eng,CF-P05,100,9
+Gemma4-26B-A4B,eng,CF-P10,100,9
+Gemma4-26B-A4B,eng,CF-P11,100,9
+Gemma4-26B-A4B,eng,CF-P13,58.51,9
+Gemma4-26B-A4B,eng,CF-P14,97.64,9
+Gemma4-26B-A4B,eng,CF-P15,100,9
+Gemma4-26B-A4B,eng,CF-P18,92.6,9
+Gemma4-26B-A4B,eng,CF-P19,89.69,9
+Gemma4-26B-A4B,eng,CF-P20,100,9
+Gemma4-26B-A4B,eng,CF-P24,64.84,9
+Gemma4-26B-A4B,naive,CF-P01,100,3
+Gemma4-26B-A4B,naive,CF-P02,100,3
+Gemma4-26B-A4B,naive,CF-P04,100,3
+Gemma4-26B-A4B,naive,CF-P05,100,3
+Gemma4-26B-A4B,naive,CF-P10,100,3
+Gemma4-26B-A4B,naive,CF-P11,33.77,3
+Gemma4-26B-A4B,naive,CF-P13,88.23,3
+Gemma4-26B-A4B,naive,CF-P14,66.67,3
+Gemma4-26B-A4B,naive,CF-P15,100,3
+Gemma4-26B-A4B,naive,CF-P18,93.33,3
+Gemma4-26B-A4B,naive,CF-P19,88.9,3
+Gemma4-26B-A4B,naive,CF-P20,100,3
+Gemma4-26B-A4B,naive,CF-P24,50,3
+Gemma4-31B,eng,CF-P01,100,3
+Gemma4-31B,eng,CF-P02,100,3
+Gemma4-31B,eng,CF-P04,100,3
+Gemma4-31B,eng,CF-P05,100,3
+Gemma4-31B,eng,CF-P10,100,3
+Gemma4-31B,eng,CF-P11,95.87,3
+Gemma4-31B,eng,CF-P13,62.97,3
+Gemma4-31B,eng,CF-P14,100,3
+Gemma4-31B,eng,CF-P15,100,3
+Gemma4-31B,eng,CF-P18,100,3
+Gemma4-31B,eng,CF-P19,91.27,3
+Gemma4-31B,eng,CF-P20,100,3
+Gemma4-31B,eng,CF-P24,66.7,3
+Gemma4-31B,naive,CF-P01,100,3
+Gemma4-31B,naive,CF-P02,100,3
+Gemma4-31B,naive,CF-P04,100,3
+Gemma4-31B,naive,CF-P05,100,3
+Gemma4-31B,naive,CF-P10,100,3
+Gemma4-31B,naive,CF-P11,54.73,3
+Gemma4-31B,naive,CF-P13,75.67,3
+Gemma4-31B,naive,CF-P14,60.17,3
+Gemma4-31B,naive,CF-P15,100,3
+Gemma4-31B,naive,CF-P18,86.67,3
+Gemma4-31B,naive,CF-P19,91.17,3
+Gemma4-31B,naive,CF-P20,100,3
+Gemma4-31B,naive,CF-P24,33.33,3
+Gemma4-E4B,eng,CF-P01,98.29,9
+Gemma4-E4B,eng,CF-P02,77.78,9
+Gemma4-E4B,eng,CF-P04,100,9
+Gemma4-E4B,eng,CF-P05,99.68,9
+Gemma4-E4B,eng,CF-P10,100,9
+Gemma4-E4B,eng,CF-P11,71.58,9
+Gemma4-E4B,eng,CF-P13,53.47,9
+Gemma4-E4B,eng,CF-P14,67.58,9
+Gemma4-E4B,eng,CF-P15,100,9
+Gemma4-E4B,eng,CF-P18,92.6,9
+Gemma4-E4B,eng,CF-P19,88.57,9
+Gemma4-E4B,eng,CF-P20,85.56,9
+Gemma4-E4B,eng,CF-P24,31.12,9
+Gemma4-E4B,naive,CF-P01,76.08,9
+Gemma4-E4B,naive,CF-P02,100,9
+Gemma4-E4B,naive,CF-P04,100,9
+Gemma4-E4B,naive,CF-P05,100,9
+Gemma4-E4B,naive,CF-P10,66.67,9
+Gemma4-E4B,naive,CF-P11,9.8,9
+Gemma4-E4B,naive,CF-P13,38.72,9
+Gemma4-E4B,naive,CF-P14,52.53,9
+Gemma4-E4B,naive,CF-P15,100,9
+Gemma4-E4B,naive,CF-P18,0,9
+Gemma4-E4B,naive,CF-P19,88.98,9
+Gemma4-E4B,naive,CF-P20,100,9
+Gemma4-E4B,naive,CF-P24,5.889,9
+Holo4-35B-A3B,eng,CF-P01,96.47,3
+Holo4-35B-A3B,eng,CF-P02,100,3
+Holo4-35B-A3B,eng,CF-P04,100,3
+Holo4-35B-A3B,eng,CF-P05,100,3
+Holo4-35B-A3B,eng,CF-P10,100,3
+Holo4-35B-A3B,eng,CF-P11,100,3
+Holo4-35B-A3B,eng,CF-P13,75.67,3
+Holo4-35B-A3B,eng,CF-P14,100,1
+Holo4-35B-A3B,eng,CF-P15,100,3
+Holo4-35B-A3B,eng,CF-P18,100,3
+Holo4-35B-A3B,eng,CF-P19,88.9,3
+Holo4-35B-A3B,eng,CF-P20,100,3
+Holo4-35B-A3B,eng,CF-P24,66.7,3
+Holo4-35B-A3B,naive,CF-P01,94.7,3
+Holo4-35B-A3B,naive,CF-P02,100,3
+Holo4-35B-A3B,naive,CF-P04,83.33,3
+Holo4-35B-A3B,naive,CF-P05,100,3
+Holo4-35B-A3B,naive,CF-P10,100,3
+Holo4-35B-A3B,naive,CF-P11,52.07,3
+Holo4-35B-A3B,naive,CF-P13,41.63,3
+Holo4-35B-A3B,naive,CF-P14,80,1
+Holo4-35B-A3B,naive,CF-P15,100,3
+Holo4-35B-A3B,naive,CF-P18,93.33,3
+Holo4-35B-A3B,naive,CF-P19,93.53,3
+Holo4-35B-A3B,naive,CF-P20,100,3
+Holo4-35B-A3B,naive,CF-P24,100,3
+InSight-doc-8B,eng,CF-P01,100,2
+InSight-doc-8B,eng,CF-P02,100,3
+InSight-doc-8B,eng,CF-P04,100,3
+InSight-doc-8B,eng,CF-P05,100,2
+InSight-doc-8B,eng,CF-P10,100,2
+InSight-doc-8B,eng,CF-P14,0,2
+InSight-doc-8B,eng,CF-P15,100,1
+InSight-doc-8B,eng,CF-P19,46.15,2
+InSight-doc-8B,eng,CF-P20,100,3
+InSight-doc-8B,eng,CF-P24,0,1
+InSight-doc-8B,naive,CF-P01,55.37,3
+InSight-doc-8B,naive,CF-P02,100,2
+InSight-doc-8B,naive,CF-P04,66.67,3
+InSight-doc-8B,naive,CF-P10,25,2
+InSight-doc-8B,naive,CF-P11,0,1
+InSight-doc-8B,naive,CF-P15,100,3
+InSight-doc-8B,naive,CF-P18,0,1
+InSight-doc-8B,naive,CF-P20,88.9,1
+InSight-doc-8B,naive,CF-P24,0,1
+InternVL3.5-30B-A3B,eng,CF-P01,0,3
+InternVL3.5-30B-A3B,eng,CF-P02,100,3
+InternVL3.5-30B-A3B,eng,CF-P04,100,3
+InternVL3.5-30B-A3B,eng,CF-P05,0,3
+InternVL3.5-30B-A3B,eng,CF-P10,100,3
+InternVL3.5-30B-A3B,eng,CF-P11,100,1
+InternVL3.5-30B-A3B,eng,CF-P13,17.77,3
+InternVL3.5-30B-A3B,eng,CF-P14,23.8,3
+InternVL3.5-30B-A3B,eng,CF-P15,77.77,3
+InternVL3.5-30B-A3B,eng,CF-P18,93.33,3
+InternVL3.5-30B-A3B,eng,CF-P19,88.9,3
+InternVL3.5-30B-A3B,eng,CF-P20,100,3
+InternVL3.5-30B-A3B,eng,CF-P24,33.3,1
+InternVL3.5-30B-A3B,naive,CF-P02,100,3
+InternVL3.5-30B-A3B,naive,CF-P04,33.33,3
+InternVL3.5-30B-A3B,naive,CF-P05,85.7,1
+InternVL3.5-30B-A3B,naive,CF-P10,44.47,3
+InternVL3.5-30B-A3B,naive,CF-P11,32.95,2
+InternVL3.5-30B-A3B,naive,CF-P13,58.8,1
+InternVL3.5-30B-A3B,naive,CF-P14,35.7,2
+InternVL3.5-30B-A3B,naive,CF-P18,0,1
+InternVL3.5-30B-A3B,naive,CF-P19,52.33,3
+InternVL3.5-30B-A3B,naive,CF-P20,0,1
+MiniCPM-V4.6,eng,CF-P01,35.7,3
+MiniCPM-V4.6,eng,CF-P02,29.53,3
+MiniCPM-V4.6,eng,CF-P04,68.9,3
+MiniCPM-V4.6,eng,CF-P05,6.667,3
+MiniCPM-V4.6,eng,CF-P10,54.07,3
+MiniCPM-V4.6,eng,CF-P11,40.33,3
+MiniCPM-V4.6,eng,CF-P13,9.533,3
+MiniCPM-V4.6,eng,CF-P14,52.6,3
+MiniCPM-V4.6,eng,CF-P15,66.7,2
+MiniCPM-V4.6,eng,CF-P18,27.77,3
+MiniCPM-V4.6,eng,CF-P19,14.67,3
+MiniCPM-V4.6,eng,CF-P20,26.67,3
+MiniCPM-V4.6,eng,CF-P24,27.23,3
+MiniCPM-V4.6,naive,CF-P01,0,3
+MiniCPM-V4.6,naive,CF-P02,0,3
+MiniCPM-V4.6,naive,CF-P04,0,3
+MiniCPM-V4.6,naive,CF-P05,3.5,3
+MiniCPM-V4.6,naive,CF-P10,69.03,3
+MiniCPM-V4.6,naive,CF-P11,0,3
+MiniCPM-V4.6,naive,CF-P13,4.767,3
+MiniCPM-V4.6,naive,CF-P14,6.667,3
+MiniCPM-V4.6,naive,CF-P15,0,3
+MiniCPM-V4.6,naive,CF-P18,0,3
+MiniCPM-V4.6,naive,CF-P19,0,3
+MiniCPM-V4.6,naive,CF-P20,52.37,3
+MiniCPM-V4.6,naive,CF-P24,13.43,3
+MiniCPM-V4.7-35B-A3B,eng,CF-P01,94.7,3
+MiniCPM-V4.7-35B-A3B,eng,CF-P02,100,3
+MiniCPM-V4.7-35B-A3B,eng,CF-P04,100,3
+MiniCPM-V4.7-35B-A3B,eng,CF-P05,100,3
+MiniCPM-V4.7-35B-A3B,eng,CF-P10,100,3
+MiniCPM-V4.7-35B-A3B,eng,CF-P11,100,3
+MiniCPM-V4.7-35B-A3B,eng,CF-P13,58.7,3
+MiniCPM-V4.7-35B-A3B,eng,CF-P14,100,3
+MiniCPM-V4.7-35B-A3B,eng,CF-P15,100,3
+MiniCPM-V4.7-35B-A3B,eng,CF-P18,100,3
+MiniCPM-V4.7-35B-A3B,eng,CF-P19,88.9,3
+MiniCPM-V4.7-35B-A3B,eng,CF-P20,100,3
+MiniCPM-V4.7-35B-A3B,eng,CF-P24,55.57,3
+MiniCPM-V4.7-35B-A3B,naive,CF-P01,94.7,3
+MiniCPM-V4.7-35B-A3B,naive,CF-P02,100,3
+MiniCPM-V4.7-35B-A3B,naive,CF-P04,100,3
+MiniCPM-V4.7-35B-A3B,naive,CF-P05,100,3
+MiniCPM-V4.7-35B-A3B,naive,CF-P10,100,3
+MiniCPM-V4.7-35B-A3B,naive,CF-P11,32.93,3
+MiniCPM-V4.7-35B-A3B,naive,CF-P13,89.67,3
+MiniCPM-V4.7-35B-A3B,naive,CF-P14,92.3,3
+MiniCPM-V4.7-35B-A3B,naive,CF-P15,100,3
+MiniCPM-V4.7-35B-A3B,naive,CF-P18,100,3
+MiniCPM-V4.7-35B-A3B,naive,CF-P19,79.03,3
+MiniCPM-V4.7-35B-A3B,naive,CF-P20,100,3
+MiniCPM-V4.7-35B-A3B,naive,CF-P24,50,3
+Ministral-3-8B,eng,CF-P01,94.7,9
+Ministral-3-8B,eng,CF-P02,83.33,9
+Ministral-3-8B,eng,CF-P04,88.89,9
+Ministral-3-8B,eng,CF-P05,100,9
+Ministral-3-8B,eng,CF-P10,100,9
+Ministral-3-8B,eng,CF-P11,96.39,9
+Ministral-3-8B,eng,CF-P13,51.13,6
+Ministral-3-8B,eng,CF-P14,32.72,9
+Ministral-3-8B,eng,CF-P15,100,9
+Ministral-3-8B,eng,CF-P18,71.87,9
+Ministral-3-8B,eng,CF-P19,94.39,9
+Ministral-3-8B,eng,CF-P20,100,8
+Ministral-3-8B,eng,CF-P24,92.02,9
+Ministral-3-8B,naive,CF-P01,94.7,3
+Ministral-3-8B,naive,CF-P02,100,3
+Ministral-3-8B,naive,CF-P04,100,3
+Ministral-3-8B,naive,CF-P05,100,3
+Ministral-3-8B,naive,CF-P10,100,3
+Ministral-3-8B,naive,CF-P11,88.8,3
+Ministral-3-8B,naive,CF-P13,90,3
+Ministral-3-8B,naive,CF-P14,61.9,3
+Ministral-3-8B,naive,CF-P15,100,3
+Ministral-3-8B,naive,CF-P18,86.67,3
+Ministral-3-8B,naive,CF-P19,61.5,3
+Ministral-3-8B,naive,CF-P20,100,3
+Ministral-3-8B,naive,CF-P24,58.1,3
+Muse Glimmer 30B,eng,CF-P01,100,3
+Muse Glimmer 30B,eng,CF-P02,100,3
+Muse Glimmer 30B,eng,CF-P04,100,3
+Muse Glimmer 30B,eng,CF-P05,100,3
+Muse Glimmer 30B,eng,CF-P10,100,3
+Muse Glimmer 30B,eng,CF-P11,100,3
+Muse Glimmer 30B,eng,CF-P13,66.5,3
+Muse Glimmer 30B,eng,CF-P14,86.93,3
+Muse Glimmer 30B,eng,CF-P15,33.3,3
+Muse Glimmer 30B,eng,CF-P18,66.7,3
+Muse Glimmer 30B,eng,CF-P19,75.57,3
+Muse Glimmer 30B,eng,CF-P20,100,3
+Muse Glimmer 30B,eng,CF-P24,66.7,3
+Muse Glimmer 30B,naive,CF-P01,63.13,3
+Muse Glimmer 30B,naive,CF-P02,66.67,3
+Muse Glimmer 30B,naive,CF-P04,33.33,3
+Muse Glimmer 30B,naive,CF-P05,33.33,3
+Muse Glimmer 30B,naive,CF-P10,50,3
+Muse Glimmer 30B,naive,CF-P11,34.93,3
+Muse Glimmer 30B,naive,CF-P13,0,3
+Muse Glimmer 30B,naive,CF-P14,96.47,3
+Muse Glimmer 30B,naive,CF-P15,100,3
+Muse Glimmer 30B,naive,CF-P18,100,3
+Muse Glimmer 30B,naive,CF-P19,92.3,3
+Muse Glimmer 30B,naive,CF-P20,100,3
+Muse Glimmer 30B,naive,CF-P24,33.33,3
+Nemotron-3.5-Bolt-E4B,eng,CF-P01,98.4,3
+Nemotron-3.5-Bolt-E4B,eng,CF-P02,76.67,3
+Nemotron-3.5-Bolt-E4B,eng,CF-P04,100,3
+Nemotron-3.5-Bolt-E4B,eng,CF-P05,98.03,3
+Nemotron-3.5-Bolt-E4B,eng,CF-P10,33.33,3
+Nemotron-3.5-Bolt-E4B,eng,CF-P11,100,3
+Nemotron-3.5-Bolt-E4B,eng,CF-P14,71.4,1
+Nemotron-3.5-Bolt-E4B,eng,CF-P15,100,3
+Nemotron-3.5-Bolt-E4B,eng,CF-P18,77.8,3
+Nemotron-3.5-Bolt-E4B,eng,CF-P19,69.77,3
+Nemotron-3.5-Bolt-E4B,eng,CF-P20,100,3
+Nemotron-3.5-Bolt-E4B,eng,CF-P24,70.37,3
+Nemotron-3.5-Bolt-E4B,naive,CF-P01,100,3
+Nemotron-3.5-Bolt-E4B,naive,CF-P02,100,3
+Nemotron-3.5-Bolt-E4B,naive,CF-P04,100,3
+Nemotron-3.5-Bolt-E4B,naive,CF-P05,100,3
+Nemotron-3.5-Bolt-E4B,naive,CF-P10,83.33,3
+Nemotron-3.5-Bolt-E4B,naive,CF-P11,10.37,3
+Nemotron-3.5-Bolt-E4B,naive,CF-P13,38.87,3
+Nemotron-3.5-Bolt-E4B,naive,CF-P14,51.1,3
+Nemotron-3.5-Bolt-E4B,naive,CF-P15,100,3
+Nemotron-3.5-Bolt-E4B,naive,CF-P18,0,3
+Nemotron-3.5-Bolt-E4B,naive,CF-P19,94.77,3
+Nemotron-3.5-Bolt-E4B,naive,CF-P20,100,3
+Nemotron-3.5-Bolt-E4B,naive,CF-P24,3.033,3
+Nemotron-Omni-30B-A3B,eng,CF-P01,94.7,3
+Nemotron-Omni-30B-A3B,eng,CF-P02,86.67,3
+Nemotron-Omni-30B-A3B,eng,CF-P04,100,3
+Nemotron-Omni-30B-A3B,eng,CF-P05,96.67,3
+Nemotron-Omni-30B-A3B,eng,CF-P10,100,3
+Nemotron-Omni-30B-A3B,eng,CF-P11,29.27,3
+Nemotron-Omni-30B-A3B,eng,CF-P13,53.33,3
+Nemotron-Omni-30B-A3B,eng,CF-P14,71.83,3
+Nemotron-Omni-30B-A3B,eng,CF-P15,77.77,3
+Nemotron-Omni-30B-A3B,eng,CF-P18,67.93,3
+Nemotron-Omni-30B-A3B,eng,CF-P19,42.23,3
+Nemotron-Omni-30B-A3B,eng,CF-P20,61.1,3
+Nemotron-Omni-30B-A3B,eng,CF-P24,57.37,3
+Nemotron-Omni-30B-A3B,naive,CF-P01,94.7,3
+Nemotron-Omni-30B-A3B,naive,CF-P02,100,3
+Nemotron-Omni-30B-A3B,naive,CF-P04,100,3
+Nemotron-Omni-30B-A3B,naive,CF-P05,90.77,3
+Nemotron-Omni-30B-A3B,naive,CF-P10,83.33,3
+Nemotron-Omni-30B-A3B,naive,CF-P11,23.33,3
+Nemotron-Omni-30B-A3B,naive,CF-P13,30.8,3
+Nemotron-Omni-30B-A3B,naive,CF-P14,55.87,3
+Nemotron-Omni-30B-A3B,naive,CF-P15,100,3
+Nemotron-Omni-30B-A3B,naive,CF-P18,22.23,3
+Nemotron-Omni-30B-A3B,naive,CF-P19,72.17,3
+Nemotron-Omni-30B-A3B,naive,CF-P20,100,3
+Nemotron-Omni-30B-A3B,naive,CF-P24,22.2,3
+Qianfan-OCR,eng,CF-P01,31.57,3
+Qianfan-OCR,eng,CF-P02,83.33,3
+Qianfan-OCR,eng,CF-P04,100,3
+Qianfan-OCR,eng,CF-P05,50,2
+Qianfan-OCR,eng,CF-P10,72.23,3
+Qianfan-OCR,eng,CF-P11,7.4,3
+Qianfan-OCR,eng,CF-P13,19.87,3
+Qianfan-OCR,eng,CF-P14,38.55,2
+Qianfan-OCR,eng,CF-P15,33.3,3
+Qianfan-OCR,eng,CF-P18,67.93,3
+Qianfan-OCR,eng,CF-P19,38.1,3
+Qianfan-OCR,eng,CF-P20,100,3
+Qianfan-OCR,eng,CF-P24,53.17,3
+Qianfan-OCR,naive,CF-P01,37.63,3
+Qianfan-OCR,naive,CF-P02,46.67,3
+Qianfan-OCR,naive,CF-P04,16.67,3
+Qianfan-OCR,naive,CF-P05,10,2
+Qianfan-OCR,naive,CF-P10,16.67,3
+Qianfan-OCR,naive,CF-P11,21.1,3
+Qianfan-OCR,naive,CF-P13,14.3,3
+Qianfan-OCR,naive,CF-P14,51.1,3
+Qianfan-OCR,naive,CF-P15,33.33,3
+Qianfan-OCR,naive,CF-P18,66.67,3
+Qianfan-OCR,naive,CF-P19,0,3
+Qianfan-OCR,naive,CF-P20,0,3
+Qianfan-OCR,naive,CF-P24,9.5,3
+Qwen3.5-4B,eng,CF-P01,77.78,9
+Qwen3.5-4B,eng,CF-P02,100,9
+Qwen3.5-4B,eng,CF-P04,100,9
+Qwen3.5-4B,eng,CF-P05,100,9
+Qwen3.5-4B,eng,CF-P10,88.89,9
+Qwen3.5-4B,eng,CF-P11,66.67,9
+Qwen3.5-4B,eng,CF-P13,0,7
+Qwen3.5-4B,eng,CF-P14,25,8
+Qwen3.5-4B,eng,CF-P15,92.59,9
+Qwen3.5-4B,eng,CF-P18,77.8,9
+Qwen3.5-4B,eng,CF-P19,92.74,9
+Qwen3.5-4B,eng,CF-P20,94.44,9
+Qwen3.5-4B,eng,CF-P24,62.99,9
+Qwen3.5-4B,naive,CF-P01,94.7,3
+Qwen3.5-4B,naive,CF-P02,100,3
+Qwen3.5-4B,naive,CF-P04,66.67,3
+Qwen3.5-4B,naive,CF-P05,100,3
+Qwen3.5-4B,naive,CF-P10,66.67,3
+Qwen3.5-4B,naive,CF-P11,26.4,3
+Qwen3.5-4B,naive,CF-P13,15.83,3
+Qwen3.5-4B,naive,CF-P14,47.63,3
+Qwen3.5-4B,naive,CF-P15,100,3
+Qwen3.5-4B,naive,CF-P18,0,3
+Qwen3.5-4B,naive,CF-P19,92.4,3
+Qwen3.5-4B,naive,CF-P20,100,3
+Qwen3.5-4B,naive,CF-P24,39.4,3
+Qwen3.5-9B,eng,CF-P01,100,9
+Qwen3.5-9B,eng,CF-P02,100,9
+Qwen3.5-9B,eng,CF-P04,100,9
+Qwen3.5-9B,eng,CF-P05,99.68,9
+Qwen3.5-9B,eng,CF-P10,100,9
+Qwen3.5-9B,eng,CF-P11,100,9
+Qwen3.5-9B,eng,CF-P13,13.76,9
+Qwen3.5-9B,eng,CF-P14,77.19,9
+Qwen3.5-9B,eng,CF-P15,100,9
+Qwen3.5-9B,eng,CF-P18,74.1,9
+Qwen3.5-9B,eng,CF-P19,93.19,9
+Qwen3.5-9B,eng,CF-P20,100,9
+Qwen3.5-9B,eng,CF-P24,74.1,9
+Qwen3.5-9B,naive,CF-P01,94.7,3
+Qwen3.5-9B,naive,CF-P02,100,3
+Qwen3.5-9B,naive,CF-P04,100,3
+Qwen3.5-9B,naive,CF-P05,100,3
+Qwen3.5-9B,naive,CF-P10,50,3
+Qwen3.5-9B,naive,CF-P11,51.2,3
+Qwen3.5-9B,naive,CF-P13,45.27,3
+Qwen3.5-9B,naive,CF-P14,47.63,3
+Qwen3.5-9B,naive,CF-P15,100,3
+Qwen3.5-9B,naive,CF-P18,50,3
+Qwen3.5-9B,naive,CF-P19,92.3,3
+Qwen3.5-9B,naive,CF-P20,100,3
+Qwen3.5-9B,naive,CF-P24,57.67,3
+Qwen3.6-35B-A3B,eng,CF-P01,95.29,9
+Qwen3.6-35B-A3B,eng,CF-P02,100,9
+Qwen3.6-35B-A3B,eng,CF-P04,100,9
+Qwen3.6-35B-A3B,eng,CF-P05,100,9
+Qwen3.6-35B-A3B,eng,CF-P10,100,9
+Qwen3.6-35B-A3B,eng,CF-P11,100,9
+Qwen3.6-35B-A3B,eng,CF-P13,66.42,9
+Qwen3.6-35B-A3B,eng,CF-P14,98.23,9
+Qwen3.6-35B-A3B,eng,CF-P15,100,9
+Qwen3.6-35B-A3B,eng,CF-P18,74.1,9
+Qwen3.6-35B-A3B,eng,CF-P19,90.86,9
+Qwen3.6-35B-A3B,eng,CF-P20,100,9
+Qwen3.6-35B-A3B,eng,CF-P24,67.52,9
+Qwen3.6-35B-A3B,naive,CF-P01,94.7,9
+Qwen3.6-35B-A3B,naive,CF-P02,100,9
+Qwen3.6-35B-A3B,naive,CF-P04,94.44,9
+Qwen3.6-35B-A3B,naive,CF-P05,100,9
+Qwen3.6-35B-A3B,naive,CF-P10,100,9
+Qwen3.6-35B-A3B,naive,CF-P11,34.38,9
+Qwen3.6-35B-A3B,naive,CF-P13,66.98,9
+Qwen3.6-35B-A3B,naive,CF-P14,58.87,9
+Qwen3.6-35B-A3B,naive,CF-P15,100,9
+Qwen3.6-35B-A3B,naive,CF-P18,93.33,9
+Qwen3.6-35B-A3B,naive,CF-P19,91.64,9
+Qwen3.6-35B-A3B,naive,CF-P20,100,9
+Qwen3.6-35B-A3B,naive,CF-P24,64.83,9
+Qwen3.8-27B,eng,CF-P01,100,9
+Qwen3.8-27B,eng,CF-P02,100,9
+Qwen3.8-27B,eng,CF-P04,100,9
+Qwen3.8-27B,eng,CF-P05,100,9
+Qwen3.8-27B,eng,CF-P10,100,9
+Qwen3.8-27B,eng,CF-P11,100,9
+Qwen3.8-27B,eng,CF-P13,78.06,5
+Qwen3.8-27B,eng,CF-P14,100,9
+Qwen3.8-27B,eng,CF-P15,100,9
+Qwen3.8-27B,eng,CF-P18,100,9
+Qwen3.8-27B,eng,CF-P19,93.63,9
+Qwen3.8-27B,eng,CF-P20,100,9
+Qwen3.8-27B,eng,CF-P24,69.17,9
+Qwen3.8-27B,naive,CF-P01,100,3
+Qwen3.8-27B,naive,CF-P02,100,3
+Qwen3.8-27B,naive,CF-P04,100,3
+Qwen3.8-27B,naive,CF-P05,100,3
+Qwen3.8-27B,naive,CF-P10,100,3
+Qwen3.8-27B,naive,CF-P11,50.23,3
+Qwen3.8-27B,naive,CF-P13,70.6,3
+Qwen3.8-27B,naive,CF-P14,79.17,3
+Qwen3.8-27B,naive,CF-P15,100,3
+Qwen3.8-27B,naive,CF-P18,86.67,3
+Qwen3.8-27B,naive,CF-P19,92.6,3
+Qwen3.8-27B,naive,CF-P20,100,3
+Qwen3.8-27B,naive,CF-P24,50,3
+Qwen3VL-30B-A3B,eng,CF-P01,94.7,9
+Qwen3VL-30B-A3B,eng,CF-P02,100,9
+Qwen3VL-30B-A3B,eng,CF-P04,100,9
+Qwen3VL-30B-A3B,eng,CF-P05,100,9
+Qwen3VL-30B-A3B,eng,CF-P10,94.44,9
+Qwen3VL-30B-A3B,eng,CF-P11,95.18,9
+Qwen3VL-30B-A3B,eng,CF-P13,82.87,9
+Qwen3VL-30B-A3B,eng,CF-P14,80.93,6
+Qwen3VL-30B-A3B,eng,CF-P15,100,8
+Qwen3VL-30B-A3B,eng,CF-P18,91.86,9
+Qwen3VL-30B-A3B,eng,CF-P19,92.3,5
+Qwen3VL-30B-A3B,eng,CF-P20,100,9
+Qwen3VL-30B-A3B,eng,CF-P24,90.37,9
+Qwen3VL-30B-A3B,naive,CF-P01,94.7,3
+Qwen3VL-30B-A3B,naive,CF-P02,100,3
+Qwen3VL-30B-A3B,naive,CF-P04,100,3
+Qwen3VL-30B-A3B,naive,CF-P05,97.1,3
+Qwen3VL-30B-A3B,naive,CF-P10,50,3
+Qwen3VL-30B-A3B,naive,CF-P11,57,3
+Qwen3VL-30B-A3B,naive,CF-P13,73.7,3
+Qwen3VL-30B-A3B,naive,CF-P14,94.7,3
+Qwen3VL-30B-A3B,naive,CF-P15,100,3
+Qwen3VL-30B-A3B,naive,CF-P18,77.77,3
+Qwen3VL-30B-A3B,naive,CF-P19,88.9,3
+Qwen3VL-30B-A3B,naive,CF-P20,100,3
+Qwen3VL-30B-A3B,naive,CF-P24,100,3
+Qwen3VL-32B,eng,CF-P01,99.41,9
+Qwen3VL-32B,eng,CF-P02,100,9
+Qwen3VL-32B,eng,CF-P04,100,9
+Qwen3VL-32B,eng,CF-P05,100,9
+Qwen3VL-32B,eng,CF-P10,100,9
+Qwen3VL-32B,eng,CF-P11,89.66,8
+Qwen3VL-32B,eng,CF-P13,75.64,8
+Qwen3VL-32B,eng,CF-P14,94.7,9
+Qwen3VL-32B,eng,CF-P15,100,9
+Qwen3VL-32B,eng,CF-P18,100,9
+Qwen3VL-32B,eng,CF-P19,89.5,9
+Qwen3VL-32B,eng,CF-P20,100,8
+Qwen3VL-32B,eng,CF-P24,68.74,9
+Qwen3VL-32B,naive,CF-P01,96.47,3
+Qwen3VL-32B,naive,CF-P02,100,3
+Qwen3VL-32B,naive,CF-P04,50,3
+Qwen3VL-32B,naive,CF-P05,100,3
+Qwen3VL-32B,naive,CF-P10,100,3
+Qwen3VL-32B,naive,CF-P11,51.33,3
+Qwen3VL-32B,naive,CF-P13,77.23,3
+Qwen3VL-32B,naive,CF-P14,64.9,3
+Qwen3VL-32B,naive,CF-P15,100,3
+Qwen3VL-32B,naive,CF-P18,100,3
+Qwen3VL-32B,naive,CF-P19,86.03,3
+Qwen3VL-32B,naive,CF-P20,100,3
+Qwen3VL-32B,naive,CF-P24,83.33,3
+Qwen3VL-8B,eng,CF-P01,65.78,6
+Qwen3VL-8B,eng,CF-P02,88.89,9
+Qwen3VL-8B,eng,CF-P04,100,9
+Qwen3VL-8B,eng,CF-P05,100,7
+Qwen3VL-8B,eng,CF-P10,100,9
+Qwen3VL-8B,eng,CF-P11,71.86,8
+Qwen3VL-8B,eng,CF-P13,36.54,5
+Qwen3VL-8B,eng,CF-P14,65.18,4
+Qwen3VL-8B,eng,CF-P15,100,9
+Qwen3VL-8B,eng,CF-P18,100,7
+Qwen3VL-8B,eng,CF-P19,59.43,9
+Qwen3VL-8B,eng,CF-P20,100,9
+Qwen3VL-8B,eng,CF-P24,100,9
+Qwen3VL-8B,naive,CF-P01,94.7,3
+Qwen3VL-8B,naive,CF-P02,100,3
+Qwen3VL-8B,naive,CF-P04,100,3
+Qwen3VL-8B,naive,CF-P05,91.67,3
+Qwen3VL-8B,naive,CF-P10,50,3
+Qwen3VL-8B,naive,CF-P11,3.7,3
+Qwen3VL-8B,naive,CF-P13,45.57,3
+Qwen3VL-8B,naive,CF-P14,88.25,2
+Qwen3VL-8B,naive,CF-P15,100,3
+Qwen3VL-8B,naive,CF-P18,63.5,3
+Qwen3VL-8B,naive,CF-P19,85.53,3
+Qwen3VL-8B,naive,CF-P20,100,3
+Qwen3VL-8B,naive,CF-P24,100,1
+Sage-A1.5,eng,CF-P01,65.07,3
+Sage-A1.5,eng,CF-P02,100,3
+Sage-A1.5,eng,CF-P04,100,3
+Sage-A1.5,eng,CF-P05,100,3
+Sage-A1.5,eng,CF-P10,100,3
+Sage-A1.5,eng,CF-P11,100,3
+Sage-A1.5,eng,CF-P13,0,2
+Sage-A1.5,eng,CF-P14,0,3
+Sage-A1.5,eng,CF-P15,100,3
+Sage-A1.5,eng,CF-P18,66.7,3
+Sage-A1.5,eng,CF-P19,91.27,3
+Sage-A1.5,eng,CF-P20,100,3
+Sage-A1.5,eng,CF-P24,44.47,3
+lift-9B,eng,CF-P02,100,3
+lift-9B,eng,CF-P11,38.67,3
+lift-9B,eng,CF-P15,100,3
+lift-9B,eng,CF-P18,0,3
+lift-9B,eng,CF-P19,90.03,3
+lift-9B,eng,CF-P20,100,3
+lift-9B,eng,CF-P24,0,3
+lift-9B,naive,CF-P01,47.35,2
+lift-9B,naive,CF-P02,100,3
+lift-9B,naive,CF-P04,100,3
+lift-9B,naive,CF-P05,70.17,3
+lift-9B,naive,CF-P10,50,2
+lift-9B,naive,CF-P11,32.33,3
+lift-9B,naive,CF-P13,32.03,3
+lift-9B,naive,CF-P14,83.05,2
+lift-9B,naive,CF-P15,100,3
+lift-9B,naive,CF-P18,66.7,2
+lift-9B,naive,CF-P19,61.1,3
+lift-9B,naive,CF-P20,22.2,3
+lift-9B,naive,CF-P24,60.4,2
