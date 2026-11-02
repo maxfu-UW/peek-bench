@@ -90,7 +90,7 @@ with runs on all six.
 
 ![Fan: value-aware F1, Villain-6](figures/fan_villain6_value_aware_f1.svg)
 
-![Fan: value-aware F1, Villain-6, top 10 models](figures/fan_villain6_value_aware_f1_top10.svg)
+![Fan: value-aware F1, Villain-6, top 15 models](figures/fan_villain6_value_aware_f1_top15.svg)
 
 Other Villain-6 fan: [row F1](figures/fan_villain6_row_f1.svg)
 
