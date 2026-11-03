@@ -48,7 +48,7 @@ depend on the machine and are never pooled across machines.
 | 1 | Qwen3.8-27B | 95.7 | 96.1 (1) | 0.53 | 15.2 | 14.9 (Mac) |
 | 2 | Qwen3.6-35B-A3B Q8_0 | 93.2 | 93.9 (4) | 0.77 | 14.8 | 4.8 (Mac) |
 | 3 | Holo4-35B-A3B | 93.1 | 94.1 (3) | 1.02 | 14.7 | 1.7 (Mac) |
-| 4 | Claude Opus 5 API (v1 era) | 92.9 | 93.3 (7) | 0.49 | 7.4 | API |
+| 4 | Claude Opus 5 API | 92.9 | 93.3 (7) | 0.49 | 7.4 | API |
 | 5 | Claude Opus 5 · naive | 91.1 | 91.4 (12) | 0.46 | 1.2 | API |
 | 6 | Gemma4-31B | 90.7 | 93.6 (6) | 1.77 | 19.7 | 15.2 (Mac) |
 | 7 | Qwen3.6-35B-A3B | 90.7 | 91.7 (11) | 0.83 | 14.0 | 4.4 (Mac) |
@@ -113,7 +113,7 @@ Other Villain-6 fan: [row F1](figures/fan_villain6_row_f1_top30.svg)
 
 ### Findings
 
-1. **Qwen3.8-27B leads.** It reaches 90.3% value-aware F1 (91.1% row F1). The next three arms are Claude Opus 5 API (v1 era) at 89.5%, Qwen3.6-35B-A3B Q8_0 at 85.8% and Holo4-35B-A3B at 84.7% (Fig. 5).
+1. **Qwen3.8-27B leads.** It reaches 90.3% value-aware F1 (91.1% row F1). The next three arms are Claude Opus 5 API at 89.5%, Qwen3.6-35B-A3B Q8_0 at 85.8% and Holo4-35B-A3B at 84.7% (Fig. 5).
 2. **Claude keeps its values; two Qwen3-VL models lose 15–17 points to UTS errors.** The six Claude agentic arms stay within 2.2 points of their row F1 (UTS MAPE 0.79–2.72%). Qwen3VL-30B-A3B and Qwen3VL-32B lose 17.3 and 15.1 points (UTS MAPE 8.0 and 7.1%).
 3. **The engineered prompt helps open-weight models and hurts Claude.** It wins 18 of 24 pairs on value-aware F1. The 4 strongest open-weight models gain +16.4 to +19.2 points; all 3 Claude models lose (−7.0 to −2.6).
 
@@ -128,7 +128,7 @@ Other Villain-6 fan: [row F1](figures/fan_villain6_row_f1_top30.svg)
 | # | Arm | Value-aware F1 | Row F1 (rank) | UTS MAPE | False-fill | Sweeps |
 |--:|---|--:|--:|--:|--:|--:|
 | 1 | Qwen3.8-27B | 90.3 | 91.1 (1) | 1.33 | 0.0 | 5 |
-| 2 | Claude Opus 5 API (v1 era) | 89.5 | 90.5 (2) | 1.17 | 0.0 | 1 |
+| 2 | Claude Opus 5 API | 89.5 | 90.5 (2) | 1.17 | 0.0 | 1 |
 | 3 | Qwen3.6-35B-A3B Q8_0 | 85.8 | 87.4 (5) | 1.85 | 0.0 | 1 |
 | 4 | Holo4-35B-A3B | 84.7 | 87.1 (6) | 2.44 | 0.0 | 1 |
 | 5 | Qwen3.6-35B-A3B | 82.0 | 83.8 (11) | 1.82 | 2.2 | 5 |
