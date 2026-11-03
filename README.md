@@ -22,7 +22,7 @@ Other Dev-13 fans: [value-aware F1](figures/fan_dev13_value_aware_f1_top30.svg) 
 
 ### Findings
 
-1. **A desktop model leads on value-aware F1.** Qwen3.8-27B reaches 95.7% value-aware F1 and 96.1 ± 0.6% row F1 on a Mac mini. New this round, Holo4-35B-A3B reaches 93.1% at 1.7 min per run (Fig. 1).
+1. **A desktop model leads on value-aware F1.** Qwen3.8-27B reaches 95.7% value-aware F1 and 96.1% row F1 on a Mac mini. New this round, Holo4-35B-A3B reaches 93.1% at 1.7 min per run (Fig. 1).
 2. **Claude makes the fewest value errors and rarely fills blanks.** Its six agentic arms have UTS MAPE 0.33–1.13% and false-fill 0.0–3.7%; the five open-weight arms with the highest value-aware F1 fill 14–20% of blank cells. Ranking by value-aware F1 instead of row F1 moves Qwen3VL-30B-A3B from #2 to #15 and Claude Opus 5 (naive) from #12 to #5.
 3. **The engineered prompt wins 18 of 24 pairs; at matched accuracy it helps every open-weight model and hurts every Claude model.** In the 88.5–91.5% band of two-prompt mean row F1, the 7 open-weight models gain +4.6 to +9.2 points and the 3 Claude models lose (−3.1 to −1.8). Value-aware F1 gives the same sign in 23 of 24 pairs. The link to accuracy is weak: Spearman ρ = −0.37 (p = 0.08) against the two-prompt mean F1. Against naive F1 it reads −0.66, but that is inflated because the difference contains the naive score (Fig. 2 shows the 15 pairs among the models in the top 30 arms).
 4. **Six villain papers carry the differences.** The top 30 arms average 98.7% row F1 on the other seven papers and 78.8% on the villain papers, where single scores range from 14 to 100% (Fig. 3). The Villain-6 section scores these papers on their own.
