@@ -7,22 +7,23 @@ Dev-13 runs in 61 arms of 29 models (26 open-weight models on a Mac mini or a 12
 out. Only metrics are published here; the ground truth and the papers are not.
 
 The page has two separate sections. **Dev-13** scores all 13 development papers. **Villain-6** scores six of them, the
-villain papers, on their own. The two are never pooled. Value-aware F1 is the headline metric in both. Figures and
-fans show each section's 20 models with the highest value-aware F1; the CSVs list every arm.
+villain papers, on their own. The two are never pooled. Value-aware F1 is the headline metric in both. Fans and
+tables show each section's 30 arms (one model under one prompt) with the highest value-aware F1; Figs. 1–5 show
+the models among them; the CSVs list every arm.
 
 ## Dev-13: all 13 development papers
 
-![Fan: value-aware F1, Dev-13, top 20 models](figures/fan_dev13_value_aware_f1_top20.svg)
+![Fan: value-aware F1, Dev-13, top 30 arms](figures/fan_dev13_value_aware_f1_top30.svg)
 
-Other Dev-13 fans: [row F1](figures/fan_dev13_row_f1_top20.svg) · [UTS MAPE](figures/fan_dev13_uts_mape_top20.svg) ·
-[false-fill](figures/fan_dev13_false_fill_top20.svg)
+Other Dev-13 fans: [row F1](figures/fan_dev13_row_f1_top30.svg) · [UTS MAPE](figures/fan_dev13_uts_mape_top30.svg) ·
+[false-fill](figures/fan_dev13_false_fill_top30.svg)
 
 ### Findings
 
 1. **A desktop model leads on value-aware F1.** Qwen3.8-27B reaches 95.7% value-aware F1 and 96.1 ± 0.6% row F1 on a Mac mini. New this round, Holo4-35B-A3B reaches 93.1% at 1.7 min per run (Fig. 1).
 2. **Claude makes the fewest value errors and rarely fills blanks.** Its six agentic arms have UTS MAPE 0.33–1.13% and false-fill 0.0–3.7%; the five open-weight arms with the highest value-aware F1 fill 14–20% of blank cells. Ranking by value-aware F1 instead of row F1 moves Qwen3VL-30B-A3B from #2 to #15 and Claude Opus 5 (naive) from #12 to #5.
-3. **The engineered prompt wins 18 of 24 pairs; at matched accuracy it helps every open-weight model and hurts every Claude model.** In the 88.5–91.5% band of two-prompt mean row F1, the 7 open-weight models gain +4.6 to +9.2 points and the 3 Claude models lose (−3.1 to −1.8). Value-aware F1 gives the same sign in 23 of 24 pairs. The link to accuracy is weak: Spearman ρ = −0.37 (p = 0.08) against the two-prompt mean F1. Against naive F1 it reads −0.66, but that is inflated because the difference contains the naive score (Fig. 2 shows the 16 pairs among the top 20 models).
-4. **Six villain papers carry the differences.** The top 20 models average 98.7% row F1 on the other seven papers and 81.7% on the villain papers, where single scores range from 14 to 100% (Fig. 3). The Villain-6 section scores these papers on their own.
+3. **The engineered prompt wins 18 of 24 pairs; at matched accuracy it helps every open-weight model and hurts every Claude model.** In the 88.5–91.5% band of two-prompt mean row F1, the 7 open-weight models gain +4.6 to +9.2 points and the 3 Claude models lose (−3.1 to −1.8). Value-aware F1 gives the same sign in 23 of 24 pairs. The link to accuracy is weak: Spearman ρ = −0.37 (p = 0.08) against the two-prompt mean F1. Against naive F1 it reads −0.66, but that is inflated because the difference contains the naive score (Fig. 2 shows the 15 pairs among the models in the top 30 arms).
+4. **Six villain papers carry the differences.** The top 30 arms average 98.7% row F1 on the other seven papers and 78.8% on the villain papers, where single scores range from 14 to 100% (Fig. 3). The Villain-6 section scores these papers on their own.
 5. **Mixture-of-experts models are fast.** On the Mac they reach 92–94% row F1 at 1–5 min per run; the dense Qwen3.8-27B and Gemma4-31B need about 15. Holo4-35B-A3B runs 2.6× faster than its Qwen3.6-35B-A3B base and scores higher under both prompts (94.1 vs 91.7 engineered, 88.0 vs 84.6 naive) (Fig. 4).
 
 ### Figures
@@ -37,7 +38,7 @@ Other Dev-13 fans: [row F1](figures/fan_dev13_row_f1_top20.svg) · [UTS MAPE](fi
 
 ### Tables
 
-**Top 15 arms by value-aware F1.** Row-F1 rank in brackets. Values are percentages except minutes per run, which
+**Top 30 arms by value-aware F1.** Row-F1 rank in brackets. Values are percentages except minutes per run, which
 depend on the machine and are never pooled across machines.
 
 | # | Arm | Value-aware F1 | Row F1 (rank) | UTS MAPE | False-fill | min/run (machine) |
@@ -57,6 +58,21 @@ depend on the machine and are never pooled across machines.
 | 13 | Claude Fable 5 | 87.9 | 88.5 (16) | 0.49 | 3.7 | API |
 | 14 | Claude Opus 5 | 87.8 | 88.3 (18) | 0.39 | 2.5 | API |
 | 15 | Qwen3VL-30B-A3B | 87.1 | 94.4 (2) | 3.17 | 89.5 | 5.1 (Mac) |
+| 16 | Qwen3VL-32B | 86.9 | 93.8 (5) | 2.92 | 54.9 | 8.3 (Mac) |
+| 17 | Gemma4-12B QAT | 86.0 | 90.9 (13) | 2.28 | 35.9 | 14.8 (A2000) |
+| 18 | Qwen3.5-9B | 85.6 | 87.1 (24) | 1.02 | 38.5 | 9.2 (A2000) |
+| 19 | Qwen3.8-27B · naive | 85.3 | 86.9 (25) | 1.02 | 16.0 | 11.5 (Mac) |
+| 20 | Holo4-35B-A3B · naive | 84.5 | 88.0 (19) | 2.62 | 26.0 | 0.8 (Mac) |
+| 21 | Gemma4-12B (CUDA) | 83.3 | 92.6 (8) | 4.09 | 33.8 | 23.4 (A2000) |
+| 22 | MiniCPM-V4.7-35B-A3B · naive | 83.0 | 87.6 (22) | 3.15 | 30.9 | 0.8 (Mac) |
+| 23 | Gemma4-12B QAT · naive | 82.7 | 85.2 (30) | 3.24 | 23.5 | 9.1 (A2000) |
+| 24 | Gemma4-31B · naive | 82.3 | 84.7 (31) | 2.03 | 25.6 | 11.9 (Mac) |
+| 25 | Qwen3.6-35B-A3B · naive | 82.0 | 84.6 (32) | 2.86 | 9.9 | 2.2 (Mac) |
+| 26 | Muse Glimmer 30B | 81.5 | 84.3 (33) | 2.23 | 21.0 | 8.5 (Mac) |
+| 27 | Qwen3VL-32B · naive | 81.2 | 85.3 (29) | 2.18 | 22.4 | 10.5 (Mac) |
+| 28 | Gemma4-26B-A4B · naive | 81.2 | 86.2 (27) | 3.57 | 12.3 | 3.0 (Mac) |
+| 29 | Gemma4-12B (Metal) | 80.9 | 87.9 (20) | 3.50 | 36.0 | 12.5 (Mac) |
+| 30 | Qwen3VL-8B | 80.9 | 86.6 (26) | 3.51 | 73.0 | 3.5 (A2000) |
 
 **Engineered vs naive prompt, 24 models.** Differences are in row-F1 points, grouped by the two-prompt mean.
 
@@ -89,9 +105,9 @@ The six dev papers that separate the models. Every number in this section comes 
 six-paper subsets of the Dev-13 sweeps, pooled with dedicated six-paper sweeps where they exist. An arm is ranked only
 with runs on all six.
 
-![Fan: value-aware F1, Villain-6, top 20 models](figures/fan_villain6_value_aware_f1_top20.svg)
+![Fan: value-aware F1, Villain-6, top 30 arms](figures/fan_villain6_value_aware_f1_top30.svg)
 
-Other Villain-6 fan: [row F1](figures/fan_villain6_row_f1_top20.svg)
+Other Villain-6 fan: [row F1](figures/fan_villain6_row_f1_top30.svg)
 
 ### Findings
 
@@ -105,7 +121,7 @@ Other Villain-6 fan: [row F1](figures/fan_villain6_row_f1_top20.svg)
 
 ### Table
 
-**Top 15 arms by value-aware F1 on the six villain papers.** Row-F1 rank in brackets; values are percentages.
+**Top 30 arms by value-aware F1 on the six villain papers.** Row-F1 rank in brackets; values are percentages.
 
 | # | Arm | Value-aware F1 | Row F1 (rank) | UTS MAPE | False-fill | Sweeps |
 |--:|---|--:|--:|--:|--:|--:|
@@ -124,6 +140,21 @@ Other Villain-6 fan: [row F1](figures/fan_villain6_row_f1_top20.svg)
 | 13 | Claude Opus 5 | 73.6 | 74.6 (24) | 0.94 | 0.0 | 3 |
 | 14 | Gemma4-26B-A4B | 73.6 | 84.2 (9) | 5.63 | 18.9 | 5 |
 | 15 | Muse Glimmer 30B | 73.1 | 78.8 (17) | 4.74 | 0.0 | 3 |
+| 16 | Qwen3VL-32B | 71.9 | 86.9 (7) | 7.06 | 55.7 | 5 |
+| 17 | Qwen3.8-27B · naive | 71.2 | 73.0 (29) | 1.79 | 0.0 | 3 |
+| 18 | Qwen3VL-30B-A3B | 71.1 | 88.4 (3) | 8.03 | 89.3 | 5 |
+| 19 | Gemma4-12B QAT | 69.7 | 80.2 (15) | 5.69 | 63.7 | 3 |
+| 20 | Holo4-35B-A3B · naive | 68.3 | 76.4 (20) | 6.25 | 35.7 | 1 |
+| 21 | Qwen3VL-32B · naive | 68.2 | 77.1 (19) | 5.19 | 18.8 | 1 |
+| 22 | Qwen3.5-9B | 65.4 | 68.0 (33) | 2.25 | 48.4 | 5 |
+| 23 | Gemma4-12B (CUDA) | 64.6 | 84.2 (8) | 9.54 | 55.6 | 1 |
+| 24 | MiniCPM-V4.7-35B-A3B · naive | 64.0 | 74.0 (27) | 7.57 | 33.3 | 1 |
+| 25 | Qwen3.6-35B-A3B · naive | 62.8 | 68.3 (31) | 6.86 | 14.8 | 3 |
+| 26 | Gemma4-12B QAT · naive | 62.4 | 68.0 (32) | 7.76 | 33.3 | 1 |
+| 27 | Qwen3VL-8B | 61.8 | 75.1 (21) | 8.95 | 46.7 | 3 |
+| 28 | Gemma4-31B · naive | 61.6 | 67.0 (35) | 5.08 | 0.0 | 1 |
+| 29 | Gemma4-26B-A4B · naive | 59.2 | 70.2 (30) | 8.58 | 22.2 | 1 |
+| 30 | Gemma4-12B (Metal) | 58.7 | 73.8 (28) | 9.15 | 57.1 | 1 |
 
 Full tables: [`villain6_leaderboard.csv`](tables/villain6_leaderboard.csv) (62 arms),
 [`villain6_prompt_pairs.csv`](tables/villain6_prompt_pairs.csv).
