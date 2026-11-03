@@ -1,4 +1,4 @@
-# PEEK-Bench beta v0.2:
+# PEEK-Bench beta v0.2
 
 <img src="figures/overview_workflow_va_fan_top30.svg" width="100%" alt="PEEK-Bench overview: value-aware F1 on Dev-13 for the top 30 arms, and the benchmark workflow">
 
