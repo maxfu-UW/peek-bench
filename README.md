@@ -1,6 +1,6 @@
 # PEEK-Bench beta v0.2: highlights
 
-![PEEK-Bench overview: value-aware F1 on Dev-13 for the top 30 arms, and the benchmark workflow](figures/overview_workflow_va_fan_top30.svg)
+<img src="figures/overview_workflow_va_fan_top30.svg" width="100%" alt="PEEK-Bench overview: value-aware F1 on Dev-13 for the top 30 arms, and the benchmark workflow">
 
 Vision-language models work through a paper with page views and notes, then submit one row per printed-and-tested
 condition: 9 FFF process parameters and UTS. This snapshot covers every run up to 2026-10-26: 3,368 scored
