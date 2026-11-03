@@ -50,7 +50,7 @@
 <text x="299.6" y="627.9" font-size="12" font-weight="bold" fill="#1c6b41" text-anchor="end" transform="rotate(29.0 299.6 627.9)">Gemma4-31B</text>
 <path d="M 716.1 853.8 L 324.0 623.6 A 644.8 644.8 0 0 1 335.2 605.2 L 719.5 848.4 A 190 190 0 0 0 716.1 853.8 Z" fill="#d9a028" fill-opacity="0.88" stroke="#9a7217" stroke-width="1.5"/>
 <text x="350.0" y="626.8" font-size="11.5" font-weight="bold" fill="#9a7217" paint-order="stroke" stroke="#ffffff" stroke-width="3" text-anchor="middle" transform="rotate(-58.6 350.0 626.8)">93.3</text>
-<text x="315.8" y="606.0" font-size="12" font-weight="bold" fill="#9a7217" text-anchor="end" transform="rotate(31.4 315.8 606.0)">Claude Opus 5 API (v1 era)</text>
+<text x="315.8" y="606.0" font-size="12" font-weight="bold" fill="#9a7217" text-anchor="end" transform="rotate(31.4 315.8 606.0)">Claude Opus 5 API</text>
 <path d="M 720.2 847.2 L 344.3 605.3 A 637.1 637.1 0 0 1 356.1 587.6 L 723.7 841.9 A 190 190 0 0 0 720.2 847.2 Z" fill="#2f9e63" fill-opacity="0.88" stroke="#1c6b41" stroke-width="1.5"/>
 <text x="383.4" y="618.6" font-size="11.5" font-weight="bold" fill="#1c6b41" paint-order="stroke" stroke="#ffffff" stroke-width="3" text-anchor="middle" transform="rotate(-56.3 383.4 618.6)">92.6</text>
 <text x="336.8" y="587.5" font-size="12" font-weight="bold" fill="#1c6b41" text-anchor="end" transform="rotate(33.7 336.8 587.5)">Gemma4-12B (CUDA)</text>
@@ -269,7 +269,7 @@
 <text x="880" y="1138" font-size="15" fill="#5c4326" text-anchor="middle">Huilong Fu (Research Lead) · Navid Zobeiry (Supervisor) · Ryan S. Hong (MS Student) — UW MSE</text>
 <text x="880" y="1160" font-size="12.5" font-style="italic" fill="#a05b12" text-anchor="middle">benchmark design · private ground truth · policies &amp; approvals · review</text>
 <rect x="40" y="112" width="20" height="13" rx="2" fill="#d9a028" stroke="#9a7217" stroke-width="1.2"/>
-<text x="68" y="123" font-size="12.5" fill="#233340">Claude API arms (agentic + v1 era)</text>
+<text x="68" y="123" font-size="12.5" fill="#233340">Claude API arms</text>
 <rect x="40" y="138" width="20" height="13" rx="2" fill="#2f78b8" stroke="#1a5182" stroke-width="1.2"/>
 <text x="68" y="149" font-size="12.5" fill="#233340">Qwen family (local)</text>
 <rect x="40" y="164" width="20" height="13" rx="2" fill="#2f9e63" stroke="#1c6b41" stroke-width="1.2"/>

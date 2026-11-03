@@ -33,7 +33,7 @@
 <text x="58.84" y="198.66" font-size="7.5" fill="#ffffff" text-anchor="start" font-weight="bold" transform="rotate(20.46 58.84 198.66)" dy="0.36em">Holo4-35B-A3B</text>
 <text x="51.82" y="196.04" font-size="8" fill="#6b3a20" text-anchor="end" font-weight="bold" transform="rotate(20.46 51.82 196.04)" dy="0.36em">93.1</text>
 <path d="M 206.43 252.17 L 59.94 189.30 A 189.41 189.41 0 0 1 66.98 174.66 L 207.55 249.85 A 30 30 0 0 0 206.43 252.17 Z" fill="#d9a028" fill-opacity="0.92" stroke="#8a6512" stroke-width="0.7"/>
-<text x="66.91" y="183.64" font-size="7.5" fill="#1d2a35" text-anchor="start" font-weight="bold" transform="rotate(25.69 66.91 183.64)" dy="0.36em">Claude Opus 5 API (v1 era)</text>
+<text x="66.91" y="183.64" font-size="7.5" fill="#1d2a35" text-anchor="start" font-weight="bold" transform="rotate(25.69 66.91 183.64)" dy="0.36em">Claude Opus 5 API</text>
 <text x="60.15" y="180.38" font-size="8" fill="#8a6512" text-anchor="end" font-weight="bold" transform="rotate(25.69 60.15 180.38)" dy="0.36em">92.9</text>
 <path d="M 207.62 249.70 L 78.50 179.72 A 176.87 176.87 0 0 1 86.29 166.71 L 208.95 247.50 A 30 30 0 0 0 207.62 249.70 Z" fill="url(#h-claude)" stroke="#8a6512" stroke-width="0.7"/>
 <line x1="84.21" y1="174.30" x2="80.30" y2="171.96" stroke="#233340" stroke-width="1"/>

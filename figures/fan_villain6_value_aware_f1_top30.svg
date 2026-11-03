@@ -26,7 +26,7 @@
 <text x="95.71" y="269.48" font-size="8.5" fill="#ffffff" text-anchor="start" font-weight="bold" transform="rotate(12.00 95.71 269.48)" dy="0.36em">Qwen3.8-27B</text>
 <text x="82.70" y="266.71" font-size="8.5" fill="#1a5182" text-anchor="end" font-weight="bold" transform="rotate(12.00 82.70 266.71)" dy="0.36em">90.3</text>
 <path d="M 287.27 308.26 L 95.37 257.36 A 236.53 236.53 0 0 1 100.82 239.66 L 288.14 305.41 A 38 38 0 0 0 287.27 308.26 Z" fill="#d9a028" fill-opacity="0.92" stroke="#9a7217" stroke-width="0.7"/>
-<text x="101.75" y="249.63" font-size="8.5" fill="#1d2a35" text-anchor="start" font-weight="bold" transform="rotate(17.10 101.75 249.63)" dy="0.36em">Claude Opus 5 API (v1 era)</text>
+<text x="101.75" y="249.63" font-size="8.5" fill="#1d2a35" text-anchor="start" font-weight="bold" transform="rotate(17.10 101.75 249.63)" dy="0.36em">Claude Opus 5 API</text>
 <text x="94.58" y="247.43" font-size="8.5" fill="#9a7217" text-anchor="end" font-weight="bold" transform="rotate(17.10 94.58 247.43)" dy="0.36em">89.5</text>
 <path d="M 288.28 305.03 L 119.27 243.68 A 217.80 217.80 0 0 1 125.71 227.89 L 289.40 302.28 A 38 38 0 0 0 288.28 305.03 Z" fill="#2f78b8" fill-opacity="0.92" stroke="#1a5182" stroke-width="0.7"/>
 <text x="126.04" y="237.23" font-size="8.5" fill="#ffffff" text-anchor="start" font-weight="bold" transform="rotate(22.20 126.04 237.23)" dy="0.36em">Qwen3.6-35B-A3B Q8_0</text>
@@ -193,7 +193,7 @@
 <circle cx="526.56" cy="345.5" r="1.3" fill="#4f5b66"/>
 <text x="531.06" y="348.50" font-size="8" fill="#233340" text-anchor="start">other 30 arms: median, range</text>
 <text x="12.00" y="391.00" font-size="7.5" fill="#6b7680" text-anchor="start">The 30 arms with the highest value-aware F1 (the first 30 rows of the Villain-6 table; the same arms in every Villain-6 fan), sorted by value-aware F1. An arm is one model under one</text>
-<text x="12.00" y="400.00" font-size="7.5" fill="#6b7680" text-anchor="start">prompt, so a model can appear twice; Q8_0 and the v1-era API arm count as separate models. Blade length = value-aware F1, linear from 50% at the root to 100%; whiskers = ±1 SD</text>
+<text x="12.00" y="400.00" font-size="7.5" fill="#6b7680" text-anchor="start">prompt, so a model can appear twice; Q8_0 and Claude Opus 5 API count as separate models. Blade length = value-aware F1, linear from 50% at the root to 100%; whiskers = ±1 SD</text>
 <text x="12.00" y="409.00" font-size="7.5" fill="#6b7680" text-anchor="start">between sweeps. Grey blade = median of the other 30 ranked arms; line = their range (3.2–56.9; values below the axis start sit at the root). Not shown: InSight-doc-8B (too few</text>
 <text x="12.00" y="418.00" font-size="7.5" fill="#6b7680" text-anchor="start">villain-paper runs); EXAONE-4.5-33B and Fara1.5-9B (no protocol drive).</text>
 </svg>
