@@ -1,5 +1,7 @@
 # PEEK-Bench beta v0.2: highlights
 
+![PEEK-Bench overview: value-aware F1 on Dev-13 for the top 30 arms, and the benchmark workflow](figures/overview_workflow_va_fan_top30.svg)
+
 Vision-language models work through a paper with page views and notes, then submit one row per printed-and-tested
 condition: 9 FFF process parameters and UTS. This snapshot covers every run up to 2026-10-26: 3,368 scored
 Dev-13 runs in 61 arms of 29 models (26 open-weight models on a Mac mini or a 12 GB GPU,
