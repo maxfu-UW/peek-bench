@@ -1,146 +1,146 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="9in" height="6.0000in" viewBox="0 0 648 432" font-family="Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="9in" height="6.2500in" viewBox="0 0 648 450" font-family="Helvetica, Arial, sans-serif">
 <defs>
 <pattern id="hatch-gold" width="3.6" height="3.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3.6" height="3.6" fill="#f0d089"/><rect width="1.5" height="3.6" fill="#d9a028" fill-opacity="0.75"/></pattern>
 <pattern id="hatch-qwen" width="3.6" height="3.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3.6" height="3.6" fill="#aecde9"/><rect width="1.5" height="3.6" fill="#2f78b8" fill-opacity="0.75"/></pattern>
 <pattern id="hatch-gemma" width="3.6" height="3.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3.6" height="3.6" fill="#abd9c0"/><rect width="1.5" height="3.6" fill="#2f9e63" fill-opacity="0.75"/></pattern>
 <pattern id="hatch-rust" width="3.6" height="3.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3.6" height="3.6" fill="#d5baab"/><rect width="1.5" height="3.6" fill="#96522e" fill-opacity="0.75"/></pattern>
 </defs>
-<rect width="648" height="432" fill="#ffffff"/>
+<rect width="648" height="450" fill="#ffffff"/>
 <rect x="0" y="0" width="648" height="31" fill="#0f2a43"/>
 <text x="12.00" y="14.00" font-size="11" fill="#ffffff" text-anchor="start" font-weight="bold">The Fan: row F1, top 30 arms (Dev-13)</text>
 <text x="12.00" y="25.50" font-size="7.5" fill="#bcd5ea" text-anchor="start">PEEK-Bench beta v0.2 · all 13 dev papers · runs to 2026-10-26 · axis starts at 70%</text>
-<path d="M 286.30 322.20 A 38.00 38.00 0 0 1 361.70 322.20" fill="none" stroke="#dfe5eb" stroke-width="0.6" stroke-dasharray="2 2.5"/>
-<text x="280.00" y="329.70" font-size="7" fill="#8794a1" text-anchor="middle" font-weight="bold">70%</text>
-<path d="M 243.98 316.81 A 80.67 80.67 0 0 1 404.02 316.81" fill="none" stroke="#dfe5eb" stroke-width="0.6" stroke-dasharray="2 2.5"/>
-<text x="243.98" y="324.31" font-size="7" fill="#8794a1" text-anchor="middle">75%</text>
-<path d="M 201.65 311.42 A 123.33 123.33 0 0 1 446.35 311.42" fill="none" stroke="#dfe5eb" stroke-width="0.6" stroke-dasharray="2 2.5"/>
-<text x="201.65" y="318.92" font-size="7" fill="#8794a1" text-anchor="middle">80%</text>
-<path d="M 159.33 306.03 A 166.00 166.00 0 0 1 488.67 306.03" fill="none" stroke="#dfe5eb" stroke-width="0.6" stroke-dasharray="2 2.5"/>
-<text x="159.33" y="313.53" font-size="7" fill="#8794a1" text-anchor="middle">85%</text>
-<path d="M 117.00 300.64 A 208.67 208.67 0 0 1 531.00 300.64" fill="none" stroke="#dfe5eb" stroke-width="0.6" stroke-dasharray="2 2.5"/>
-<text x="117.00" y="308.14" font-size="7" fill="#8794a1" text-anchor="middle">90%</text>
-<path d="M 74.68 295.25 A 251.33 251.33 0 0 1 573.32 295.25" fill="none" stroke="#dfe5eb" stroke-width="0.6" stroke-dasharray="2 2.5"/>
-<text x="74.68" y="302.75" font-size="7" fill="#8794a1" text-anchor="middle">95%</text>
-<path d="M 286.55 320.56 L 67.24 282.85 A 260.53 260.53 0 0 1 71.48 262.90 L 287.17 317.65 A 38 38 0 0 0 286.55 320.56 Z" fill="#2f78b8" fill-opacity="0.92" stroke="#1a5182" stroke-width="0.7"/>
-<text x="73.07" y="273.66" font-size="8.5" fill="#ffffff" text-anchor="start" font-weight="bold" transform="rotate(12.00 73.07 273.66)" dy="0.36em">Qwen3.8-27B</text>
-<text x="65.74" y="272.10" font-size="8.5" fill="#1a5182" text-anchor="end" font-weight="bold" transform="rotate(12.00 65.74 272.10)" dy="0.36em">96.1</text>
-<path d="M 287.27 317.26 L 85.98 263.87 A 246.25 246.25 0 0 1 91.65 245.44 L 288.14 314.41 A 38 38 0 0 0 287.27 317.26 Z" fill="#2f78b8" fill-opacity="0.92" stroke="#1a5182" stroke-width="0.7"/>
-<text x="92.46" y="255.78" font-size="8.5" fill="#ffffff" text-anchor="start" font-weight="bold" transform="rotate(17.10 92.46 255.78)" dy="0.36em">Qwen3VL-30B-A3B</text>
-<text x="85.29" y="253.57" font-size="8.5" fill="#1a5182" text-anchor="end" font-weight="bold" transform="rotate(17.10 85.29 253.57)" dy="0.36em">94.4</text>
-<path d="M 288.28 314.03 L 94.65 243.74 A 244.00 244.00 0 0 1 101.86 226.05 L 289.40 311.28 A 38 38 0 0 0 288.28 314.03 Z" fill="#96522e" fill-opacity="0.92" stroke="#6b3a20" stroke-width="0.7"/>
-<text x="101.79" y="236.33" font-size="8.5" fill="#ffffff" text-anchor="start" font-weight="bold" transform="rotate(22.20 101.79 236.33)" dy="0.36em">Holo4-35B-A3B</text>
-<text x="94.84" y="233.50" font-size="8.5" fill="#6b3a20" text-anchor="end" font-weight="bold" transform="rotate(22.20 94.84 233.50)" dy="0.36em">94.1</text>
-<path d="M 289.57 310.91 L 104.61 224.46 A 242.17 242.17 0 0 1 113.31 207.61 L 290.94 308.27 A 38 38 0 0 0 289.57 310.91 Z" fill="#2f78b8" fill-opacity="0.92" stroke="#1a5182" stroke-width="0.7"/>
-<text x="112.35" y="217.79" font-size="8.5" fill="#ffffff" text-anchor="start" font-weight="bold" transform="rotate(27.29 112.35 217.79)" dy="0.36em">Qwen3.6-35B-A3B Q8_0</text>
-<text x="105.69" y="214.35" font-size="8.5" fill="#1a5182" text-anchor="end" font-weight="bold" transform="rotate(27.29 105.69 214.35)" dy="0.36em">93.9</text>
-<path d="M 291.14 307.91 L 115.39 205.84 A 241.24 241.24 0 0 1 125.51 189.89 L 292.73 305.40 A 38 38 0 0 0 291.14 307.91 Z" fill="#2f78b8" fill-opacity="0.92" stroke="#1a5182" stroke-width="0.7"/>
-<text x="123.67" y="199.91" font-size="8.5" fill="#ffffff" text-anchor="start" font-weight="bold" transform="rotate(32.39 123.67 199.91)" dy="0.36em">Qwen3VL-32B</text>
-<text x="117.34" y="195.89" font-size="8.5" fill="#1a5182" text-anchor="end" font-weight="bold" transform="rotate(32.39 117.34 195.89)" dy="0.36em">93.8</text>
-<path d="M 292.97 305.07 L 128.50 188.85 A 239.39 239.39 0 0 1 139.90 173.98 L 294.78 302.71 A 38 38 0 0 0 292.97 305.07 Z" fill="#2f9e63" fill-opacity="0.92" stroke="#1c6b41" stroke-width="0.7"/>
-<text x="137.23" y="183.74" font-size="8.5" fill="#1d2a35" text-anchor="start" font-weight="bold" transform="rotate(37.49 137.23 183.74)" dy="0.36em">Gemma4-31B</text>
-<text x="131.28" y="179.17" font-size="8.5" fill="#1c6b41" text-anchor="end" font-weight="bold" transform="rotate(37.49 131.28 179.17)" dy="0.36em">93.6</text>
-<path d="M 295.04 302.40 L 143.43 173.62 A 236.91 236.91 0 0 1 155.98 159.97 L 297.05 300.21 A 38 38 0 0 0 295.04 302.40 Z" fill="#d9a028" fill-opacity="0.92" stroke="#9a7217" stroke-width="0.7"/>
-<text x="152.52" y="169.38" font-size="8.5" fill="#1d2a35" text-anchor="start" font-weight="bold" transform="rotate(42.59 152.52 169.38)" dy="0.36em">Claude Opus 5 API</text>
-<text x="147.00" y="164.31" font-size="8.5" fill="#9a7217" text-anchor="end" font-weight="bold" transform="rotate(42.59 147.00 164.31)" dy="0.36em">93.3</text>
-<path d="M 297.34 299.92 L 162.17 162.64 A 230.66 230.66 0 0 1 175.52 150.49 L 299.54 297.92 A 38 38 0 0 0 297.34 299.92 Z" fill="#2f9e63" fill-opacity="0.92" stroke="#1c6b41" stroke-width="0.7"/>
-<text x="171.42" y="159.39" font-size="8.5" fill="#1d2a35" text-anchor="start" font-weight="bold" transform="rotate(47.69 171.42 159.39)" dy="0.36em">Gemma4-12B (CUDA)</text>
-<text x="166.37" y="153.85" font-size="8.5" fill="#1c6b41" text-anchor="end" font-weight="bold" transform="rotate(47.69 166.37 153.85)" dy="0.36em">92.6</text>
-<path d="M 299.85 297.66 L 177.50 149.02 A 230.52 230.52 0 0 1 191.87 138.11 L 302.22 295.86 A 38 38 0 0 0 299.85 297.66 Z" fill="#2f9e63" fill-opacity="0.92" stroke="#1c6b41" stroke-width="0.7"/>
-<text x="187.00" y="146.61" font-size="8.5" fill="#1d2a35" text-anchor="start" font-weight="bold" transform="rotate(52.78 187.00 146.61)" dy="0.36em">Gemma4-26B-A4B</text>
-<text x="182.46" y="140.64" font-size="8.5" fill="#1c6b41" text-anchor="end" font-weight="bold" transform="rotate(52.78 182.46 140.64)" dy="0.36em">92.6</text>
-<path d="M 302.55 295.63 L 195.90 139.65 A 226.96 226.96 0 0 1 210.95 130.20 L 305.07 294.05 A 38 38 0 0 0 302.55 295.63 Z" fill="#96522e" fill-opacity="0.92" stroke="#6b3a20" stroke-width="0.7"/>
-<text x="205.46" y="138.16" font-size="8.5" fill="#ffffff" text-anchor="start" font-weight="bold" transform="rotate(57.88 205.46 138.16)" dy="0.36em">MiniCPM-V4.7-35B-A3B</text>
-<text x="201.47" y="131.81" font-size="8.5" fill="#6b3a20" text-anchor="end" font-weight="bold" transform="rotate(57.88 201.47 131.81)" dy="0.36em">92.1</text>
-<path d="M 305.43 293.85 L 214.81 132.12 A 223.38 223.38 0 0 1 230.38 124.18 L 308.07 292.50 A 38 38 0 0 0 305.43 293.85 Z" fill="#2f78b8" fill-opacity="0.92" stroke="#1a5182" stroke-width="0.7"/>
-<text x="224.33" y="131.56" font-size="8.5" fill="#ffffff" text-anchor="start" font-weight="bold" transform="rotate(62.98 224.33 131.56)" dy="0.36em">Qwen3.6-35B-A3B</text>
-<text x="220.93" y="124.88" font-size="8.5" fill="#1a5182" text-anchor="end" font-weight="bold" transform="rotate(62.98 220.93 124.88)" dy="0.36em">91.7</text>
-<path d="M 308.44 292.33 L 233.71 125.76 A 220.57 220.57 0 0 1 249.73 119.31 L 311.20 291.22 A 38 38 0 0 0 308.44 292.33 Z" fill="url(#hatch-gold)" stroke="#9a7217" stroke-width="0.7"/>
-<text x="243.15" y="126.09" font-size="8.5" fill="#1d2a35" text-anchor="start" font-weight="bold" transform="rotate(68.08 243.15 126.09)" dy="0.36em" paint-order="stroke" stroke="#f0d089" stroke-width="2.2" stroke-linejoin="round">Claude Opus 5 (naive)</text>
-<text x="240.35" y="119.13" font-size="8.5" fill="#9a7217" text-anchor="end" font-weight="bold" transform="rotate(68.08 240.35 119.13)" dy="0.36em">91.4</text>
-<path d="M 311.59 291.08 L 253.37 122.66 A 216.20 216.20 0 0 1 269.57 117.76 L 314.43 290.22 A 38 38 0 0 0 311.59 291.08 Z" fill="#2f9e63" fill-opacity="0.92" stroke="#1c6b41" stroke-width="0.7"/>
-<text x="262.58" y="123.88" font-size="8.5" fill="#1d2a35" text-anchor="start" font-weight="bold" transform="rotate(73.18 262.58 123.88)" dy="0.36em">Gemma4-12B QAT</text>
-<text x="260.41" y="116.70" font-size="8.5" fill="#1c6b41" text-anchor="end" font-weight="bold" transform="rotate(73.18 260.41 116.70)" dy="0.36em">90.9</text>
-<path d="M 314.83 290.12 L 271.91 117.58 A 215.80 215.80 0 0 1 288.45 114.15 L 317.74 289.52 A 38 38 0 0 0 314.83 290.12 Z" fill="url(#hatch-gold)" stroke="#9a7217" stroke-width="0.7"/>
-<text x="280.96" y="119.62" font-size="8.5" fill="#1d2a35" text-anchor="start" font-weight="bold" transform="rotate(78.27 280.96 119.62)" dy="0.36em" paint-order="stroke" stroke="#f0d089" stroke-width="2.2" stroke-linejoin="round">Claude Fable 5 (naive)</text>
-<text x="279.43" y="112.28" font-size="8.5" fill="#9a7217" text-anchor="end" font-weight="bold" transform="rotate(78.27 279.43 112.28)" dy="0.36em">90.8</text>
-<path d="M 318.14 289.45 L 291.71 120.12 A 209.39 209.39 0 0 1 307.99 118.22 L 321.10 289.11 A 38 38 0 0 0 318.14 289.45 Z" fill="url(#hatch-gold)" stroke="#9a7217" stroke-width="0.7"/>
-<text x="300.30" y="122.98" font-size="8.5" fill="#1d2a35" text-anchor="start" font-weight="bold" transform="rotate(83.37 300.30 122.98)" dy="0.36em" paint-order="stroke" stroke="#f0d089" stroke-width="2.2" stroke-linejoin="round">Claude Opus 4.8 (naive)</text>
-<text x="299.43" y="115.53" font-size="8.5" fill="#9a7217" text-anchor="end" font-weight="bold" transform="rotate(83.37 299.43 115.53)" dy="0.36em">90.1</text>
-<path d="M 321.50 289.08 L 311.14 131.97 A 195.45 195.45 0 0 1 326.43 131.56 L 324.47 289.00 A 38 38 0 0 0 321.50 289.08 Z" fill="#d9a028" fill-opacity="0.92" stroke="#9a7217" stroke-width="0.7"/>
-<text x="318.89" y="135.62" font-size="8.5" fill="#1d2a35" text-anchor="start" font-weight="bold" transform="rotate(88.47 318.89 135.62)" dy="0.36em">Claude Fable 5</text>
-<text x="318.69" y="128.12" font-size="8.5" fill="#9a7217" text-anchor="end" font-weight="bold" transform="rotate(88.47 318.69 128.12)" dy="0.36em">88.5</text>
-<path d="M 324.88 289.01 L 328.49 133.05 A 194.01 194.01 0 0 1 343.65 133.99 L 327.85 289.20 A 38 38 0 0 0 324.88 289.01 Z" fill="#d9a028" fill-opacity="0.92" stroke="#9a7217" stroke-width="0.7"/>
-<text x="335.83" y="137.36" font-size="8.5" fill="#1d2a35" text-anchor="end" font-weight="bold" transform="rotate(-86.43 335.83 137.36)" dy="0.36em">Claude Opus 4.8</text>
-<text x="336.29" y="129.88" font-size="8.5" fill="#9a7217" text-anchor="start" font-weight="bold" transform="rotate(-86.43 336.29 129.88)" dy="0.36em">88.3</text>
-<path d="M 328.25 289.24 L 345.70 134.30 A 193.92 193.92 0 0 1 360.70 136.59 L 331.19 289.69 A 38 38 0 0 0 328.25 289.24 Z" fill="#d9a028" fill-opacity="0.92" stroke="#9a7217" stroke-width="0.7"/>
-<text x="352.62" y="139.25" font-size="8.5" fill="#1d2a35" text-anchor="end" font-weight="bold" transform="rotate(-81.33 352.62 139.25)" dy="0.36em">Claude Opus 5</text>
-<text x="353.75" y="131.83" font-size="8.5" fill="#9a7217" text-anchor="start" font-weight="bold" transform="rotate(-81.33 353.75 131.83)" dy="0.36em">88.3</text>
-<path d="M 331.59 289.77 L 362.26 139.31 A 191.55 191.55 0 0 1 376.82 142.87 L 334.48 290.47 A 38 38 0 0 0 331.59 289.77 Z" fill="url(#hatch-rust)" stroke="#6b3a20" stroke-width="0.7"/>
-<text x="368.63" y="144.83" font-size="8.5" fill="#1d2a35" text-anchor="end" font-weight="bold" transform="rotate(-76.24 368.63 144.83)" dy="0.36em" paint-order="stroke" stroke="#d5baab" stroke-width="2.2" stroke-linejoin="round">88.0</text>
-<text x="370.41" y="137.55" font-size="8.5" fill="#6b3a20" text-anchor="start" font-weight="bold" transform="rotate(-76.24 370.41 137.55)" dy="0.36em">Holo4-35B-A3B (naive)</text>
-<path d="M 334.87 290.59 L 378.54 144.28 A 190.68 190.68 0 0 1 392.66 149.11 L 337.68 291.55 A 38 38 0 0 0 334.87 290.59 Z" fill="#2f9e63" fill-opacity="0.92" stroke="#1c6b41" stroke-width="0.7"/>
-<text x="384.35" y="150.34" font-size="8.5" fill="#1d2a35" text-anchor="end" font-weight="bold" transform="rotate(-71.14 384.35 150.34)" dy="0.36em">87.9</text>
-<text x="386.78" y="143.25" font-size="8.5" fill="#1c6b41" text-anchor="start" font-weight="bold" transform="rotate(-71.14 386.78 143.25)" dy="0.36em">Gemma4-12B (Metal)</text>
-<path d="M 338.06 291.70 L 393.59 152.27 A 188.08 188.08 0 0 1 407.05 158.25 L 340.78 292.91 A 38 38 0 0 0 338.06 291.70 Z" fill="url(#hatch-rust)" stroke="#6b3a20" stroke-width="0.7"/>
-<text x="398.76" y="158.79" font-size="8.5" fill="#1d2a35" text-anchor="end" font-weight="bold" transform="rotate(-66.04 398.76 158.79)" dy="0.36em" paint-order="stroke" stroke="#d5baab" stroke-width="2.2" stroke-linejoin="round">87.6</text>
-<text x="401.80" y="151.93" font-size="8.5" fill="#6b3a20" text-anchor="start" font-weight="bold" transform="rotate(-66.04 401.80 151.93)" dy="0.36em">MiniCPM-V4.7-35B-A3B (naive)</text>
-<path d="M 341.14 293.09 L 406.88 163.03 A 183.73 183.73 0 0 1 419.46 170.01 L 343.74 294.53 A 38 38 0 0 0 341.14 293.09 Z" fill="#2f78b8" fill-opacity="0.92" stroke="#1a5182" stroke-width="0.7"/>
-<text x="411.30" y="169.89" font-size="8.5" fill="#ffffff" text-anchor="end" font-weight="bold" transform="rotate(-60.94 411.30 169.89)" dy="0.36em">Qwen3.5-9B</text>
-<text x="414.94" y="163.34" font-size="8.5" fill="#1a5182" text-anchor="start" font-weight="bold" transform="rotate(-60.94 414.94 163.34)" dy="0.36em">87.1</text>
-<path d="M 344.09 294.74 L 420.18 172.57 A 181.93 181.93 0 0 1 431.96 180.57 L 346.55 296.41 A 38 38 0 0 0 344.09 294.74 Z" fill="url(#hatch-qwen)" stroke="#1a5182" stroke-width="0.7"/>
-<text x="423.90" y="179.76" font-size="8.5" fill="#1d2a35" text-anchor="end" font-weight="bold" transform="rotate(-55.84 423.90 179.76)" dy="0.36em" paint-order="stroke" stroke="#aecde9" stroke-width="2.2" stroke-linejoin="round">86.9</text>
-<text x="428.11" y="173.56" font-size="8.5" fill="#1a5182" text-anchor="start" font-weight="bold" transform="rotate(-55.84 428.11 173.56)" dy="0.36em">Qwen3.8-27B (naive)</text>
-<path d="M 346.88 296.66 L 431.89 183.88 A 179.23 179.23 0 0 1 442.76 192.76 L 349.18 298.54 A 38 38 0 0 0 346.88 296.66 Z" fill="#2f78b8" fill-opacity="0.92" stroke="#1a5182" stroke-width="0.7"/>
-<text x="434.88" y="191.31" font-size="8.5" fill="#ffffff" text-anchor="end" font-weight="bold" transform="rotate(-50.75 434.88 191.31)" dy="0.36em">Qwen3VL-8B</text>
-<text x="439.63" y="185.50" font-size="8.5" fill="#1a5182" text-anchor="start" font-weight="bold" transform="rotate(-50.75 439.63 185.50)" dy="0.36em">86.6</text>
-<path d="M 349.48 298.81 L 442.31 196.11 A 176.44 176.44 0 0 1 452.19 205.76 L 351.61 300.89 A 38 38 0 0 0 349.48 298.81 Z" fill="url(#hatch-gemma)" stroke="#1c6b41" stroke-width="0.7"/>
-<text x="444.55" y="203.70" font-size="8.5" fill="#1d2a35" text-anchor="end" font-weight="bold" transform="rotate(-45.65 444.55 203.70)" dy="0.36em" paint-order="stroke" stroke="#abd9c0" stroke-width="2.2" stroke-linejoin="round">86.2</text>
-<text x="449.79" y="198.34" font-size="8.5" fill="#1c6b41" text-anchor="start" font-weight="bold" transform="rotate(-45.65 449.79 198.34)" dy="0.36em">Gemma4-26B-A4B (naive)</text>
-<path d="M 351.89 301.19 L 447.89 212.31 A 168.82 168.82 0 0 1 456.48 222.35 L 353.82 303.45 A 38 38 0 0 0 351.89 301.19 Z" fill="url(#hatch-qwen)" stroke="#1a5182" stroke-width="0.7"/>
-<text x="449.24" y="219.85" font-size="8.5" fill="#1d2a35" text-anchor="end" font-weight="bold" transform="rotate(-40.55 449.24 219.85)" dy="0.36em" paint-order="stroke" stroke="#aecde9" stroke-width="2.2" stroke-linejoin="round">85.3</text>
-<text x="454.94" y="214.97" font-size="8.5" fill="#1a5182" text-anchor="start" font-weight="bold" transform="rotate(-40.55 454.94 214.97)" dy="0.36em">Qwen3VL-32B (naive)</text>
-<path d="M 354.07 303.77 L 456.81 224.38 A 167.84 167.84 0 0 1 464.43 235.08 L 355.79 306.19 A 38 38 0 0 0 354.07 303.77 Z" fill="url(#hatch-gemma)" stroke="#1c6b41" stroke-width="0.7"/>
-<text x="457.46" y="231.97" font-size="8.5" fill="#1d2a35" text-anchor="end" font-weight="bold" transform="rotate(-35.45 457.46 231.97)" dy="0.36em" paint-order="stroke" stroke="#abd9c0" stroke-width="2.2" stroke-linejoin="round">85.2</text>
-<text x="463.57" y="227.62" font-size="8.5" fill="#1c6b41" text-anchor="start" font-weight="bold" transform="rotate(-35.45 463.57 227.62)" dy="0.36em">Gemma4-12B QAT (naive)</text>
-<path d="M 356.01 306.53 L 462.05 238.73 A 163.86 163.86 0 0 1 468.53 249.80 L 357.52 309.10 A 38 38 0 0 0 356.01 306.53 Z" fill="url(#hatch-gemma)" stroke="#1c6b41" stroke-width="0.7"/>
-<text x="461.94" y="246.22" font-size="8.5" fill="#1d2a35" text-anchor="end" font-weight="bold" transform="rotate(-30.35 461.94 246.22)" dy="0.36em" paint-order="stroke" stroke="#abd9c0" stroke-width="2.2" stroke-linejoin="round">84.7</text>
-<text x="468.42" y="242.43" font-size="8.5" fill="#1c6b41" text-anchor="start" font-weight="bold" transform="rotate(-30.35 468.42 242.43)" dy="0.36em">Gemma4-31B (naive)</text>
-<path d="M 357.71 309.45 L 467.86 252.12 A 162.18 162.18 0 0 1 473.27 263.60 L 358.98 312.15 A 38 38 0 0 0 357.71 309.45 Z" fill="url(#hatch-qwen)" stroke="#1a5182" stroke-width="0.7"/>
-<text x="467.06" y="259.51" font-size="8.5" fill="#1d2a35" text-anchor="end" font-weight="bold" transform="rotate(-25.25 467.06 259.51)" dy="0.36em" paint-order="stroke" stroke="#aecde9" stroke-width="2.2" stroke-linejoin="round">84.6</text>
-<text x="473.84" y="256.31" font-size="8.5" fill="#1a5182" text-anchor="start" font-weight="bold" transform="rotate(-25.25 473.84 256.31)" dy="0.36em">Qwen3.6-35B-A3B (naive)</text>
-<path d="M 359.13 312.52 L 471.83 266.07 A 159.90 159.90 0 0 1 476.14 277.82 L 360.16 315.31 A 38 38 0 0 0 359.13 312.52 Z" fill="#96522e" fill-opacity="0.92" stroke="#6b3a20" stroke-width="0.7"/>
-<text x="470.35" y="273.28" font-size="8.5" fill="#ffffff" text-anchor="end" font-weight="bold" transform="rotate(-20.16 470.35 273.28)" dy="0.36em">84.3</text>
-<text x="477.39" y="270.70" font-size="8.5" fill="#6b3a20" text-anchor="start" font-weight="bold" transform="rotate(-20.16 477.39 270.70)" dy="0.36em">Muse Glimmer 30B</text>
-<path d="M 360.83 317.65 L 368.28 315.76 A 45.68 45.68 0 0 1 369.02 319.26 L 361.45 320.56 A 38 38 0 0 0 360.83 317.65 Z" fill="#cdd3d9" stroke="#7b8691" stroke-width="0.7"/>
-<line x1="361.17" y1="319.10" x2="509.91" y2="287.48" stroke="#4f5b66" stroke-width="0.9"/>
-<circle cx="361.17" cy="319.10" r="1.8" fill="#4f5b66"/>
-<circle cx="509.91" cy="287.48" r="1.8" fill="#4f5b66"/>
-<text x="516.27" y="286.13" font-size="8.5" fill="#4f5b66" text-anchor="start" font-weight="bold" transform="rotate(-12.00 516.27 286.13)" dy="3.06">the other 26 arms</text>
-<text x="516.27" y="286.13" font-size="8.5" fill="#4f5b66" text-anchor="start" transform="rotate(-12.00 516.27 286.13)" dy="12.83">median 68.3</text>
-<circle cx="324" cy="327" r="34" fill="#dcebfa" stroke="#4a86c2" stroke-width="1.3"/>
-<text x="324.00" y="326.00" font-size="9" fill="#153c60" text-anchor="middle" font-weight="bold">Claude Code</text>
-<text x="324.00" y="336.00" font-size="6.5" fill="#2c567e" text-anchor="middle">fleet orchestration</text>
-<line x1="324" y1="361" x2="324" y2="366" stroke="#c2711d" stroke-width="1.6"/>
-<rect x="12" y="366" width="624" height="24" rx="5" fill="#fff3df" stroke="#e3a75c" stroke-width="1"/>
-<text x="324.00" y="376.00" font-size="8.5" fill="#8a4a05" text-anchor="middle" font-weight="bold">The hand that holds the fan — human direction &amp; ground truth</text>
-<text x="324.00" y="386.00" font-size="7.5" fill="#5c4326" text-anchor="middle">Huilong Fu (Research Lead) · Navid Zobeiry (Supervisor) · Ryan S. Hong (MS Student) — UW MSE</text>
-<rect x="12" y="333.5" width="10" height="7" rx="1" fill="#d9a028" stroke="#9a7217" stroke-width="0.6"/>
-<text x="25.00" y="340.00" font-size="8" fill="#233340" text-anchor="start">Claude API</text>
-<rect x="96" y="333.5" width="10" height="7" rx="1" fill="#2f78b8" stroke="#1a5182" stroke-width="0.6"/>
-<text x="109.00" y="340.00" font-size="8" fill="#233340" text-anchor="start">Qwen family</text>
-<rect x="12" y="344.5" width="10" height="7" rx="1" fill="#2f9e63" stroke="#1c6b41" stroke-width="0.6"/>
-<text x="25.00" y="351.00" font-size="8" fill="#233340" text-anchor="start">Gemma family</text>
-<rect x="96" y="344.5" width="10" height="7" rx="1" fill="#96522e" stroke="#6b3a20" stroke-width="0.6"/>
-<text x="109.00" y="351.00" font-size="8" fill="#233340" text-anchor="start">other local</text>
-<rect x="518.06" y="330" width="10" height="7" rx="1" fill="url(#hatch-gold)" stroke="#9a7217" stroke-width="0.6"/>
-<text x="531.06" y="336.50" font-size="8" fill="#233340" text-anchor="start">hatched = naive prompt</text>
-<rect x="518.06" y="340.5" width="10" height="7" rx="1" fill="#cdd3d9" stroke="#7b8691" stroke-width="0.6"/>
-<line x1="519.56" y1="344" x2="526.56" y2="344" stroke="#4f5b66" stroke-width="0.8"/>
-<circle cx="519.56" cy="344" r="1.3" fill="#4f5b66"/>
-<circle cx="526.56" cy="344" r="1.3" fill="#4f5b66"/>
-<text x="531.06" y="347.00" font-size="8" fill="#233340" text-anchor="start">other 26 arms: median, range</text>
-<text x="12.00" y="400.00" font-size="7.5" fill="#6b7680" text-anchor="start">The 30 arms with the highest value-aware F1 (the first 30 rows of the Dev-13 table; the same arms in every Dev-13 fan), sorted by row F1. An arm is one model under one prompt, so a</text>
-<text x="12.00" y="409.00" font-size="7.5" fill="#6b7680" text-anchor="start">model can appear twice; Q8_0 and Claude Opus 5 API count as separate models. Blade length = row F1, linear from 70% at the root to 100%. Grey blade = median of the other 26 ranked</text>
-<text x="12.00" y="418.00" font-size="7.5" fill="#6b7680" text-anchor="start">arms; line = their range (11.5–87.8; values below the axis start sit at the root). Not shown: InSight-doc-8B (runs missing on whole papers); EXAONE-4.5-33B and Fara1.5-9B (no protocol</text>
-<text x="12.00" y="427.00" font-size="7.5" fill="#6b7680" text-anchor="start">drive).</text>
+<path d="M 286.30 340.20 A 38.00 38.00 0 0 1 361.70 340.20" fill="none" stroke="#dfe5eb" stroke-width="0.6" stroke-dasharray="2 2.5"/>
+<text x="280.00" y="347.70" font-size="7" fill="#8794a1" text-anchor="middle" font-weight="bold">70%</text>
+<path d="M 245.96 335.06 A 78.67 78.67 0 0 1 402.04 335.06" fill="none" stroke="#dfe5eb" stroke-width="0.6" stroke-dasharray="2 2.5"/>
+<text x="245.96" y="342.56" font-size="7" fill="#8794a1" text-anchor="middle">75%</text>
+<path d="M 205.62 329.93 A 119.33 119.33 0 0 1 442.38 329.93" fill="none" stroke="#dfe5eb" stroke-width="0.6" stroke-dasharray="2 2.5"/>
+<text x="205.62" y="337.43" font-size="7" fill="#8794a1" text-anchor="middle">80%</text>
+<path d="M 165.28 324.79 A 160.00 160.00 0 0 1 482.72 324.79" fill="none" stroke="#dfe5eb" stroke-width="0.6" stroke-dasharray="2 2.5"/>
+<text x="165.28" y="332.29" font-size="7" fill="#8794a1" text-anchor="middle">85%</text>
+<path d="M 124.94 319.65 A 200.67 200.67 0 0 1 523.06 319.65" fill="none" stroke="#dfe5eb" stroke-width="0.6" stroke-dasharray="2 2.5"/>
+<text x="124.94" y="327.15" font-size="7" fill="#8794a1" text-anchor="middle">90%</text>
+<path d="M 84.60 314.52 A 241.33 241.33 0 0 1 563.40 314.52" fill="none" stroke="#dfe5eb" stroke-width="0.6" stroke-dasharray="2 2.5"/>
+<text x="84.60" y="322.02" font-size="7" fill="#8794a1" text-anchor="middle">95%</text>
+<path d="M 286.55 338.56 L 77.52 302.62 A 250.10 250.10 0 0 1 81.59 283.47 L 287.17 335.65 A 38 38 0 0 0 286.55 338.56 Z" fill="#2f78b8" fill-opacity="0.92" stroke="#1a5182" stroke-width="0.7"/>
+<text x="83.28" y="293.83" font-size="8.5" fill="#ffffff" text-anchor="start" font-weight="bold" transform="rotate(12.00 83.28 293.83)" dy="0.36em">Qwen3.8-27B</text>
+<text x="75.94" y="292.27" font-size="8.5" fill="#1a5182" text-anchor="end" font-weight="bold" transform="rotate(12.00 75.94 292.27)" dy="0.36em">96.1</text>
+<path d="M 287.27 335.26 L 85.98 281.87 A 246.26 246.26 0 0 1 91.64 263.44 L 288.14 332.41 A 38 38 0 0 0 287.27 335.26 Z" fill="#d9a028" fill-opacity="0.92" stroke="#9a7217" stroke-width="0.7"/>
+<text x="92.45" y="273.78" font-size="8.5" fill="#1d2a35" text-anchor="start" font-weight="bold" transform="rotate(17.10 92.45 273.78)" dy="0.36em">Claude Opus 5.5</text>
+<text x="85.28" y="271.57" font-size="8.5" fill="#9a7217" text-anchor="end" font-weight="bold" transform="rotate(17.10 85.28 271.57)" dy="0.36em">95.6</text>
+<path d="M 288.28 332.03 L 101.71 264.30 A 236.49 236.49 0 0 1 108.70 247.16 L 289.40 329.28 A 38 38 0 0 0 288.28 332.03 Z" fill="#2f78b8" fill-opacity="0.92" stroke="#1a5182" stroke-width="0.7"/>
+<text x="108.74" y="257.17" font-size="8.5" fill="#ffffff" text-anchor="start" font-weight="bold" transform="rotate(22.20 108.74 257.17)" dy="0.36em">Qwen3VL-30B-A3B</text>
+<text x="101.80" y="254.34" font-size="8.5" fill="#1a5182" text-anchor="end" font-weight="bold" transform="rotate(22.20 101.80 254.34)" dy="0.36em">94.4</text>
+<path d="M 289.57 328.91 L 111.70 245.77 A 234.34 234.34 0 0 1 120.11 229.47 L 290.94 326.27 A 38 38 0 0 0 289.57 328.91 Z" fill="#96522e" fill-opacity="0.92" stroke="#6b3a20" stroke-width="0.7"/>
+<text x="119.30" y="239.37" font-size="8.5" fill="#ffffff" text-anchor="start" font-weight="bold" transform="rotate(27.29 119.30 239.37)" dy="0.36em">Holo4-35B-A3B</text>
+<text x="112.64" y="235.94" font-size="8.5" fill="#6b3a20" text-anchor="end" font-weight="bold" transform="rotate(27.29 112.64 235.94)" dy="0.36em">94.1</text>
+<path d="M 291.14 325.91 L 122.87 228.18 A 232.60 232.60 0 0 1 132.62 212.80 L 292.73 323.40 A 38 38 0 0 0 291.14 325.91 Z" fill="#2f78b8" fill-opacity="0.92" stroke="#1a5182" stroke-width="0.7"/>
+<text x="130.97" y="222.54" font-size="8.5" fill="#ffffff" text-anchor="start" font-weight="bold" transform="rotate(32.39 130.97 222.54)" dy="0.36em">Qwen3.6-35B-A3B Q8_0</text>
+<text x="124.64" y="218.52" font-size="8.5" fill="#1a5182" text-anchor="end" font-weight="bold" transform="rotate(32.39 124.64 218.52)" dy="0.36em">93.9</text>
+<path d="M 292.97 323.07 L 134.76 211.28 A 231.72 231.72 0 0 1 145.80 196.88 L 294.78 320.71 A 38 38 0 0 0 292.97 323.07 Z" fill="#2f78b8" fill-opacity="0.92" stroke="#1a5182" stroke-width="0.7"/>
+<text x="143.32" y="206.41" font-size="8.5" fill="#ffffff" text-anchor="start" font-weight="bold" transform="rotate(37.49 143.32 206.41)" dy="0.36em">Qwen3VL-32B</text>
+<text x="137.37" y="201.84" font-size="8.5" fill="#1a5182" text-anchor="end" font-weight="bold" transform="rotate(37.49 137.37 201.84)" dy="0.36em">93.8</text>
+<path d="M 295.04 320.40 L 148.74 196.13 A 229.95 229.95 0 0 1 160.93 182.88 L 297.05 318.21 A 38 38 0 0 0 295.04 320.40 Z" fill="#2f9e63" fill-opacity="0.92" stroke="#1c6b41" stroke-width="0.7"/>
+<text x="157.65" y="192.10" font-size="8.5" fill="#1d2a35" text-anchor="start" font-weight="bold" transform="rotate(42.59 157.65 192.10)" dy="0.36em">Gemma4-31B</text>
+<text x="152.13" y="187.02" font-size="8.5" fill="#1c6b41" text-anchor="end" font-weight="bold" transform="rotate(42.59 152.13 187.02)" dy="0.36em">93.6</text>
+<path d="M 297.34 317.92 L 168.50 187.08 A 221.63 221.63 0 0 1 181.33 175.40 L 299.54 315.92 A 38 38 0 0 0 297.34 317.92 Z" fill="#2f9e63" fill-opacity="0.92" stroke="#1c6b41" stroke-width="0.7"/>
+<text x="177.50" y="184.07" font-size="8.5" fill="#1d2a35" text-anchor="start" font-weight="bold" transform="rotate(47.69 177.50 184.07)" dy="0.36em">Gemma4-12B (CUDA)</text>
+<text x="172.45" y="178.53" font-size="8.5" fill="#1c6b41" text-anchor="end" font-weight="bold" transform="rotate(47.69 172.45 178.53)" dy="0.36em">92.6</text>
+<path d="M 299.85 315.66 L 183.24 173.99 A 221.49 221.49 0 0 1 197.04 163.50 L 302.22 313.86 A 38 38 0 0 0 299.85 315.66 Z" fill="#2f9e63" fill-opacity="0.92" stroke="#1c6b41" stroke-width="0.7"/>
+<text x="192.46" y="171.80" font-size="8.5" fill="#1d2a35" text-anchor="start" font-weight="bold" transform="rotate(52.78 192.46 171.80)" dy="0.36em">Gemma4-26B-A4B</text>
+<text x="187.92" y="165.82" font-size="8.5" fill="#1c6b41" text-anchor="end" font-weight="bold" transform="rotate(52.78 187.92 165.82)" dy="0.36em">92.6</text>
+<path d="M 302.55 313.63 L 200.90 164.96 A 218.10 218.10 0 0 1 215.36 155.88 L 305.07 312.05 A 38 38 0 0 0 302.55 313.63 Z" fill="#96522e" fill-opacity="0.92" stroke="#6b3a20" stroke-width="0.7"/>
+<text x="210.17" y="163.67" font-size="8.5" fill="#ffffff" text-anchor="start" font-weight="bold" transform="rotate(57.88 210.17 163.67)" dy="0.36em">MiniCPM-V4.7-35B-A3B</text>
+<text x="206.18" y="157.31" font-size="8.5" fill="#6b3a20" text-anchor="end" font-weight="bold" transform="rotate(57.88 206.18 157.31)" dy="0.36em">92.1</text>
+<path d="M 305.43 311.85 L 218.41 156.55 A 216.02 216.02 0 0 1 233.47 148.87 L 308.07 310.50 A 38 38 0 0 0 305.43 311.85 Z" fill="url(#hatch-gold)" stroke="#9a7217" stroke-width="0.7"/>
+<text x="227.68" y="156.13" font-size="8.5" fill="#1d2a35" text-anchor="start" font-weight="bold" transform="rotate(62.98 227.68 156.13)" dy="0.36em" paint-order="stroke" stroke="#f0d089" stroke-width="2.2" stroke-linejoin="round">Claude Opus 5.5 (naive)</text>
+<text x="224.28" y="149.44" font-size="8.5" fill="#9a7217" text-anchor="end" font-weight="bold" transform="rotate(62.98 224.28 149.44)" dy="0.36em">91.9</text>
+<path d="M 308.44 310.33 L 236.11 149.12 A 214.69 214.69 0 0 1 251.70 142.84 L 311.20 309.22 A 38 38 0 0 0 308.44 310.33 Z" fill="#2f78b8" fill-opacity="0.92" stroke="#1a5182" stroke-width="0.7"/>
+<text x="245.34" y="149.54" font-size="8.5" fill="#ffffff" text-anchor="start" font-weight="bold" transform="rotate(68.08 245.34 149.54)" dy="0.36em">Qwen3.6-35B-A3B</text>
+<text x="242.54" y="142.58" font-size="8.5" fill="#1a5182" text-anchor="end" font-weight="bold" transform="rotate(68.08 242.54 142.58)" dy="0.36em">91.7</text>
+<path d="M 311.59 309.08 L 256.10 148.56 A 207.85 207.85 0 0 1 271.68 143.85 L 314.43 308.22 A 38 38 0 0 0 311.59 309.08 Z" fill="#2f9e63" fill-opacity="0.92" stroke="#1c6b41" stroke-width="0.7"/>
+<text x="265.00" y="149.88" font-size="8.5" fill="#1d2a35" text-anchor="start" font-weight="bold" transform="rotate(73.18 265.00 149.88)" dy="0.36em">Gemma4-12B QAT</text>
+<text x="262.83" y="142.70" font-size="8.5" fill="#1c6b41" text-anchor="end" font-weight="bold" transform="rotate(73.18 262.83 142.70)" dy="0.36em">90.9</text>
+<path d="M 314.83 308.12 L 279.50 166.10 A 184.36 184.36 0 0 1 293.63 163.16 L 317.74 307.52 A 38 38 0 0 0 314.83 308.12 Z" fill="url(#hatch-rust)" stroke="#6b3a20" stroke-width="0.7"/>
+<text x="287.35" y="168.41" font-size="8.5" fill="#1d2a35" text-anchor="start" font-weight="bold" transform="rotate(78.27 287.35 168.41)" dy="0.36em" paint-order="stroke" stroke="#d5baab" stroke-width="2.2" stroke-linejoin="round">88.0</text>
+<text x="285.82" y="161.06" font-size="8.5" fill="#6b3a20" text-anchor="end" font-weight="bold" transform="rotate(78.27 285.82 161.06)" dy="0.36em">Holo4-35B-A3B (naive)</text>
+<path d="M 318.14 307.45 L 295.70 163.67 A 183.52 183.52 0 0 1 309.97 162.01 L 321.10 307.11 A 38 38 0 0 0 318.14 307.45 Z" fill="#2f9e63" fill-opacity="0.92" stroke="#1c6b41" stroke-width="0.7"/>
+<text x="303.28" y="166.68" font-size="8.5" fill="#1d2a35" text-anchor="start" font-weight="bold" transform="rotate(83.37 303.28 166.68)" dy="0.36em">87.9</text>
+<text x="302.41" y="159.23" font-size="8.5" fill="#1c6b41" text-anchor="end" font-weight="bold" transform="rotate(83.37 302.41 159.23)" dy="0.36em">Gemma4-12B (Metal)</text>
+<path d="M 321.50 307.08 L 311.96 162.46 A 182.94 182.94 0 0 1 326.28 162.07 L 324.47 307.00 A 38 38 0 0 0 321.50 307.08 Z" fill="url(#hatch-rust)" stroke="#6b3a20" stroke-width="0.7"/>
+<text x="319.22" y="166.12" font-size="8.5" fill="#1d2a35" text-anchor="start" font-weight="bold" transform="rotate(88.47 319.22 166.12)" dy="0.36em" paint-order="stroke" stroke="#d5baab" stroke-width="2.2" stroke-linejoin="round">87.8</text>
+<text x="319.02" y="158.63" font-size="8.5" fill="#6b3a20" text-anchor="end" font-weight="bold" transform="rotate(88.47 319.02 158.63)" dy="0.36em">Ministral-3-8B (naive)</text>
+<path d="M 324.88 307.01 L 328.19 164.01 A 181.04 181.04 0 0 1 342.33 164.89 L 327.85 307.20 A 38 38 0 0 0 324.88 307.01 Z" fill="url(#hatch-rust)" stroke="#6b3a20" stroke-width="0.7"/>
+<text x="335.02" y="168.30" font-size="8.5" fill="#1d2a35" text-anchor="end" font-weight="bold" transform="rotate(-86.43 335.02 168.30)" dy="0.36em" paint-order="stroke" stroke="#d5baab" stroke-width="2.2" stroke-linejoin="round">87.6</text>
+<text x="335.49" y="160.82" font-size="8.5" fill="#6b3a20" text-anchor="start" font-weight="bold" transform="rotate(-86.43 335.49 160.82)" dy="0.36em">MiniCPM-V4.7-35B-A3B (naive)</text>
+<path d="M 328.25 307.24 L 343.79 169.21 A 176.90 176.90 0 0 1 357.48 171.30 L 331.19 307.69 A 38 38 0 0 0 328.25 307.24 Z" fill="#2f78b8" fill-opacity="0.92" stroke="#1a5182" stroke-width="0.7"/>
+<text x="350.05" y="174.07" font-size="8.5" fill="#ffffff" text-anchor="end" font-weight="bold" transform="rotate(-81.33 350.05 174.07)" dy="0.36em">Qwen3.5-9B</text>
+<text x="351.18" y="166.66" font-size="8.5" fill="#1a5182" text-anchor="start" font-weight="bold" transform="rotate(-81.33 351.18 166.66)" dy="0.36em">87.1</text>
+<path d="M 331.59 307.77 L 358.99 173.35 A 175.18 175.18 0 0 1 372.31 176.61 L 334.48 308.47 A 38 38 0 0 0 331.59 307.77 Z" fill="url(#hatch-qwen)" stroke="#1a5182" stroke-width="0.7"/>
+<text x="364.73" y="178.73" font-size="8.5" fill="#1d2a35" text-anchor="end" font-weight="bold" transform="rotate(-76.24 364.73 178.73)" dy="0.36em" paint-order="stroke" stroke="#aecde9" stroke-width="2.2" stroke-linejoin="round">86.9</text>
+<text x="366.51" y="171.45" font-size="8.5" fill="#1a5182" text-anchor="start" font-weight="bold" transform="rotate(-76.24 366.51 171.45)" dy="0.36em">Qwen3.8-27B (naive)</text>
+<path d="M 334.87 308.59 L 373.37 179.60 A 172.61 172.61 0 0 1 386.16 183.97 L 337.68 309.55 A 38 38 0 0 0 334.87 308.59 Z" fill="#2f78b8" fill-opacity="0.92" stroke="#1a5182" stroke-width="0.7"/>
+<text x="378.51" y="185.44" font-size="8.5" fill="#ffffff" text-anchor="end" font-weight="bold" transform="rotate(-71.14 378.51 185.44)" dy="0.36em">Qwen3VL-8B</text>
+<text x="380.94" y="178.35" font-size="8.5" fill="#1a5182" text-anchor="start" font-weight="bold" transform="rotate(-71.14 380.94 178.35)" dy="0.36em">86.6</text>
+<path d="M 338.06 309.70 L 386.89 187.12 A 169.95 169.95 0 0 1 399.04 192.52 L 340.78 310.91 A 38 38 0 0 0 338.06 309.70 Z" fill="url(#hatch-gemma)" stroke="#1c6b41" stroke-width="0.7"/>
+<text x="391.39" y="193.35" font-size="8.5" fill="#1d2a35" text-anchor="end" font-weight="bold" transform="rotate(-66.04 391.39 193.35)" dy="0.36em" paint-order="stroke" stroke="#abd9c0" stroke-width="2.2" stroke-linejoin="round">86.2</text>
+<text x="394.44" y="186.50" font-size="8.5" fill="#1c6b41" text-anchor="start" font-weight="bold" transform="rotate(-66.04 394.44 186.50)" dy="0.36em">Gemma4-26B-A4B (naive)</text>
+<path d="M 341.14 311.09 L 398.94 196.75 A 166.12 166.12 0 0 1 410.31 203.06 L 343.74 312.53 A 38 38 0 0 0 341.14 311.09 Z" fill="#96522e" fill-opacity="0.92" stroke="#6b3a20" stroke-width="0.7"/>
+<text x="402.74" y="203.29" font-size="8.5" fill="#ffffff" text-anchor="end" font-weight="bold" transform="rotate(-60.94 402.74 203.29)" dy="0.36em">Ministral-3-8B</text>
+<text x="406.38" y="196.74" font-size="8.5" fill="#6b3a20" text-anchor="start" font-weight="bold" transform="rotate(-60.94 406.38 196.74)" dy="0.36em">85.8</text>
+<path d="M 344.09 312.74 L 410.00 206.90 A 162.69 162.69 0 0 1 420.54 214.05 L 346.55 314.41 A 38 38 0 0 0 344.09 312.74 Z" fill="url(#hatch-qwen)" stroke="#1a5182" stroke-width="0.7"/>
+<text x="413.10" y="213.68" font-size="8.5" fill="#1d2a35" text-anchor="end" font-weight="bold" transform="rotate(-55.84 413.10 213.68)" dy="0.36em" paint-order="stroke" stroke="#aecde9" stroke-width="2.2" stroke-linejoin="round">85.3</text>
+<text x="417.31" y="207.48" font-size="8.5" fill="#1a5182" text-anchor="start" font-weight="bold" transform="rotate(-55.84 417.31 207.48)" dy="0.36em">Qwen3VL-32B (naive)</text>
+<path d="M 346.88 314.66 L 421.37 215.84 A 161.75 161.75 0 0 1 431.18 223.85 L 349.18 316.54 A 38 38 0 0 0 346.88 314.66 Z" fill="url(#hatch-gemma)" stroke="#1c6b41" stroke-width="0.7"/>
+<text x="423.82" y="222.85" font-size="8.5" fill="#1d2a35" text-anchor="end" font-weight="bold" transform="rotate(-50.75 423.82 222.85)" dy="0.36em" paint-order="stroke" stroke="#abd9c0" stroke-width="2.2" stroke-linejoin="round">85.2</text>
+<text x="428.57" y="217.04" font-size="8.5" fill="#1c6b41" text-anchor="start" font-weight="bold" transform="rotate(-50.75 428.57 217.04)" dy="0.36em">Gemma4-12B QAT (naive)</text>
+<path d="M 349.48 316.81 L 429.92 227.82 A 157.96 157.96 0 0 1 438.76 236.46 L 351.61 318.89 A 38 38 0 0 0 349.48 316.81 Z" fill="url(#hatch-gemma)" stroke="#1c6b41" stroke-width="0.7"/>
+<text x="431.63" y="234.91" font-size="8.5" fill="#1d2a35" text-anchor="end" font-weight="bold" transform="rotate(-45.65 431.63 234.91)" dy="0.36em" paint-order="stroke" stroke="#abd9c0" stroke-width="2.2" stroke-linejoin="round">84.7</text>
+<text x="436.87" y="229.55" font-size="8.5" fill="#1c6b41" text-anchor="start" font-weight="bold" transform="rotate(-45.65 436.87 229.55)" dy="0.36em">Gemma4-31B (naive)</text>
+<path d="M 351.89 319.19 L 438.74 238.78 A 156.36 156.36 0 0 1 446.70 248.08 L 353.82 321.45 A 38 38 0 0 0 351.89 319.19 Z" fill="url(#hatch-qwen)" stroke="#1a5182" stroke-width="0.7"/>
+<text x="439.77" y="245.95" font-size="8.5" fill="#1d2a35" text-anchor="end" font-weight="bold" transform="rotate(-40.55 439.77 245.95)" dy="0.36em" paint-order="stroke" stroke="#aecde9" stroke-width="2.2" stroke-linejoin="round">84.6</text>
+<text x="445.47" y="241.08" font-size="8.5" fill="#1a5182" text-anchor="start" font-weight="bold" transform="rotate(-40.55 445.47 241.08)" dy="0.36em">Qwen3.6-35B-A3B (naive)</text>
+<path d="M 354.07 321.77 L 446.00 250.73 A 154.18 154.18 0 0 1 453.00 260.56 L 355.79 324.19 A 38 38 0 0 0 354.07 321.77 Z" fill="#96522e" fill-opacity="0.92" stroke="#6b3a20" stroke-width="0.7"/>
+<text x="446.34" y="257.89" font-size="8.5" fill="#ffffff" text-anchor="end" font-weight="bold" transform="rotate(-35.45 446.34 257.89)" dy="0.36em">84.3</text>
+<text x="452.45" y="253.54" font-size="8.5" fill="#6b3a20" text-anchor="start" font-weight="bold" transform="rotate(-35.45 452.45 253.54)" dy="0.36em">Muse Glimmer 30B</text>
+<path d="M 356.01 324.53 L 450.95 263.82 A 150.68 150.68 0 0 1 456.91 274.00 L 357.52 327.10 A 38 38 0 0 0 356.01 324.53 Z" fill="#96522e" fill-opacity="0.92" stroke="#6b3a20" stroke-width="0.7"/>
+<text x="450.58" y="270.88" font-size="8.5" fill="#ffffff" text-anchor="end" font-weight="bold" transform="rotate(-30.35 450.58 270.88)" dy="0.36em">83.9</text>
+<text x="457.05" y="267.09" font-size="8.5" fill="#6b3a20" text-anchor="start" font-weight="bold" transform="rotate(-30.35 457.05 267.09)" dy="0.36em">GLM-4.6V-Flash</text>
+<path d="M 357.71 327.45 L 423.80 293.05 A 112.51 112.51 0 0 1 427.56 301.02 L 358.98 330.15 A 38 38 0 0 0 357.71 327.45 Z" fill="url(#hatch-rust)" stroke="#6b3a20" stroke-width="0.7"/>
+<line x1="428.02" y1="295.93" x2="434.06" y2="293.08" stroke="#b9c2cb" stroke-width="0.6" stroke-dasharray="1.5 1.8"/>
+<text x="436.32" y="292.02" font-size="8.5" fill="#6b3a20" text-anchor="start" font-weight="bold" transform="rotate(-25.25 436.32 292.02)" dy="0.36em">79.2  Agents-A1-35B (naive)</text>
+<path d="M 359.13 330.52 L 407.12 310.74 A 89.90 89.90 0 0 1 409.55 317.35 L 360.16 333.31 A 38 38 0 0 0 359.13 330.52 Z" fill="#96522e" fill-opacity="0.92" stroke="#6b3a20" stroke-width="0.7"/>
+<line x1="410.74" y1="313.16" x2="438.24" y2="303.07" stroke="#b9c2cb" stroke-width="0.6" stroke-dasharray="1.5 1.8"/>
+<text x="440.58" y="302.21" font-size="8.5" fill="#6b3a20" text-anchor="start" font-weight="bold" transform="rotate(-20.16 440.58 302.21)" dy="0.36em">76.4  Sage-A1.5</text>
+<path d="M 360.83 335.65 L 367.93 333.85 A 45.32 45.32 0 0 1 368.66 337.32 L 361.45 338.56 A 38 38 0 0 0 360.83 335.65 Z" fill="#cdd3d9" stroke="#7b8691" stroke-width="0.7"/>
+<line x1="361.17" y1="337.10" x2="498.17" y2="307.98" stroke="#4f5b66" stroke-width="0.9"/>
+<circle cx="361.17" cy="337.10" r="1.8" fill="#4f5b66"/>
+<circle cx="498.17" cy="307.98" r="1.8" fill="#4f5b66"/>
+<text x="504.53" y="306.63" font-size="8.5" fill="#4f5b66" text-anchor="start" font-weight="bold" transform="rotate(-12.00 504.53 306.63)" dy="3.06">the other 21 arms</text>
+<text x="504.53" y="306.63" font-size="8.5" fill="#4f5b66" text-anchor="start" transform="rotate(-12.00 504.53 306.63)" dy="12.83">median 65.9</text>
+<circle cx="324" cy="345" r="34" fill="#dcebfa" stroke="#4a86c2" stroke-width="1.3"/>
+<text x="324.00" y="344.00" font-size="9" fill="#153c60" text-anchor="middle" font-weight="bold">Claude Code</text>
+<text x="324.00" y="354.00" font-size="6.5" fill="#2c567e" text-anchor="middle">fleet orchestration</text>
+<line x1="324" y1="379" x2="324" y2="384" stroke="#c2711d" stroke-width="1.6"/>
+<rect x="12" y="384" width="624" height="24" rx="5" fill="#fff3df" stroke="#e3a75c" stroke-width="1"/>
+<text x="324.00" y="394.00" font-size="8.5" fill="#8a4a05" text-anchor="middle" font-weight="bold">The hand that holds the fan — human direction &amp; ground truth</text>
+<text x="324.00" y="404.00" font-size="7.5" fill="#5c4326" text-anchor="middle">Huilong Fu (Research Lead) · Navid Zobeiry (Supervisor) · Ryan S. Hong (MS Student) — UW MSE</text>
+<rect x="12" y="351.5" width="10" height="7" rx="1" fill="#d9a028" stroke="#9a7217" stroke-width="0.6"/>
+<text x="25.00" y="358.00" font-size="8" fill="#233340" text-anchor="start">Claude API</text>
+<rect x="96" y="351.5" width="10" height="7" rx="1" fill="#2f78b8" stroke="#1a5182" stroke-width="0.6"/>
+<text x="109.00" y="358.00" font-size="8" fill="#233340" text-anchor="start">Qwen family</text>
+<rect x="12" y="362.5" width="10" height="7" rx="1" fill="#2f9e63" stroke="#1c6b41" stroke-width="0.6"/>
+<text x="25.00" y="369.00" font-size="8" fill="#233340" text-anchor="start">Gemma family</text>
+<rect x="96" y="362.5" width="10" height="7" rx="1" fill="#96522e" stroke="#6b3a20" stroke-width="0.6"/>
+<text x="109.00" y="369.00" font-size="8" fill="#233340" text-anchor="start">other local</text>
+<rect x="518.06" y="348" width="10" height="7" rx="1" fill="url(#hatch-gold)" stroke="#9a7217" stroke-width="0.6"/>
+<text x="531.06" y="354.50" font-size="8" fill="#233340" text-anchor="start">hatched = naive prompt</text>
+<rect x="518.06" y="358.5" width="10" height="7" rx="1" fill="#cdd3d9" stroke="#7b8691" stroke-width="0.6"/>
+<line x1="519.56" y1="362" x2="526.56" y2="362" stroke="#4f5b66" stroke-width="0.8"/>
+<circle cx="519.56" cy="362" r="1.3" fill="#4f5b66"/>
+<circle cx="526.56" cy="362" r="1.3" fill="#4f5b66"/>
+<text x="531.06" y="365.00" font-size="8" fill="#233340" text-anchor="start">other 21 arms: median, range</text>
+<text x="12.00" y="418.00" font-size="7.5" fill="#6b7680" text-anchor="start">The 30 arms with the highest value-aware F1 (the first 30 rows of the Dev-13 table; the same arms in every Dev-13 fan), sorted by row F1. An arm is one model under one prompt, so a</text>
+<text x="12.00" y="427.00" font-size="7.5" fill="#6b7680" text-anchor="start">model can appear twice; Q8_0 and Claude Opus 5 API count as separate models. Blade length = row F1, linear from 70% at the root to 100%. Grey blade = median of the other 21 ranked</text>
+<text x="12.00" y="436.00" font-size="7.5" fill="#6b7680" text-anchor="start">arms; line = their range (11.5–87.2; values below the axis start sit at the root). Not shown: InSight-doc-8B (runs missing on whole papers); EXAONE-4.5-33B and Fara1.5-9B (no protocol</text>
+<text x="12.00" y="445.00" font-size="7.5" fill="#6b7680" text-anchor="start">drive).</text>
 </svg>

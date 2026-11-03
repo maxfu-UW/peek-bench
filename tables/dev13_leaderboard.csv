@@ -1,60 +1,55 @@
 model,prompt,family,class,host,ranked,papers,runs,sweeps,value_aware_f1,row_f1,row_f1_sd,uts_credit,uts_mape_pct,false_fill_pct,row_recall,cell_acc,min_per_run,rank_va,rank_f1,arm_key
 Qwen3.8-27B,eng,Qwen,"Open-weight, dense",Mac mini M4 Pro (Metal),True,13,113,3,95.73,96.08,0.6065,99.59,0.5334,15.16,100,95.8,14.89,1,1,Qwen3.8-27B
-Qwen3.6-35B-A3B Q8_0,eng,Qwen,"Open-weight, MoE",Mac mini M4 Pro (Metal),True,13,39,1,93.18,93.93,,99.12,0.7714,14.81,99.49,95.63,4.759,2,4,Qwen3.6-35B Q8_0
-Holo4-35B-A3B,eng,Other local,"Open-weight, MoE",Mac mini M4 Pro (Metal),True,13,37,1,93.1,94.14,,98.76,1.019,14.66,98.48,94.17,1.681,3,3,Holo4-35B-A3B (37)
-Claude Opus 5 API (v1 era),eng,Claude API,Claude (API),API,True,13,39,1,92.88,93.31,,99.46,0.4858,7.404,97.58,96.23,,4,7,Claude API (v1 era)
-Claude Opus 5,naive,Claude API,Claude (API),API,True,13,39,3,91.08,91.39,0.4352,99.55,0.4633,1.233,97.67,97.64,,5,12,Opus5 agentic nv
-Gemma4-31B,eng,Gemma,"Open-weight, dense",Mac mini M4 Pro (Metal),True,13,39,1,90.72,93.6,,97.03,1.772,19.75,99.39,95.08,15.19,6,6,Gemma4-31B dense
-Qwen3.6-35B-A3B,eng,Qwen,"Open-weight, MoE",Mac mini M4 Pro (Metal),True,13,117,3,90.69,91.72,0.7331,98.82,0.8329,13.99,96.01,95.3,4.375,7,11,Qwen3.6-35B-A3B
-Claude Fable 5,naive,Claude API,Claude (API),API,True,13,39,3,90.54,90.84,0.04885,99.57,0.3975,3.7,100,97.97,,8,14,Fable5 agentic naive
-Claude Opus 4.8,naive,Claude API,Claude (API),API,True,13,39,3,89.09,90.08,0.4726,98.12,1.132,0,96.09,96.18,,9,15,Opus4.8 agentic nv
-MiniCPM-V4.7-35B-A3B,eng,Other local,"Open-weight, MoE",Mac mini M4 Pro (Metal),True,13,39,1,88.67,92.14,,96.39,1.664,3.704,99.23,93.89,1.182,10,10,MiniCPM-V4.7-35B-A3B
-Gemma4-26B-A4B,eng,Gemma,"Open-weight, MoE",Mac mini M4 Pro (Metal),True,13,117,3,87.91,92.56,0.3945,95.07,2.203,25.92,99.15,93.68,3.635,11,9,Gemma4-26B-A4B MoE
-Claude Opus 4.8,eng,Claude API,Claude (API),API,True,13,39,3,87.88,88.28,0.302,99.5,0.3306,1.233,100,97.29,,12,17,Opus4.8 agentic eng
-Claude Fable 5,eng,Claude API,Claude (API),API,True,13,39,3,87.86,88.45,0.1554,99.11,0.4883,3.7,100,97.43,,13,16,Fable5 agentic eng
-Claude Opus 5,eng,Claude API,Claude (API),API,True,13,39,3,87.84,88.27,0.8083,99.45,0.3917,2.467,98.83,96.9,,14,18,Opus5 agentic eng
-Qwen3VL-30B-A3B,eng,Qwen,"Open-weight, MoE",Mac mini M4 Pro (Metal),True,13,109,3,87.14,94.4,1.684,91.82,3.173,89.47,94.59,89.51,5.109,15,2,Qwen3VL-30B-A3B
-Qwen3VL-32B,eng,Qwen,"Open-weight, dense",Mac mini M4 Pro (Metal),True,13,114,3,86.89,93.82,0.6535,92.17,2.921,54.86,96.1,92.42,8.332,16,5,Qwen3VL-32B
-Gemma4-12B QAT,eng,Gemma,"Open-weight, dense",RTX A2000 12 GB (CUDA),True,13,117,3,86.03,90.88,1.144,94.83,2.278,35.87,95.13,92.5,14.79,17,13,Gemma4-12BQAT CUDA
-Qwen3.5-9B,eng,Qwen,"Open-weight, dense",RTX A2000 12 GB (CUDA),True,13,117,3,85.58,87.08,2.955,98.09,1.016,38.54,89.04,92.08,9.235,18,24,Qwen3.5-9B
-Qwen3.8-27B,naive,Qwen,"Open-weight, dense",Mac mini M4 Pro (Metal),True,13,39,1,85.3,86.87,,97.97,1.018,16.05,94.22,93.94,11.48,19,25,Qwen3.8-27B NAIVE
-Holo4-35B-A3B,naive,Other local,"Open-weight, MoE",Mac mini M4 Pro (Metal),True,13,37,1,84.5,87.99,,93.45,2.619,26,91.29,90.8,0.8268,20,19,Holo4-35B-A3B NAIVE (37)
-Gemma4-12B (CUDA),eng,Gemma,"Open-weight, dense",RTX A2000 12 GB (CUDA),True,13,39,1,83.27,92.58,,89.04,4.092,33.83,95.78,90.21,23.36,21,8,Gemma4-12B CUDA
-MiniCPM-V4.7-35B-A3B,naive,Other local,"Open-weight, MoE",Mac mini M4 Pro (Metal),True,13,39,1,82.99,87.59,,92.95,3.154,30.86,92.97,90.61,0.8287,22,22,MiniCPM-V4.7-35B-A3B NAIVE
-Gemma4-12B QAT,naive,Gemma,"Open-weight, dense",RTX A2000 12 GB (CUDA),True,13,39,1,82.66,85.22,,93.75,3.235,23.46,93.47,90.98,9.083,23,30,Gemma4-12BQAT CUDA NAIVE
-Gemma4-31B,naive,Gemma,"Open-weight, dense",Mac mini M4 Pro (Metal),True,13,39,1,82.27,84.75,,95.87,2.031,25.64,91.92,93.14,11.93,24,31,Gemma4-31B NAIVE
-Qwen3.6-35B-A3B,naive,Qwen,"Open-weight, MoE",Mac mini M4 Pro (Metal),True,13,117,3,81.99,84.55,1.736,93.75,2.86,9.877,86.86,92.1,2.192,25,32,Qwen3.6-35B NAIVE
-Muse Glimmer 30B,eng,Other local,"Open-weight, dense",Mac mini M4 Pro (Metal),True,13,39,1,81.51,84.28,,96.33,2.227,20.99,94.08,91.53,8.483,26,33,Muse Glimmer 30B
-Qwen3VL-32B,naive,Qwen,"Open-weight, dense",Mac mini M4 Pro (Metal),True,13,39,1,81.21,85.33,,94.89,2.18,22.43,92.65,89.31,10.52,27,29,Qwen3VL-32B NAIVE
-Gemma4-26B-A4B,naive,Gemma,"Open-weight, MoE",Mac mini M4 Pro (Metal),True,13,39,1,81.18,86.22,,91.99,3.573,12.34,90.87,92.23,3.034,28,27,Gemma4-26B-A4B NAIVE
-Gemma4-12B (Metal),eng,Gemma,"Open-weight, dense",Mac mini M4 Pro (Metal),True,13,39,1,80.94,87.89,,91.03,3.503,36,88.86,91.25,12.49,29,20,Gemma4-12B Metal
-Qwen3VL-8B,eng,Qwen,"Open-weight, dense",RTX A2000 12 GB (CUDA),True,13,100,3,80.88,86.55,0.9773,91.95,3.512,73.03,90,88.56,3.508,30,26,Qwen3VL-8B (38)
-GLM-4.6V-Flash,eng,Other local,"Open-weight, dense",RTX A2000 12 GB (CUDA),True,13,117,3,78.2,83.85,5.493,90.78,3.502,28.33,83.14,90.27,3.522,31,34,GLM-4.6V-Flash
-Agents-A1-35B,naive,Other local,"Open-weight, MoE",Mac mini M4 Pro (Metal),True,13,39,1,77.85,79.16,,98.05,1.074,29.17,82.79,94.26,4.37,32,36,Agents-A1-35B NAIVE
-Ministral-3-8B,eng,Other local,"Open-weight, dense",RTX A2000 12 GB (CUDA),True,13,113,3,76.68,85.75,2.526,87.56,4.478,62.01,83.99,92.42,1.572,33,28,Ministral-3-8B
-Ministral-3-8B,naive,Other local,"Open-weight, dense",RTX A2000 12 GB (CUDA),True,13,39,1,75.61,87.82,,85.37,6.233,23.07,87.56,86.46,1.243,34,21,Ministral-3-8B NAIVE
-Sage-A1.5,eng,Other local,"Open-weight, MoE",Mac mini M4 Pro (Metal),True,13,38,1,75.39,76.38,,98.7,0.8055,17.54,77.63,94.24,7.744,35,39,Sage-A1.5 (38)
-Qwen3.5-4B,eng,Qwen,"Open-weight, dense",RTX A2000 12 GB (CUDA),True,13,114,3,74.01,77.18,4.169,95.43,1.994,30.3,79.99,90.35,11.7,36,38,Qwen3.5-4B
-Qwen3.5-9B,naive,Qwen,"Open-weight, dense",RTX A2000 12 GB (CUDA),True,13,39,1,73.93,76.06,,95.62,1.971,26.54,81.41,91.79,4.32,37,40,Qwen3.5-9B NAIVE
-Gemma4-E4B,eng,Gemma,"Open-weight, dense",RTX A2000 12 GB (CUDA),True,13,117,3,73.45,82.02,0.6525,88.43,6.365,12.33,81.66,86.6,1.872,38,35,Gemma4-E4B eng x3
-Qwen3VL-30B-A3B,naive,Qwen,"Open-weight, MoE",Mac mini M4 Pro (Metal),True,13,39,1,73.3,87.22,,80.95,8.729,38.28,91.25,87.04,8.454,39,23,Qwen3VL-30B-A3B NAIVE
-Agents-A1-35B,eng,Other local,"Open-weight, MoE",Mac mini M4 Pro (Metal),True,13,39,1,72.43,73.92,,97.04,1.637,13.64,79.74,91.68,7.193,40,41,Agents-A1-35B
-Qwen3VL-8B,naive,Qwen,"Open-weight, dense",RTX A2000 12 GB (CUDA),True,13,36,1,68.81,77.24,,83.1,7.585,22.91,81.3,79.43,2.798,41,37,Qwen3VL-8B NAIVE (36)
-Nemotron-Omni-30B-A3B,eng,Other local,"Open-weight, MoE",Mac mini M4 Pro (Metal),True,13,39,1,66.73,72.22,,89.88,4.229,41.02,75.72,89.58,6.7,42,42,Nemotron-30B-A3B
-Nemotron-3.5-Bolt-E4B,naive,Other local,"Open-weight, dense",Mac mini M4 Pro (Metal),True,13,39,1,65.72,67.81,,94.88,2.055,23.33,65.84,91.61,1.062,43,44,Bolt-E4B NAIVE
-GLM-4.6V-Flash,naive,Other local,"Open-weight, dense",RTX A2000 12 GB (CUDA),True,13,39,1,65.48,67.5,,93.43,2.663,27.16,65.98,85.26,2.428,44,45,GLM-4.6V-Flash NAIVE
-Nemotron-Omni-30B-A3B,naive,Other local,"Open-weight, MoE",Mac mini M4 Pro (Metal),True,13,39,1,65.27,68.88,,89.2,5.938,32.69,69.48,89.39,2.201,45,43,Nemotron-30B-A3B NAIVE
-Qwen3.5-4B,naive,Qwen,"Open-weight, dense",RTX A2000 12 GB (CUDA),True,13,39,1,64.08,65.36,,96.16,2.791,16,63.21,91.8,4.19,46,47,Qwen3.5-4B NAIVE
-Gemma4-E4B,naive,Gemma,"Open-weight, dense",RTX A2000 12 GB (CUDA),True,13,117,3,60.62,64.51,0.5174,90.66,5.544,9.882,62.83,84.85,1.047,47,48,Gemma4-E4B naive x3
-Muse Glimmer 30B,naive,Other local,"Open-weight, dense",Mac mini M4 Pro (Metal),True,13,39,1,60.22,61.81,,96.77,1.56,11.76,67.44,94.11,8.978,48,51,Muse Glimmer 30B NAIVE
-InternVL3.5-30B-A3B,eng,Other local,"Open-weight, MoE",Mac mini M4 Pro (Metal),True,13,35,1,60.13,63.94,,92.72,3.077,75.55,66.06,83.37,2.281,49,49,InternVL3.5-30B(35)
-lift-9B,naive,Other local,"Open-weight, dense",RTX A2000 12 GB (CUDA),True,13,34,1,58.85,63.78,,86.46,6.538,42.86,66.42,85.57,1.237,50,50,lift-9B NAIVE (34)
-Gemma3-4B (LM Studio),naive,Gemma,"Open-weight, dense",RTX A2000 12 GB (CUDA),True,13,39,1,46.86,65.87,,68.85,19.25,96.3,77.63,69.6,0.6195,51,46,Gemma3-4B NAIVE
-Qianfan-OCR,eng,Other local,"Open-weight, dense",Mac mini M4 Pro (Metal),True,13,37,1,43.84,53.99,,78.39,13.82,87.31,59.02,75,3.354,52,52,Qianfan-OCR (37)
-MiniCPM-V4.6,eng,Other local,"Open-weight, dense",Mac mini M4 Pro (Metal),True,13,38,1,25.1,34.59,,66.68,23.74,87.72,33.2,66.49,1.281,53,53,MiniCPM-V4.6 (38)
-Gemma3-4B (LM Studio),eng,Gemma,"Open-weight, dense",RTX A2000 12 GB (CUDA),True,13,78,2,23.9,31.2,6.823,63.96,25.85,70.98,30.66,80.17,0.705,54,54,Gemma3-4B A2000 (LMS)
-Qianfan-OCR,naive,Other local,"Open-weight, dense",Mac mini M4 Pro (Metal),True,13,38,1,19.5,25.29,,76.46,13.38,41.66,22.22,75.89,3.781,55,55,Qianfan-OCR NAIVE (38)
-MiniCPM-V4.6,naive,Other local,"Open-weight, dense",Mac mini M4 Pro (Metal),True,13,39,1,10.63,11.52,,79.08,19.24,39.99,11.3,50.89,1.619,56,56,MiniCPM-V4.6 NAIVE
+Claude Opus 5.5,eng,Claude API,Claude (API),API,True,13,39,3,95.28,95.61,0.7772,99.56,0.3978,3.7,100,97.23,,2,2,Opus5.5 agentic eng-full
+Qwen3.6-35B-A3B Q8_0,eng,Qwen,"Open-weight, MoE",Mac mini M4 Pro (Metal),True,13,39,1,93.18,93.93,,99.12,0.7714,14.81,99.49,95.63,4.759,3,5,Qwen3.6-35B Q8_0
+Holo4-35B-A3B,eng,Other local,"Open-weight, MoE",Mac mini M4 Pro (Metal),True,13,37,1,93.1,94.14,,98.76,1.019,14.66,98.48,94.17,1.681,4,4,Holo4-35B-A3B (37)
+Claude Opus 5.5,naive,Claude API,Claude (API),API,True,13,39,3,91.56,91.89,0.849,99.56,0.4042,3.7,100,98.08,,5,11,Opus5.5 agentic nv
+Gemma4-31B,eng,Gemma,"Open-weight, dense",Mac mini M4 Pro (Metal),True,13,39,1,90.72,93.6,,97.03,1.772,19.75,99.39,95.08,15.19,6,7,Gemma4-31B dense
+Qwen3.6-35B-A3B,eng,Qwen,"Open-weight, MoE",Mac mini M4 Pro (Metal),True,13,117,3,90.69,91.72,0.7331,98.82,0.8329,13.99,96.01,95.3,4.375,7,12,Qwen3.6-35B-A3B
+MiniCPM-V4.7-35B-A3B,eng,Other local,"Open-weight, MoE",Mac mini M4 Pro (Metal),True,13,39,1,88.67,92.14,,96.39,1.664,3.704,99.23,93.89,1.182,8,10,MiniCPM-V4.7-35B-A3B
+Gemma4-26B-A4B,eng,Gemma,"Open-weight, MoE",Mac mini M4 Pro (Metal),True,13,117,3,87.91,92.56,0.3945,95.07,2.203,25.92,99.15,93.68,3.635,9,9,Gemma4-26B-A4B MoE
+Qwen3VL-30B-A3B,eng,Qwen,"Open-weight, MoE",Mac mini M4 Pro (Metal),True,13,109,3,87.14,94.4,1.684,91.82,3.173,89.47,94.59,89.51,5.109,10,3,Qwen3VL-30B-A3B
+Qwen3VL-32B,eng,Qwen,"Open-weight, dense",Mac mini M4 Pro (Metal),True,13,114,3,86.89,93.82,0.6535,92.17,2.921,54.86,96.1,92.42,8.332,11,6,Qwen3VL-32B
+Gemma4-12B QAT,eng,Gemma,"Open-weight, dense",RTX A2000 12 GB (CUDA),True,13,117,3,86.03,90.88,1.144,94.83,2.278,35.87,95.13,92.5,14.79,12,13,Gemma4-12BQAT CUDA
+Qwen3.5-9B,eng,Qwen,"Open-weight, dense",RTX A2000 12 GB (CUDA),True,13,117,3,85.58,87.08,2.955,98.09,1.016,38.54,89.04,92.08,9.235,13,19,Qwen3.5-9B
+Qwen3.8-27B,naive,Qwen,"Open-weight, dense",Mac mini M4 Pro (Metal),True,13,39,1,85.3,86.87,,97.97,1.018,16.05,94.22,93.94,11.48,14,20,Qwen3.8-27B NAIVE
+Holo4-35B-A3B,naive,Other local,"Open-weight, MoE",Mac mini M4 Pro (Metal),True,13,37,1,84.5,87.99,,93.45,2.619,26,91.29,90.8,0.8268,15,14,Holo4-35B-A3B NAIVE (37)
+Gemma4-12B (CUDA),eng,Gemma,"Open-weight, dense",RTX A2000 12 GB (CUDA),True,13,39,1,83.27,92.58,,89.04,4.092,33.83,95.78,90.21,23.36,16,8,Gemma4-12B CUDA
+MiniCPM-V4.7-35B-A3B,naive,Other local,"Open-weight, MoE",Mac mini M4 Pro (Metal),True,13,39,1,82.99,87.59,,92.95,3.154,30.86,92.97,90.61,0.8287,17,17,MiniCPM-V4.7-35B-A3B NAIVE
+Gemma4-12B QAT,naive,Gemma,"Open-weight, dense",RTX A2000 12 GB (CUDA),True,13,39,1,82.66,85.22,,93.75,3.235,23.46,93.47,90.98,9.083,18,25,Gemma4-12BQAT CUDA NAIVE
+Gemma4-31B,naive,Gemma,"Open-weight, dense",Mac mini M4 Pro (Metal),True,13,39,1,82.27,84.75,,95.87,2.031,25.64,91.92,93.14,11.93,19,26,Gemma4-31B NAIVE
+Qwen3.6-35B-A3B,naive,Qwen,"Open-weight, MoE",Mac mini M4 Pro (Metal),True,13,117,3,81.99,84.55,1.736,93.75,2.86,9.877,86.86,92.1,2.192,20,27,Qwen3.6-35B NAIVE
+Muse Glimmer 30B,eng,Other local,"Open-weight, dense",Mac mini M4 Pro (Metal),True,13,39,1,81.51,84.28,,96.33,2.227,20.99,94.08,91.53,8.483,21,28,Muse Glimmer 30B
+Qwen3VL-32B,naive,Qwen,"Open-weight, dense",Mac mini M4 Pro (Metal),True,13,39,1,81.21,85.33,,94.89,2.18,22.43,92.65,89.31,10.52,22,24,Qwen3VL-32B NAIVE
+Gemma4-26B-A4B,naive,Gemma,"Open-weight, MoE",Mac mini M4 Pro (Metal),True,13,39,1,81.18,86.22,,91.99,3.573,12.34,90.87,92.23,3.034,23,22,Gemma4-26B-A4B NAIVE
+Gemma4-12B (Metal),eng,Gemma,"Open-weight, dense",Mac mini M4 Pro (Metal),True,13,39,1,80.94,87.89,,91.03,3.503,36,88.86,91.25,12.49,24,15,Gemma4-12B Metal
+Qwen3VL-8B,eng,Qwen,"Open-weight, dense",RTX A2000 12 GB (CUDA),True,13,100,3,80.88,86.55,0.9773,91.95,3.512,73.03,90,88.56,3.508,25,21,Qwen3VL-8B (38)
+GLM-4.6V-Flash,eng,Other local,"Open-weight, dense",RTX A2000 12 GB (CUDA),True,13,117,3,78.2,83.85,5.493,90.78,3.502,28.33,83.14,90.27,3.522,26,29,GLM-4.6V-Flash
+Agents-A1-35B,naive,Other local,"Open-weight, MoE",Mac mini M4 Pro (Metal),True,13,39,1,77.85,79.16,,98.05,1.074,29.17,82.79,94.26,4.37,27,31,Agents-A1-35B NAIVE
+Ministral-3-8B,eng,Other local,"Open-weight, dense",RTX A2000 12 GB (CUDA),True,13,113,3,76.68,85.75,2.526,87.56,4.478,62.01,83.99,92.42,1.572,28,23,Ministral-3-8B
+Ministral-3-8B,naive,Other local,"Open-weight, dense",RTX A2000 12 GB (CUDA),True,13,39,1,75.61,87.82,,85.37,6.233,23.07,87.56,86.46,1.243,29,16,Ministral-3-8B NAIVE
+Sage-A1.5,eng,Other local,"Open-weight, MoE",Mac mini M4 Pro (Metal),True,13,38,1,75.39,76.38,,98.7,0.8055,17.54,77.63,94.24,7.744,30,34,Sage-A1.5 (38)
+Qwen3.5-4B,eng,Qwen,"Open-weight, dense",RTX A2000 12 GB (CUDA),True,13,114,3,74.01,77.18,4.169,95.43,1.994,30.3,79.99,90.35,11.7,31,33,Qwen3.5-4B
+Qwen3.5-9B,naive,Qwen,"Open-weight, dense",RTX A2000 12 GB (CUDA),True,13,39,1,73.93,76.06,,95.62,1.971,26.54,81.41,91.79,4.32,32,35,Qwen3.5-9B NAIVE
+Gemma4-E4B,eng,Gemma,"Open-weight, dense",RTX A2000 12 GB (CUDA),True,13,117,3,73.45,82.02,0.6525,88.43,6.365,12.33,81.66,86.6,1.872,33,30,Gemma4-E4B eng x3
+Qwen3VL-30B-A3B,naive,Qwen,"Open-weight, MoE",Mac mini M4 Pro (Metal),True,13,39,1,73.3,87.22,,80.95,8.729,38.28,91.25,87.04,8.454,34,18,Qwen3VL-30B-A3B NAIVE
+Agents-A1-35B,eng,Other local,"Open-weight, MoE",Mac mini M4 Pro (Metal),True,13,39,1,72.43,73.92,,97.04,1.637,13.64,79.74,91.68,7.193,35,36,Agents-A1-35B
+Qwen3VL-8B,naive,Qwen,"Open-weight, dense",RTX A2000 12 GB (CUDA),True,13,36,1,68.81,77.24,,83.1,7.585,22.91,81.3,79.43,2.798,36,32,Qwen3VL-8B NAIVE (36)
+Nemotron-Omni-30B-A3B,eng,Other local,"Open-weight, MoE",Mac mini M4 Pro (Metal),True,13,39,1,66.73,72.22,,89.88,4.229,41.02,75.72,89.58,6.7,37,37,Nemotron-30B-A3B
+Nemotron-3.5-Bolt-E4B,naive,Other local,"Open-weight, dense",Mac mini M4 Pro (Metal),True,13,39,1,65.72,67.81,,94.88,2.055,23.33,65.84,91.61,1.062,38,39,Bolt-E4B NAIVE
+GLM-4.6V-Flash,naive,Other local,"Open-weight, dense",RTX A2000 12 GB (CUDA),True,13,39,1,65.48,67.5,,93.43,2.663,27.16,65.98,85.26,2.428,39,40,GLM-4.6V-Flash NAIVE
+Nemotron-Omni-30B-A3B,naive,Other local,"Open-weight, MoE",Mac mini M4 Pro (Metal),True,13,39,1,65.27,68.88,,89.2,5.938,32.69,69.48,89.39,2.201,40,38,Nemotron-30B-A3B NAIVE
+Qwen3.5-4B,naive,Qwen,"Open-weight, dense",RTX A2000 12 GB (CUDA),True,13,39,1,64.08,65.36,,96.16,2.791,16,63.21,91.8,4.19,41,42,Qwen3.5-4B NAIVE
+Gemma4-E4B,naive,Gemma,"Open-weight, dense",RTX A2000 12 GB (CUDA),True,13,117,3,60.62,64.51,0.5174,90.66,5.544,9.882,62.83,84.85,1.047,42,43,Gemma4-E4B naive x3
+Muse Glimmer 30B,naive,Other local,"Open-weight, dense",Mac mini M4 Pro (Metal),True,13,39,1,60.22,61.81,,96.77,1.56,11.76,67.44,94.11,8.978,43,46,Muse Glimmer 30B NAIVE
+InternVL3.5-30B-A3B,eng,Other local,"Open-weight, MoE",Mac mini M4 Pro (Metal),True,13,35,1,60.13,63.94,,92.72,3.077,75.55,66.06,83.37,2.281,44,44,InternVL3.5-30B(35)
+lift-9B,naive,Other local,"Open-weight, dense",RTX A2000 12 GB (CUDA),True,13,34,1,58.85,63.78,,86.46,6.538,42.86,66.42,85.57,1.237,45,45,lift-9B NAIVE (34)
+Gemma3-4B (LM Studio),naive,Gemma,"Open-weight, dense",RTX A2000 12 GB (CUDA),True,13,39,1,46.86,65.87,,68.85,19.25,96.3,77.63,69.6,0.6195,46,41,Gemma3-4B NAIVE
+Qianfan-OCR,eng,Other local,"Open-weight, dense",Mac mini M4 Pro (Metal),True,13,37,1,43.84,53.99,,78.39,13.82,87.31,59.02,75,3.354,47,47,Qianfan-OCR (37)
+MiniCPM-V4.6,eng,Other local,"Open-weight, dense",Mac mini M4 Pro (Metal),True,13,38,1,25.1,34.59,,66.68,23.74,87.72,33.2,66.49,1.281,48,48,MiniCPM-V4.6 (38)
+Gemma3-4B (LM Studio),eng,Gemma,"Open-weight, dense",RTX A2000 12 GB (CUDA),True,13,78,2,23.9,31.2,6.823,63.96,25.85,70.98,30.66,80.17,0.705,49,49,Gemma3-4B A2000 (LMS)
+Qianfan-OCR,naive,Other local,"Open-weight, dense",Mac mini M4 Pro (Metal),True,13,38,1,19.5,25.29,,76.46,13.38,41.66,22.22,75.89,3.781,50,50,Qianfan-OCR NAIVE (38)
+MiniCPM-V4.6,naive,Other local,"Open-weight, dense",Mac mini M4 Pro (Metal),True,13,39,1,10.63,11.52,,79.08,19.24,39.99,11.3,50.89,1.619,51,51,MiniCPM-V4.6 NAIVE
 InSight-doc-8B,eng,Other local,"Open-weight, dense",RTX A2000 12 GB (CUDA),False,10,21,1,80.26,80.59,,99.56,0.2512,71.12,80.95,84.3,2.138,,,InSight-doc-8B (21)
 Nemotron-3.5-Bolt-E4B,eng,Other local,"Open-weight, dense",Mac mini M4 Pro (Metal),False,12,34,1,76.38,83.66,,90.23,3.588,49.99,84.15,87.12,2.854,,,Bolt-E4B (34)
 lift-9B,eng,Other local,"Open-weight, dense",RTX A2000 12 GB (CUDA),False,7,21,1,58.7,61.24,,96.15,1.873,100,61.9,89.81,1.078,,,lift-9B (21)
