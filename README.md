@@ -15,9 +15,9 @@ the models among them; the CSVs list every arm.
 
 ## Dev-13: all 13 development papers
 
-![Fan: value-aware F1, Dev-13, top 30 arms](figures/fan_dev13_value_aware_f1_top30.svg)
+![Fan: UTS MAPE, Dev-13, top 30 arms](figures/fan_dev13_uts_mape_top30.svg)
 
-Other Dev-13 fans: [row F1](figures/fan_dev13_row_f1_top30.svg) · [UTS MAPE](figures/fan_dev13_uts_mape_top30.svg) ·
+Other Dev-13 fans: [value-aware F1](figures/fan_dev13_value_aware_f1_top30.svg) · [row F1](figures/fan_dev13_row_f1_top30.svg) ·
 [false-fill](figures/fan_dev13_false_fill_top30.svg)
 
 ### Findings
