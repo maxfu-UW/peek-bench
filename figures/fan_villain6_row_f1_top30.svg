@@ -128,7 +128,7 @@
 <rect x="12" y="380.5" width="10" height="7" rx="1" fill="#2f9e63" stroke="#1c6b41" stroke-width="0.6"/>
 <text x="25.00" y="387.00" font-size="8" fill="#233340" text-anchor="start">Gemma family</text>
 <rect x="96" y="380.5" width="10" height="7" rx="1" fill="#96522e" stroke="#6b3a20" stroke-width="0.6"/>
-<text x="109.00" y="387.00" font-size="8" fill="#233340" text-anchor="start">other local</text>
+<text x="109.00" y="387.00" font-size="8" fill="#233340" text-anchor="start">Other VLMs</text>
 <rect x="518.06" y="366" width="10" height="7" rx="1" fill="url(#hatch-gold)" stroke="#9a7217" stroke-width="0.6"/>
 <text x="531.06" y="372.50" font-size="8" fill="#233340" text-anchor="start">hatched = naive prompt</text>
 <rect x="518.06" y="376.5" width="10" height="7" rx="1" fill="#cdd3d9" stroke="#7b8691" stroke-width="0.6"/>
