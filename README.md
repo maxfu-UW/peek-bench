@@ -131,7 +131,8 @@ Other Villain-6 fan: [row F1](figures/fan_villain6_row_f1_top30.svg)
 
 ### Table
 
-**Top 30 arms by value-aware F1 on the six villain papers.** Row-F1 rank in brackets; values are percentages.
+**Top 30 arms by value-aware F1 on the six villain papers.** Row-F1 rank in brackets; benchmark scores are in
+percentages (%).
 
 | # | Arm | Value-aware F1 | Row F1 (rank) | UTS MAPE | False-fill | Runs per paper |
 |--:|---|--:|--:|--:|--:|--:|
