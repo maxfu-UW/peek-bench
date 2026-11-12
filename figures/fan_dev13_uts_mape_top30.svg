@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="9in" height="5.6667in" viewBox="0 0 648 408" font-family="Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="9in" height="5.5417in" viewBox="0 0 648 399" font-family="Helvetica, Arial, sans-serif">
 <defs>
 <pattern id="hatch-gold" width="3.6" height="3.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3.6" height="3.6" fill="#f0d089"/><rect width="1.5" height="3.6" fill="#d9a028" fill-opacity="0.75"/></pattern>
 <pattern id="hatch-qwen" width="3.6" height="3.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3.6" height="3.6" fill="#aecde9"/><rect width="1.5" height="3.6" fill="#2f78b8" fill-opacity="0.75"/></pattern>
 <pattern id="hatch-gemma" width="3.6" height="3.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3.6" height="3.6" fill="#abd9c0"/><rect width="1.5" height="3.6" fill="#2f9e63" fill-opacity="0.75"/></pattern>
 <pattern id="hatch-rust" width="3.6" height="3.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3.6" height="3.6" fill="#d5baab"/><rect width="1.5" height="3.6" fill="#96522e" fill-opacity="0.75"/></pattern>
 </defs>
-<rect width="648" height="408" fill="#ffffff"/>
+<rect width="648" height="399" fill="#ffffff"/>
 <rect x="0" y="0" width="648" height="31" fill="#0f2a43"/>
 <text x="12.00" y="14.00" font-size="11" fill="#ffffff" text-anchor="start" font-weight="bold">The Fan: UTS MAPE, top 30 arms (Dev-13)</text>
 <text x="12.00" y="25.50" font-size="7.5" fill="#bcd5ea" text-anchor="start">PEEK-Bench beta v0.4 · all 13 dev papers · runs to 2026-10-26 + Claude 11-03 + 3 arms 11-11</text>
@@ -129,6 +129,5 @@
 <text x="531.06" y="321.00" font-size="8" fill="#233340" text-anchor="start">other 26 arms: median, range</text>
 <text x="12.00" y="374.00" font-size="7.5" fill="#6b7680" text-anchor="start">The 30 arms with the highest value-aware F1 (the first 30 rows of the Dev-13 table; the same arms in every Dev-13 fan), sorted by UTS MAPE. An arm is one model under one prompt, so</text>
 <text x="12.00" y="383.00" font-size="7.5" fill="#6b7680" text-anchor="start">a model can appear twice; Q8_0 counts as a separate model. Blade length = UTS MAPE on a log scale, longer = lower (root 8%, each ring halves it). Grey blade = median of the other 26</text>
-<text x="12.00" y="392.00" font-size="7.5" fill="#6b7680" text-anchor="start">ranked arms; line = their range (0.74–25.85; values above 8% sit at the root). CF-P14 has no MAPE by design; MAPE averages the other papers. Not shown: InSight-doc-8B (runs</text>
-<text x="12.00" y="401.00" font-size="7.5" fill="#6b7680" text-anchor="start">missing on whole papers); EXAONE-4.5-33B and Fara1.5-9B (no protocol drive).</text>
+<text x="12.00" y="392.00" font-size="7.5" fill="#6b7680" text-anchor="start">ranked arms; line = their range (0.74–25.85; values above 8% sit at the root). CF-P14 has no MAPE by design; MAPE averages the other papers.</text>
 </svg>

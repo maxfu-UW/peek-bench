@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="9in" height="5.3750in" viewBox="0 0 648 387" font-family="Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="9in" height="5.2500in" viewBox="0 0 648 378" font-family="Helvetica, Arial, sans-serif">
 <defs>
 <pattern id="hatch-gold" width="3.6" height="3.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3.6" height="3.6" fill="#f0d089"/><rect width="1.5" height="3.6" fill="#d9a028" fill-opacity="0.75"/></pattern>
 <pattern id="hatch-qwen" width="3.6" height="3.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3.6" height="3.6" fill="#aecde9"/><rect width="1.5" height="3.6" fill="#2f78b8" fill-opacity="0.75"/></pattern>
 <pattern id="hatch-gemma" width="3.6" height="3.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3.6" height="3.6" fill="#abd9c0"/><rect width="1.5" height="3.6" fill="#2f9e63" fill-opacity="0.75"/></pattern>
 <pattern id="hatch-rust" width="3.6" height="3.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3.6" height="3.6" fill="#d5baab"/><rect width="1.5" height="3.6" fill="#96522e" fill-opacity="0.75"/></pattern>
 </defs>
-<rect width="648" height="387" fill="#ffffff"/>
+<rect width="648" height="378" fill="#ffffff"/>
 <rect x="0" y="0" width="648" height="31" fill="#0f2a43"/>
 <text x="12.00" y="14.00" font-size="11" fill="#ffffff" text-anchor="start" font-weight="bold">The Fan: value-aware F1, top 30 arms (Villain-6)</text>
 <text x="12.00" y="25.50" font-size="7.5" fill="#bcd5ea" text-anchor="start">PEEK-Bench beta v0.4 · CF-P11 · P13 · P14 · P18 · P19 · P24 scored alone, never pooled with Dev-13 · runs to 2026-10-26 + Claude 11-03 + 3 arms 11-11 · axis starts at 50%</text>
@@ -139,6 +139,5 @@
 <text x="531.06" y="302.00" font-size="8" fill="#233340" text-anchor="start">other 30 arms: median, range</text>
 <text x="12.00" y="355.00" font-size="7.5" fill="#6b7680" text-anchor="start">The 30 arms with the highest value-aware F1 (the first 30 rows of the Villain-6 table; the same arms in every Villain-6 fan), sorted by value-aware F1. An arm is one model under one</text>
 <text x="12.00" y="364.00" font-size="7.5" fill="#6b7680" text-anchor="start">prompt, so a model can appear twice; Q8_0 counts as a separate model. Blade length = value-aware F1, linear from 50% at the root to 100%. Grey blade = median of the other 30 ranked</text>
-<text x="12.00" y="373.00" font-size="7.5" fill="#6b7680" text-anchor="start">arms; line = their range (3.2–55.7; values below the axis start sit at the root). Dashed outline: Ministral-3-8B (naive, six-paper sweeps), from dedicated six-paper sweeps. Not shown:</text>
-<text x="12.00" y="382.00" font-size="7.5" fill="#6b7680" text-anchor="start">InSight-doc-8B (too few villain-paper runs); EXAONE-4.5-33B and Fara1.5-9B (no protocol drive).</text>
+<text x="12.00" y="373.00" font-size="7.5" fill="#6b7680" text-anchor="start">arms; line = their range (3.2–55.7; values below the axis start sit at the root). Dashed outline: Ministral-3-8B (naive, six-paper sweeps), from dedicated six-paper sweeps.</text>
 </svg>

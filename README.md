@@ -3,17 +3,15 @@
 <img src="figures/overview_workflow_va_fan_top30.svg" width="100%" alt="PEEK-Bench overview: value-aware F1 on Dev-13 for the top 30 arms, and the benchmark workflow">
 
 Vision-language models work through a paper with page views and notes, then submit one row per printed-and-tested
-condition: 9 FFF process parameters and UTS. This snapshot covers every run up to 2026-10-26, the Claude runs of
+condition: 9 FFF process parameters and UTS. This snapshot covers runs up to 2026-10-26, the Claude runs of
 2026-11-03 and three local arms completed on 2026-11-10/11 (Holo4-27B under both prompts, Sage-A1.5 naive):
 3,368 scored Dev-13 runs in 61 arms of 29 models (27 open-weight
 models on a Mac mini or a 12 GB GPU, 2 Claude models through the API), plus
 dedicated sweeps on the six villain papers. The 10 test papers are held out. Only metrics are published here; the ground
 truth and the papers are not.
 
-The Claude results are the newest models only: Claude Fable 5.1 and Claude Opus 5.5, each under the naive prompt and under the same
-engineered prompt as the local models, run as Claude Code agents that read the page images. Earlier Claude results
-(Opus 5, Fable 5, Opus 4.8) are not shown: their engineered runs used a shorter 910-character prompt, not the engineered
-prompt.
+The Claude results are Claude Fable 5.1 and Claude Opus 5.5, each under the naive prompt and under the same
+engineered prompt as the local models, run as Claude Code agents that read the page images.
 
 The page has two separate sections. **Dev-13** scores all 13 development papers. **Villain-6** scores six of them, the
 villain papers, on their own. The two are never pooled. Value-aware F1 is the headline metric in both. Fans and
@@ -31,7 +29,7 @@ Other Dev-13 fans: [value-aware F1](figures/fan_dev13_value_aware_f1_top30.svg) 
 
 1. **A desktop model and Claude tie at the top.** Qwen3.8-27B reaches 95.7% value-aware F1 and 96.1% row F1 on a Mac mini; Claude Fable 5.1 under the engineered prompt reaches 95.7% and 96.1%. Claude Opus 5.5 is less than a point behind, at 95.3%. Among the VLMs added since Oct 24, Holo4-35B-A3B reaches 93.1% at 1.7 min per run (Fig. 1).
 2. **Claude makes the fewest value errors and rarely fills blanks.** Its 4 arms (Claude Fable 5.1 and Claude Opus 5.5, both prompts) have UTS MAPE 0.40–0.41% and false-fill 3.7%; the five open-weight arms with the highest value-aware F1 fill 14–20% of blank cells. Ranking by value-aware F1 instead of row F1 moves Qwen3VL-30B-A3B from #4 to #13.
-3. **The engineered prompt wins 21 of 25 pairs, Claude included.** Open-weight models gain a median +8.5 points of row F1; Claude Fable 5.1 +3.8; Claude Opus 5.5 +3.7. Only the engineered prompt carries the scope notes of CF-P11 and CF-P18, two papers whose ground truth keeps only part of what the paper reports. Without those two papers the open-weight median is +3.7 (17 of 23 pairs still favour the engineered prompt), while for Claude the two prompts are level (Claude Fable 5.1 0.0; Claude Opus 5.5 −0.1). Value-aware F1 gives the same sign in 24 of 25 pairs. The link to accuracy is weak: Spearman ρ = −0.32 (p = 0.12) against the two-prompt mean F1. Against naive F1 it reads −0.57, but that is inflated because the difference contains the naive score (Fig. 2 shows the 17 pairs among the models in the top 30 arms).
+3. **The engineered prompt wins 21 of 25 pairs, Claude included.** Open-weight models gain a median +8.5 points of row F1; Claude Fable 5.1 +3.8; Claude Opus 5.5 +3.7. Only the engineered prompt carries the scope notes of CF-P11 and CF-P18. Without those two papers the open-weight median is +3.7 (17 of 23 pairs still favour the engineered prompt), while for Claude the two prompts are level (Claude Fable 5.1 0.0; Claude Opus 5.5 −0.1). Value-aware F1 gives the same sign in 24 of 25 pairs. The link to accuracy is weak: Spearman ρ = −0.32 (p = 0.12) against the two-prompt mean F1 (Fig. 2 shows the 17 pairs among the models in the top 30 arms).
 4. **Six villain papers carry the differences.** The top 30 arms average 98.6% row F1 on the other seven papers and 79.0% on the villain papers, where single scores range from 14 to 100% (Fig. 3). The Villain-6 section scores these papers on their own.
 5. **Mixture-of-experts models are fast.** On the Mac they reach 92–94% row F1 at 1–5 min per run; the dense Qwen3.8-27B, Gemma4-31B, Holo4-27B and Muse Glimmer 30B need 8–15. Holo4-35B-A3B runs 2.6× faster than its Qwen3.6-35B-A3B base and scores higher under both prompts (94.1 vs 91.7 engineered, 88.0 vs 84.6 naive) (Fig. 4).
 
@@ -94,7 +92,7 @@ last column leaves out CF-P11 and CF-P18, the two papers with a scope note in th
 | Open-weight, mean F1 < 80% | 10 | 7 | +14.1 | −34.7 to +28.7 | +4.9 |
 | **All** | **25** | **21** | **+7.2** | | **+3.2** |
 
-**New VLMs (Oct 24 – Nov 11).** * marks an arm that lost whole papers to context-length failures (HTTP 400) and is not ranked.
+**New VLMs (Oct 24 – Nov 11).** * marks an arm that is not ranked.
 
 | Model | Type | Value-aware F1 eng / naive | Row F1 eng | UTS MAPE eng | min/run eng (machine) | Base model (value-aware F1 eng) |
 |---|---|--:|--:|--:|--:|---|
@@ -105,9 +103,6 @@ last column leaves out CF-P11 and CF-P18, the two papers with a scope note in th
 | Nemotron-3.5-Bolt-E4B | dense | 76.4* / 65.7 | 83.7* | 3.59* | 2.9 (Mac) | Gemma4-E4B (73.4) |
 | InSight-doc-8B | dense | 80.3* / 58.5* | 80.6* | 0.25* | 2.1 (A2000) | Qwen3VL-8B (80.9) |
 | lift-9B | dense | 58.7* / 58.9 | 61.2* | 1.87* | 1.1 (A2000) | Qwen3.5-9B (85.6) |
-
-Holo4-27B naive: 9 of its 39 runs submitted no rows because the model's submit message was not valid JSON;
-they are scored as misses.
 
 Full tables: [`dev13_leaderboard.csv`](tables/dev13_leaderboard.csv) (61 arms),
 [`dev13_prompt_pairs.csv`](tables/dev13_prompt_pairs.csv), [`dev13_per_paper_f1.csv`](tables/dev13_per_paper_f1.csv).

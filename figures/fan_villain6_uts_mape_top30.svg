@@ -125,5 +125,5 @@
 <text x="12.00" y="346.00" font-size="7.5" fill="#6b7680" text-anchor="start">The 30 arms with the highest value-aware F1 (the first 30 rows of the Villain-6 table; the same arms in every Villain-6 fan), sorted by UTS MAPE. An arm is one model under one prompt,</text>
 <text x="12.00" y="355.00" font-size="7.5" fill="#6b7680" text-anchor="start">so a model can appear twice; Q8_0 counts as a separate model. Blade length = UTS MAPE on a log scale, longer = lower (root 16%, each ring halves it). Grey blade = median of the</text>
 <text x="12.00" y="364.00" font-size="7.5" fill="#6b7680" text-anchor="start">other 30 ranked arms; line = their range (2.00–43.61; values above 16% sit at the root). CF-P14 has no MAPE by design; MAPE averages the other five villain papers. Dashed outline:</text>
-<text x="12.00" y="373.00" font-size="7.5" fill="#6b7680" text-anchor="start">Ministral-3-8B (naive, six-paper sweeps), from dedicated six-paper sweeps. Not shown: InSight-doc-8B (too few villain-paper runs); EXAONE-4.5-33B and Fara1.5-9B (no protocol drive).</text>
+<text x="12.00" y="373.00" font-size="7.5" fill="#6b7680" text-anchor="start">Ministral-3-8B (naive, six-paper sweeps), from dedicated six-paper sweeps.</text>
 </svg>

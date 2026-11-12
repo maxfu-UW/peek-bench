@@ -138,5 +138,5 @@
 <text x="531.06" y="338.00" font-size="8" fill="#233340" text-anchor="start">other 26 arms: median, range</text>
 <text x="12.00" y="391.00" font-size="7.5" fill="#6b7680" text-anchor="start">The 30 arms with the highest value-aware F1 (the first 30 rows of the Dev-13 table; the same arms in every Dev-13 fan), sorted by false-fill. An arm is one model under one prompt, so a</text>
 <text x="12.00" y="400.00" font-size="7.5" fill="#6b7680" text-anchor="start">model can appear twice; Q8_0 counts as a separate model. Blade length = false-fill, inverted (root 100%, tip 0%: longer = fewer blanks filled). Grey blade = median of the other 26 ranked</text>
-<text x="12.00" y="409.00" font-size="7.5" fill="#6b7680" text-anchor="start">arms; line = their range (9.9–96.3). Not shown: InSight-doc-8B (runs missing on whole papers); EXAONE-4.5-33B and Fara1.5-9B (no protocol drive).</text>
+<text x="12.00" y="409.00" font-size="7.5" fill="#6b7680" text-anchor="start">arms; line = their range (9.9–96.3).</text>
 </svg>
