@@ -1,10 +1,11 @@
-# PEEK-Bench beta v0.3
+# PEEK-Bench beta v0.4
 
 <img src="figures/overview_workflow_va_fan_top30.svg" width="100%" alt="PEEK-Bench overview: value-aware F1 on Dev-13 for the top 30 arms, and the benchmark workflow">
 
 Vision-language models work through a paper with page views and notes, then submit one row per printed-and-tested
-condition: 9 FFF process parameters and UTS. This snapshot covers every run up to 2026-10-26 plus the Claude runs of
-2026-11-03: 3,251 scored Dev-13 runs in 58 arms of 28 models (26 open-weight
+condition: 9 FFF process parameters and UTS. This snapshot covers every run up to 2026-10-26, the Claude runs of
+2026-11-03 and three local arms completed on 2026-11-10/11 (Holo4-27B under both prompts, Sage-A1.5 naive):
+3,368 scored Dev-13 runs in 61 arms of 29 models (27 open-weight
 models on a Mac mini or a 12 GB GPU, 2 Claude models through the API), plus
 dedicated sweeps on the six villain papers. The 10 test papers are held out. Only metrics are published here; the ground
 truth and the papers are not.
@@ -28,11 +29,11 @@ Other Dev-13 fans: [value-aware F1](figures/fan_dev13_value_aware_f1_top30.svg) 
 
 ### Findings
 
-1. **A desktop model and Claude tie at the top.** Qwen3.8-27B reaches 95.7% value-aware F1 and 96.1% row F1 on a Mac mini; Claude Fable 5.1 under the engineered prompt reaches 95.7% and 96.1%. Claude Opus 5.5 is less than a point behind, at 95.3%. Among the Oct 24–26 additions, Holo4-35B-A3B reaches 93.1% at 1.7 min per run (Fig. 1).
-2. **Claude makes the fewest value errors and rarely fills blanks.** Its 4 arms (Claude Fable 5.1 and Claude Opus 5.5, both prompts) have UTS MAPE 0.40–0.41% and false-fill 3.7%; the five open-weight arms with the highest value-aware F1 fill 14–20% of blank cells. Ranking by value-aware F1 instead of row F1 moves Qwen3VL-30B-A3B from #4 to #12.
-3. **The engineered prompt wins 20 of 23 pairs, Claude included.** Open-weight models gain a median +8.5 points of row F1; Claude Fable 5.1 +3.8; Claude Opus 5.5 +3.7. Only the engineered prompt carries the scope notes of CF-P11 and CF-P18, two papers whose ground truth keeps only part of what the paper reports. Without those two papers the open-weight median is +3.7 (16 of 21 pairs still favour the engineered prompt), while for Claude the two prompts are level (Claude Fable 5.1 0.0; Claude Opus 5.5 −0.1). Value-aware F1 gives the same sign in 22 of 23 pairs. The link to accuracy is weak: Spearman ρ = −0.37 (p = 0.09) against the two-prompt mean F1. Against naive F1 it reads −0.62, but that is inflated because the difference contains the naive score (Fig. 2 shows the 17 pairs among the models in the top 30 arms).
-4. **Six villain papers carry the differences.** The top 30 arms average 98.6% row F1 on the other seven papers and 78.5% on the villain papers, where single scores range from 14 to 100% (Fig. 3). The Villain-6 section scores these papers on their own.
-5. **Mixture-of-experts models are fast.** On the Mac they reach 92–94% row F1 at 1–5 min per run; the dense Qwen3.8-27B and Gemma4-31B need about 15. Holo4-35B-A3B runs 2.6× faster than its Qwen3.6-35B-A3B base and scores higher under both prompts (94.1 vs 91.7 engineered, 88.0 vs 84.6 naive) (Fig. 4).
+1. **A desktop model and Claude tie at the top.** Qwen3.8-27B reaches 95.7% value-aware F1 and 96.1% row F1 on a Mac mini; Claude Fable 5.1 under the engineered prompt reaches 95.7% and 96.1%. Claude Opus 5.5 is less than a point behind, at 95.3%. Among the VLMs added since Oct 24, Holo4-35B-A3B reaches 93.1% at 1.7 min per run (Fig. 1).
+2. **Claude makes the fewest value errors and rarely fills blanks.** Its 4 arms (Claude Fable 5.1 and Claude Opus 5.5, both prompts) have UTS MAPE 0.40–0.41% and false-fill 3.7%; the five open-weight arms with the highest value-aware F1 fill 14–20% of blank cells. Ranking by value-aware F1 instead of row F1 moves Qwen3VL-30B-A3B from #4 to #13.
+3. **The engineered prompt wins 21 of 25 pairs, Claude included.** Open-weight models gain a median +8.5 points of row F1; Claude Fable 5.1 +3.8; Claude Opus 5.5 +3.7. Only the engineered prompt carries the scope notes of CF-P11 and CF-P18, two papers whose ground truth keeps only part of what the paper reports. Without those two papers the open-weight median is +3.7 (17 of 23 pairs still favour the engineered prompt), while for Claude the two prompts are level (Claude Fable 5.1 0.0; Claude Opus 5.5 −0.1). Value-aware F1 gives the same sign in 24 of 25 pairs. The link to accuracy is weak: Spearman ρ = −0.32 (p = 0.12) against the two-prompt mean F1. Against naive F1 it reads −0.57, but that is inflated because the difference contains the naive score (Fig. 2 shows the 17 pairs among the models in the top 30 arms).
+4. **Six villain papers carry the differences.** The top 30 arms average 98.6% row F1 on the other seven papers and 79.0% on the villain papers, where single scores range from 14 to 100% (Fig. 3). The Villain-6 section scores these papers on their own.
+5. **Mixture-of-experts models are fast.** On the Mac they reach 92–94% row F1 at 1–5 min per run; the dense Qwen3.8-27B, Gemma4-31B, Holo4-27B and Muse Glimmer 30B need 8–15. Holo4-35B-A3B runs 2.6× faster than its Qwen3.6-35B-A3B base and scores higher under both prompts (94.1 vs 91.7 engineered, 88.0 vs 84.6 naive) (Fig. 4).
 
 ### Figures
 
@@ -60,51 +61,55 @@ depend on the machine and are never pooled across machines.
 | 7 | Claude Opus 5.5 · naive | 91.6 | 91.9 (13) | 0.40 | 3.7 | API |
 | 8 | Gemma4-31B | 90.7 | 93.6 (8) | 1.77 | 19.7 | 15.2 (Mac) |
 | 9 | Qwen3.6-35B-A3B | 90.7 | 91.7 (14) | 0.83 | 14.0 | 4.4 (Mac) |
-| 10 | MiniCPM-V4.7-35B-A3B | 88.7 | 92.1 (12) | 1.66 | 3.7 | 1.2 (Mac) |
-| 11 | Gemma4-26B-A4B | 87.9 | 92.6 (10) | 2.20 | 25.9 | 3.6 (Mac) |
-| 12 | Qwen3VL-30B-A3B | 87.1 | 94.4 (4) | 3.17 | 89.5 | 5.1 (Mac) |
-| 13 | Qwen3VL-32B | 86.9 | 93.8 (7) | 2.92 | 54.9 | 8.3 (Mac) |
-| 14 | Gemma4-12B QAT | 86.0 | 90.9 (15) | 2.28 | 35.9 | 14.8 (A2000) |
-| 15 | Qwen3.5-9B | 85.6 | 87.1 (21) | 1.02 | 38.5 | 9.2 (A2000) |
-| 16 | Qwen3.8-27B · naive | 85.3 | 86.9 (22) | 1.02 | 16.0 | 11.5 (Mac) |
-| 17 | Holo4-35B-A3B · naive | 84.5 | 88.0 (16) | 2.62 | 26.0 | 0.8 (Mac) |
-| 18 | Gemma4-12B (CUDA) | 83.3 | 92.6 (9) | 4.09 | 33.8 | 23.4 (A2000) |
-| 19 | MiniCPM-V4.7-35B-A3B · naive | 83.0 | 87.6 (19) | 3.15 | 30.9 | 0.8 (Mac) |
-| 20 | Gemma4-12B QAT · naive | 82.7 | 85.2 (27) | 3.24 | 23.5 | 9.1 (A2000) |
-| 21 | Gemma4-31B · naive | 82.3 | 84.7 (28) | 2.03 | 25.6 | 11.9 (Mac) |
-| 22 | Qwen3.6-35B-A3B · naive | 82.0 | 84.6 (29) | 2.86 | 9.9 | 2.2 (Mac) |
-| 23 | Muse Glimmer 30B | 81.5 | 84.3 (30) | 2.23 | 21.0 | 8.5 (Mac) |
-| 24 | Qwen3VL-32B · naive | 81.2 | 85.3 (26) | 2.18 | 22.4 | 10.5 (Mac) |
-| 25 | Gemma4-26B-A4B · naive | 81.2 | 86.2 (24) | 3.57 | 12.3 | 3.0 (Mac) |
-| 26 | Gemma4-12B (Metal) | 80.9 | 87.9 (17) | 3.50 | 36.0 | 12.5 (Mac) |
-| 27 | Qwen3VL-8B | 80.9 | 86.6 (23) | 3.51 | 73.0 | 3.5 (A2000) |
-| 28 | GLM-4.6V-Flash | 78.2 | 83.9 (31) | 3.50 | 28.3 | 3.5 (A2000) |
-| 29 | Agents-A1-35B · naive | 77.9 | 79.2 (33) | 1.07 | 29.2 | 4.4 (Mac) |
-| 30 | Ministral-3-8B | 76.7 | 85.8 (25) | 4.48 | 62.0 | 1.6 (A2000) |
+| 10 | Holo4-27B | 90.4 | 91.0 (15) | 0.69 | 10.3 | 10.8 (Mac) |
+| 11 | MiniCPM-V4.7-35B-A3B | 88.7 | 92.1 (12) | 1.66 | 3.7 | 1.2 (Mac) |
+| 12 | Gemma4-26B-A4B | 87.9 | 92.6 (10) | 2.20 | 25.9 | 3.6 (Mac) |
+| 13 | Qwen3VL-30B-A3B | 87.1 | 94.4 (4) | 3.17 | 89.5 | 5.1 (Mac) |
+| 14 | Qwen3VL-32B | 86.9 | 93.8 (7) | 2.92 | 54.9 | 8.3 (Mac) |
+| 15 | Gemma4-12B QAT | 86.0 | 90.9 (16) | 2.28 | 35.9 | 14.8 (A2000) |
+| 16 | Qwen3.5-9B | 85.6 | 87.1 (22) | 1.02 | 38.5 | 9.2 (A2000) |
+| 17 | Qwen3.8-27B · naive | 85.3 | 86.9 (23) | 1.02 | 16.0 | 11.5 (Mac) |
+| 18 | Holo4-35B-A3B · naive | 84.5 | 88.0 (17) | 2.62 | 26.0 | 0.8 (Mac) |
+| 19 | Gemma4-12B (CUDA) | 83.3 | 92.6 (9) | 4.09 | 33.8 | 23.4 (A2000) |
+| 20 | MiniCPM-V4.7-35B-A3B · naive | 83.0 | 87.6 (20) | 3.15 | 30.9 | 0.8 (Mac) |
+| 21 | Gemma4-12B QAT · naive | 82.7 | 85.2 (28) | 3.24 | 23.5 | 9.1 (A2000) |
+| 22 | Gemma4-31B · naive | 82.3 | 84.7 (29) | 2.03 | 25.6 | 11.9 (Mac) |
+| 23 | Qwen3.6-35B-A3B · naive | 82.0 | 84.6 (30) | 2.86 | 9.9 | 2.2 (Mac) |
+| 24 | Muse Glimmer 30B | 81.5 | 84.3 (31) | 2.23 | 21.0 | 8.5 (Mac) |
+| 25 | Qwen3VL-32B · naive | 81.2 | 85.3 (27) | 2.18 | 22.4 | 10.5 (Mac) |
+| 26 | Gemma4-26B-A4B · naive | 81.2 | 86.2 (25) | 3.57 | 12.3 | 3.0 (Mac) |
+| 27 | Gemma4-12B (Metal) | 80.9 | 87.9 (18) | 3.50 | 36.0 | 12.5 (Mac) |
+| 28 | Qwen3VL-8B | 80.9 | 86.6 (24) | 3.51 | 73.0 | 3.5 (A2000) |
+| 29 | GLM-4.6V-Flash | 78.2 | 83.9 (32) | 3.50 | 28.3 | 3.5 (A2000) |
+| 30 | Agents-A1-35B · naive | 77.9 | 79.2 (35) | 1.07 | 29.2 | 4.4 (Mac) |
 
-**Engineered vs naive prompt, 23 models.** Differences are in row-F1 points, grouped by the two-prompt mean. The
+**Engineered vs naive prompt, 25 models.** Differences are in row-F1 points, grouped by the two-prompt mean. The
 last column leaves out CF-P11 and CF-P18, the two papers with a scope note in the engineered prompt.
 
 | Group | Pairs | Engineered wins | Median diff | Range | Median diff without CF-P11, CF-P18 |
 |---|--:|--:|--:|---|--:|
 | Claude | 2 | 2 | +3.8 | +3.7 to +3.8 | 0.0 |
 | Open-weight, mean F1 ≥ 90% | 3 | 3 | +7.2 | +6.1 to +9.2 | +3.7 |
-| Open-weight, mean F1 80–90% | 9 | 8 | +7.2 | −2.1 to +11.0 | +1.5 |
-| Open-weight, mean F1 < 80% | 9 | 7 | +16.4 | −34.7 to +28.7 | +6.7 |
-| **All** | **23** | **20** | **+7.2** | | **+3.2** |
+| Open-weight, mean F1 80–90% | 10 | 9 | +7.8 | −2.1 to +21.0 | +2.9 |
+| Open-weight, mean F1 < 80% | 10 | 7 | +14.1 | −34.7 to +28.7 | +4.9 |
+| **All** | **25** | **21** | **+7.2** | | **+3.2** |
 
-**New VLMs (Oct 24–26).** * marks an arm that lost whole papers to context-length failures (HTTP 400) and is not ranked.
+**New VLMs (Oct 24 – Nov 11).** * marks an arm that lost whole papers to context-length failures (HTTP 400) and is not ranked.
 
 | Model | Type | Value-aware F1 eng / naive | Row F1 eng | UTS MAPE eng | min/run eng (machine) | Base model (value-aware F1 eng) |
 |---|---|--:|--:|--:|--:|---|
 | Holo4-35B-A3B | MoE | 93.1 / 84.5 | 94.1 | 1.02 | 1.7 (Mac) | Qwen3.6-35B-A3B (90.7) |
+| Holo4-27B | dense | 90.4 / 69.1 | 91.0 | 0.69 | 10.8 (Mac) | Qwen3.8-27B (95.7) |
 | MiniCPM-V4.7-35B-A3B | MoE | 88.7 / 83.0 | 92.1 | 1.66 | 1.2 (Mac) | Qwen3.6-35B-A3B (90.7) |
-| Sage-A1.5 | MoE | 75.4 / — | 76.4 | 0.81 | 7.7 (Mac) | Qwen3.6-35B-A3B (90.7) |
+| Sage-A1.5 | MoE | 75.4 / 77.5 | 76.4 | 0.81 | 7.7 (Mac) | Qwen3.6-35B-A3B (90.7) |
 | Nemotron-3.5-Bolt-E4B | dense | 76.4* / 65.7 | 83.7* | 3.59* | 2.9 (Mac) | Gemma4-E4B (73.4) |
 | InSight-doc-8B | dense | 80.3* / 58.5* | 80.6* | 0.25* | 2.1 (A2000) | Qwen3VL-8B (80.9) |
 | lift-9B | dense | 58.7* / 58.9 | 61.2* | 1.87* | 1.1 (A2000) | Qwen3.5-9B (85.6) |
 
-Full tables: [`dev13_leaderboard.csv`](tables/dev13_leaderboard.csv) (58 arms),
+Holo4-27B naive: 9 of its 39 runs submitted no rows because the model's submit message was not valid JSON;
+they are scored as misses.
+
+Full tables: [`dev13_leaderboard.csv`](tables/dev13_leaderboard.csv) (61 arms),
 [`dev13_prompt_pairs.csv`](tables/dev13_prompt_pairs.csv), [`dev13_per_paper_f1.csv`](tables/dev13_per_paper_f1.csv).
 
 ---
@@ -121,9 +126,9 @@ Other Villain-6 fan: [row F1](figures/fan_villain6_row_f1_top30.svg)
 
 ### Findings
 
-1. **Claude Fable 5.1 and Qwen3.8-27B tie at the top.** They reach 90.7% and 90.3% value-aware F1 (91.5% and 91.1% row F1). The next three arms are Claude Opus 5.5 at 89.8%, Qwen3.6-35B-A3B Q8_0 at 85.8% and Holo4-35B-A3B at 84.7% (Fig. 5).
+1. **Claude Fable 5.1 and Qwen3.8-27B tie at the top.** They reach 90.7% and 90.3% value-aware F1 (91.5% and 91.1% row F1). The next arms are Claude Opus 5.5 at 89.8%, Qwen3.6-35B-A3B Q8_0 at 85.8%, then Holo4-27B and Holo4-35B-A3B, tied at 84.7% (Fig. 5).
 2. **Claude keeps its values; two Qwen3-VL models lose 15–17 points to UTS errors.** The 4 Claude arms stay within 0.7 points of their row F1 (UTS MAPE 0.95–0.97%). Qwen3VL-30B-A3B and Qwen3VL-32B lose 17.3 and 15.1 points (UTS MAPE 8.0 and 7.1%).
-3. **The engineered prompt wins 20 of 23 pairs on value-aware F1.** The 4 strongest open-weight models gain +16.4 to +19.2 points; Claude Fable 5.1 +8.3; Claude Opus 5.5 +8.1. Both scope-note papers are villain papers: on the other four, Claude Fable 5.1 reads 0.0; Claude Opus 5.5 reads −0.2.
+3. **The engineered prompt wins 21 of 25 pairs on value-aware F1.** The 4 strongest open-weight models gain +16.4 to +29.4 points; Claude Fable 5.1 +8.3; Claude Opus 5.5 +8.1. Both scope-note papers are villain papers: on the other four, Claude Fable 5.1 reads 0.0; Claude Opus 5.5 reads −0.2.
 
 ### Figure
 
@@ -139,34 +144,34 @@ Other Villain-6 fan: [row F1](figures/fan_villain6_row_f1_top30.svg)
 | 2 | Qwen3.8-27B | 90.3 | 91.1 (2) | 1.33 | 0.0 | 5 |
 | 3 | Claude Opus 5.5 | 89.8 | 90.5 (3) | 0.95 | 0.0 | 3 |
 | 4 | Qwen3.6-35B-A3B Q8_0 | 85.8 | 87.4 (6) | 1.85 | 0.0 | 1 |
-| 5 | Holo4-35B-A3B | 84.7 | 87.1 (7) | 2.44 | 0.0 | 1 |
-| 6 | Claude Fable 5.1 · naive | 82.4 | 83.2 (13) | 0.97 | 0.0 | 3 |
-| 7 | Qwen3.6-35B-A3B | 82.0 | 83.8 (12) | 1.82 | 2.2 | 5 |
-| 8 | Claude Opus 5.5 · naive | 81.7 | 82.4 (14) | 0.97 | 0.0 | 3 |
-| 9 | Gemma4-31B | 80.6 | 87.8 (5) | 4.51 | 0.0 | 3 |
-| 10 | MiniCPM-V4.7-35B-A3B | 76.3 | 83.9 (11) | 3.99 | 0.0 | 1 |
-| 11 | Gemma4-26B-A4B | 73.6 | 84.2 (10) | 5.63 | 18.9 | 5 |
-| 12 | Muse Glimmer 30B | 73.1 | 78.8 (18) | 4.74 | 0.0 | 3 |
-| 13 | Qwen3VL-32B | 71.9 | 86.9 (8) | 7.06 | 55.7 | 5 |
-| 14 | Qwen3.8-27B · naive | 71.2 | 73.0 (26) | 1.79 | 0.0 | 3 |
-| 15 | Qwen3VL-30B-A3B | 71.1 | 88.4 (4) | 8.03 | 89.3 | 5 |
-| 16 | Gemma4-12B QAT | 69.7 | 80.2 (17) | 5.69 | 63.7 | 3 |
-| 17 | Holo4-35B-A3B · naive | 68.3 | 76.4 (20) | 6.25 | 35.7 | 1 |
-| 18 | Qwen3VL-32B · naive | 68.2 | 77.1 (19) | 5.19 | 18.8 | 1 |
-| 19 | Qwen3.5-9B | 65.4 | 68.0 (30) | 2.25 | 48.4 | 5 |
-| 20 | Gemma4-12B (CUDA) | 64.6 | 84.2 (9) | 9.54 | 55.6 | 1 |
-| 21 | MiniCPM-V4.7-35B-A3B · naive | 64.0 | 74.0 (24) | 7.57 | 33.3 | 1 |
-| 22 | Qwen3.6-35B-A3B · naive | 62.8 | 68.3 (28) | 6.86 | 14.8 | 3 |
-| 23 | Gemma4-12B QAT · naive | 62.4 | 68.0 (29) | 7.76 | 33.3 | 1 |
-| 24 | Qwen3VL-8B | 61.8 | 75.1 (21) | 8.95 | 46.7 | 3 |
-| 25 | Gemma4-31B · naive | 61.6 | 67.0 (32) | 5.08 | 0.0 | 1 |
-| 26 | Gemma4-26B-A4B · naive | 59.2 | 70.2 (27) | 8.58 | 22.2 | 1 |
-| 27 | Gemma4-12B (Metal) | 58.7 | 73.8 (25) | 9.15 | 57.1 | 1 |
-| 28 | Ministral-3-8B · naive (six-paper sweeps) | 56.9 | 80.8 (16) | 13.31 | 2.5 | 3 |
-| 29 | Muse Glimmer 30B · naive | 56.1 | 59.5 (34) | 3.90 | 0.0 | 1 |
-| 30 | Agents-A1-35B · naive | 55.7 | 58.5 (37) | 3.13 | 16.7 | 1 |
+| 5 | Holo4-27B | 84.7 | 86.0 (9) | 1.61 | 0.0 | 1 |
+| 6 | Holo4-35B-A3B | 84.7 | 87.1 (7) | 2.44 | 0.0 | 1 |
+| 7 | Claude Fable 5.1 · naive | 82.4 | 83.2 (14) | 0.97 | 0.0 | 3 |
+| 8 | Qwen3.6-35B-A3B | 82.0 | 83.8 (13) | 1.82 | 2.2 | 5 |
+| 9 | Claude Opus 5.5 · naive | 81.7 | 82.4 (15) | 0.97 | 0.0 | 3 |
+| 10 | Gemma4-31B | 80.6 | 87.8 (5) | 4.51 | 0.0 | 3 |
+| 11 | MiniCPM-V4.7-35B-A3B | 76.3 | 83.9 (12) | 3.99 | 0.0 | 1 |
+| 12 | Gemma4-26B-A4B | 73.6 | 84.2 (11) | 5.63 | 18.9 | 5 |
+| 13 | Muse Glimmer 30B | 73.1 | 78.8 (19) | 4.74 | 0.0 | 3 |
+| 14 | Qwen3VL-32B | 71.9 | 86.9 (8) | 7.06 | 55.7 | 5 |
+| 15 | Qwen3.8-27B · naive | 71.2 | 73.0 (27) | 1.79 | 0.0 | 3 |
+| 16 | Qwen3VL-30B-A3B | 71.1 | 88.4 (4) | 8.03 | 89.3 | 5 |
+| 17 | Gemma4-12B QAT | 69.7 | 80.2 (18) | 5.69 | 63.7 | 3 |
+| 18 | Holo4-35B-A3B · naive | 68.3 | 76.4 (21) | 6.25 | 35.7 | 1 |
+| 19 | Qwen3VL-32B · naive | 68.2 | 77.1 (20) | 5.19 | 18.8 | 1 |
+| 20 | Qwen3.5-9B | 65.4 | 68.0 (31) | 2.25 | 48.4 | 5 |
+| 21 | Gemma4-12B (CUDA) | 64.6 | 84.2 (10) | 9.54 | 55.6 | 1 |
+| 22 | MiniCPM-V4.7-35B-A3B · naive | 64.0 | 74.0 (25) | 7.57 | 33.3 | 1 |
+| 23 | Qwen3.6-35B-A3B · naive | 62.8 | 68.3 (29) | 6.86 | 14.8 | 3 |
+| 24 | Gemma4-12B QAT · naive | 62.4 | 68.0 (30) | 7.76 | 33.3 | 1 |
+| 25 | Qwen3VL-8B | 61.8 | 75.1 (22) | 8.95 | 46.7 | 3 |
+| 26 | Gemma4-31B · naive | 61.6 | 67.0 (33) | 5.08 | 0.0 | 1 |
+| 27 | Gemma4-26B-A4B · naive | 59.2 | 70.2 (28) | 8.58 | 22.2 | 1 |
+| 28 | Gemma4-12B (Metal) | 58.7 | 73.8 (26) | 9.15 | 57.1 | 1 |
+| 29 | Ministral-3-8B · naive (six-paper sweeps) | 56.9 | 80.8 (17) | 13.31 | 2.5 | 3 |
+| 30 | Muse Glimmer 30B · naive | 56.1 | 59.5 (35) | 3.90 | 0.0 | 1 |
 
-Full tables: [`villain6_leaderboard.csv`](tables/villain6_leaderboard.csv) (59 arms),
+Full tables: [`villain6_leaderboard.csv`](tables/villain6_leaderboard.csv) (62 arms),
 [`villain6_prompt_pairs.csv`](tables/villain6_prompt_pairs.csv).
 
 ---
@@ -184,6 +189,5 @@ Full tables: [`villain6_leaderboard.csv`](tables/villain6_leaderboard.csv) (59 a
 - **Ranking:** Dev-13 ranks an arm only with runs on all 13 papers; Villain-6 only with runs on all six.
   - Not ranked in Dev-13: InSight-doc-8B engineered (10/13); Nemotron-3.5-Bolt-E4B engineered (12/13); lift-9B engineered (7/13); InSight-doc-8B naive (9/13); InternVL3.5-30B-A3B naive (10/13).
   - Not ranked in Villain-6: Nemotron-3.5-Bolt-E4B engineered (5/6); lift-9B engineered (4/6). Too few villain-paper runs to score: InSight-doc-8B engineered; InSight-doc-8B naive; InternVL3.5-30B-A3B naive.
-  - Not included: Sage-A1.5 naive (unfinished) and Holo4-27B (not run).
   - Not shown: the earlier Claude arms (Opus 5, Fable 5, Opus 4.8 and the v1-era Opus 5 API) and an Opus 5.5 run under
     their 910-character prompt. They stay in the aggregates.
