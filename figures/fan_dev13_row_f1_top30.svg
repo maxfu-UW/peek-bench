@@ -141,5 +141,5 @@
 <text x="531.06" y="365.00" font-size="8" fill="#233340" text-anchor="start">other 23 arms: median, range</text>
 <text x="12.00" y="418.00" font-size="7.5" fill="#6b7680" text-anchor="start">The 30 arms with the highest value-aware F1 (the first 30 rows of the Dev-13 table; the same arms in every Dev-13 fan), sorted by row F1. An arm is one model under one prompt, so a</text>
 <text x="12.00" y="427.00" font-size="7.5" fill="#6b7680" text-anchor="start">model can appear twice; Q8_0 counts as a separate model. Blade length = row F1, linear from 70% at the root to 100%. Grey blade = median of the other 23 ranked arms; line = their</text>
-<text x="12.00" y="436.00" font-size="7.5" fill="#6b7680" text-anchor="start">range (11.5–87.8; values below the axis start sit at the root). Not shown: InSight-doc-8B (runs missing on whole papers); EXAONE-4.5-33B and Fara1.5-9B (no protocol drive).</text>
+<text x="12.00" y="436.00" font-size="7.5" fill="#6b7680" text-anchor="start">range (11.5–87.8; values below the axis start sit at the root).</text>
 </svg>

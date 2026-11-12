@@ -1,11 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="9in" height="5.7500in" viewBox="0 0 648 414" font-family="Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="9in" height="5.6250in" viewBox="0 0 648 405" font-family="Helvetica, Arial, sans-serif">
 <defs>
 <pattern id="hatch-gold" width="3.6" height="3.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3.6" height="3.6" fill="#f0d089"/><rect width="1.5" height="3.6" fill="#d9a028" fill-opacity="0.75"/></pattern>
 <pattern id="hatch-qwen" width="3.6" height="3.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3.6" height="3.6" fill="#aecde9"/><rect width="1.5" height="3.6" fill="#2f78b8" fill-opacity="0.75"/></pattern>
 <pattern id="hatch-gemma" width="3.6" height="3.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3.6" height="3.6" fill="#abd9c0"/><rect width="1.5" height="3.6" fill="#2f9e63" fill-opacity="0.75"/></pattern>
 <pattern id="hatch-rust" width="3.6" height="3.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3.6" height="3.6" fill="#d5baab"/><rect width="1.5" height="3.6" fill="#96522e" fill-opacity="0.75"/></pattern>
 </defs>
-<rect width="648" height="414" fill="#ffffff"/>
+<rect width="648" height="405" fill="#ffffff"/>
 <rect x="0" y="0" width="648" height="31" fill="#0f2a43"/>
 <text x="12.00" y="14.00" font-size="11" fill="#ffffff" text-anchor="start" font-weight="bold">The Fan: value-aware F1, top 30 arms (Dev-13)</text>
 <text x="12.00" y="25.50" font-size="7.5" fill="#bcd5ea" text-anchor="start">PEEK-Bench beta v0.3 · all 13 dev papers · runs to 2026-10-26 + Claude 2026-11-03 · axis starts at 70%</text>
@@ -142,6 +142,5 @@
 <text x="531.06" y="328.00" font-size="8" fill="#233340" text-anchor="start">other 23 arms: median, range</text>
 <text x="12.00" y="381.00" font-size="7.5" fill="#6b7680" text-anchor="start">The 30 arms with the highest value-aware F1 (the first 30 rows of the Dev-13 table; the same arms in every Dev-13 fan), sorted by value-aware F1. An arm is one model under one</text>
 <text x="12.00" y="390.00" font-size="7.5" fill="#6b7680" text-anchor="start">prompt, so a model can appear twice; Q8_0 counts as a separate model. Blade length = value-aware F1, linear from 70% at the root to 100%. Grey blade = median of the other 23 ranked</text>
-<text x="12.00" y="399.00" font-size="7.5" fill="#6b7680" text-anchor="start">arms; line = their range (10.6–75.6; values below the axis start sit at the root). Not shown: InSight-doc-8B (runs missing on whole papers); EXAONE-4.5-33B and Fara1.5-9B (no protocol</text>
-<text x="12.00" y="408.00" font-size="7.5" fill="#6b7680" text-anchor="start">drive).</text>
+<text x="12.00" y="399.00" font-size="7.5" fill="#6b7680" text-anchor="start">arms; line = their range (10.6–75.6; values below the axis start sit at the root).</text>
 </svg>
