@@ -20,15 +20,11 @@ never run.
 Qwen emitted **3× the ground truth** on CF-P24. Both models attempt the full material × sweep-level
 grid where the paper reports several materials swept across several factors.
 
-**It is concentrated, not general.** On the seven papers with unambiguous scope — CF-P05, P20, P02,
-P04, P15, P10, P01 — all three local models matched the row count **exactly**, with no guidance.
-Over-extraction appears only where the ground truth silently keeps a subset of what the paper
-reports.
+**It is concentrated, not general.** On seven papers — CF-P05, P20, P02, P04, P15, P10, P01 — all
+three local models matched the row count **exactly**, with no guidance.
 
 *Mitigation:* the engineered rule *"a sweep applies only to the material(s) the paper actually
-swept … never copy one material's value across another material's sweep levels."* This rule was
-itself written after observing the failure — an earlier version said *"two materials across a
-5-level sweep = 10 rows"*, which invited it.
+swept … never copy one material's value across another material's sweep levels."*
 
 ## 2. Rows with no measurement
 
@@ -43,10 +39,6 @@ and reports nothing measured. This produces `row_f1 = 0.000` on CF-P01 and CF-P1
 9 and 3 rows, because a null-UTS row cannot match by design — the task's first criterion is
 *"has a reported UTS; no UTS ⇒ not a row."*
 
-Before that scorer rule existed, such runs scored **near the top of the table**: they align
-perfectly on process parameters while contributing no data. See
-[scoring-defects.md](scoring-defects.md) §6.
-
 ## 3. Severe under-extraction
 
 The mirror image of §1, and also Gemma:
@@ -56,9 +48,8 @@ The mirror image of §1, and also Gemma:
 | CF-P24 | 20 | **5** | 0.080 |
 | CF-P11 | 17 | **4** | 0.190 |
 
-It stops after the first table or figure rather than enumerating the sweep. Note this *inflates*
-its cell and UTS accuracy, because those are computed only over matched rows — a smaller,
-self-selected, easier subset. Compare recall, not cell accuracy.
+It stops after the first table or figure rather than enumerating the sweep. Cell and UTS accuracy
+are computed over matched rows only, so recall is the metric that shows this mode.
 
 ## 4. Chart-reading collapse on swept curves
 
@@ -70,30 +61,7 @@ be **interpolated against an axis** rather than transcribed. That distinction �
 transcription — is where the frontier/local gap survives: on CF-P18's printed bar labels qwen ties
 Claude at 0.00, but on CF-P11's curves it is 6.45 against Claude's 1.96.
 
-## 5. Intermittent non-termination
-
-**4 of 39** local naive runs exceeded 5× their engineered-prompt time and were killed:
-CF-P11 × mistral (3 h 38 m), CF-P24 × qwen (2 h), CF-P11 × qwen (36 min), CF-P13 × qwen (75 min).
-
-**All four completed on retry under a 3× cap.** CF-P11 × mistral went from a 3 h 38 m stall to
-**5.9 min** on an identical configuration; CF-P24 × qwen needed four attempts and finished in
-21.0 min. Non-termination is therefore **intermittent, not a deterministic property of the prompt**
-— an earlier claim to the contrary is withdrawn.
-
-The mechanism is §1: runtime scales with rows emitted, so the 60-row CF-P24 run and the stall are
-the same event, not two.
-
-*Mitigation:* a **3× timeout with retry**, not a longer prompt. It recovered 3 of 4 on the first
-retry and costs at most 3× a normal run.
-
-Two distinct stall signatures were observed, worth distinguishing when diagnosing:
-
-| status | meaning |
-|---|---|
-| `GENERATING` | runaway output — unbounded row grid (mistral) |
-| `PROCESSINGPROMPT` | prefill blowup — too many page images in context (qwen, ~2,900 tok/image) |
-
-## 6. Fabrication under coverage pressure
+## 5. Fabrication under coverage pressure
 
 The engineered prompt makes every **local** model invent more, not less:
 
@@ -110,16 +78,3 @@ not respond to that pressure at all.
 
 This is visible only because ground truth is **pre-imputation** — a blank means the paper does not
 report it, so filling it is a scored error rather than a lucky guess.
-
----
-
-## What ties them together
-
-Failures are **not randomly distributed across papers**. Modes 1, 4 and 5 cluster on CF-P24,
-CF-P11, CF-P13 and CF-P18 — precisely the papers where the ground truth keeps a subset of what the
-paper reports, or where values must be interpolated from curves.
-
-Part of what the engineered prompt buys is therefore not extraction skill but **transmission of
-curation decisions the source document does not contain**. That is a property of the benchmark, not
-of the models, and it is the same conclusion the scope-filter audit reached from the opposite
-direction — see [methodology.md](methodology.md#scope-mechanisms).

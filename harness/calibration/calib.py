@@ -13,8 +13,7 @@ streaming, and measures:
   - total per-paper wall-clock
 
 then projects the full benchmark loop (1 repeat, 10 test papers, single-pass +
-agentic) so the synthetic per-paper estimates in the draft can be replaced with
-a measured anchor.
+agentic) from this measured per-paper anchor.
 
 Usage:
   python calib.py --pdf "/path/to/paper.pdf" --model gemma-3-27b-it
@@ -173,7 +172,7 @@ def main():
     ap.add_argument("--schema", default=str(Path(__file__).parent / "schema.json"))
     ap.add_argument("--out", default=str(Path(__file__).parent / "results" / "calib_result.json"))
     ap.add_argument("--agentic-mult", type=float, default=4.0,
-                    help="assumed agentic/single-pass wall-clock ratio (until agentic harness exists)")
+                    help="assumed agentic/single-pass wall-clock ratio for the projection")
     ap.add_argument("--n-test-papers", type=int, default=10)
     ap.add_argument("--repeats", type=int, default=1)
     args = ap.parse_args()

@@ -164,7 +164,7 @@ print("wrote:")
 for p in sorted(F.glob("*.png")):
     print(f"  {p.relative_to(F.parent.parent)}  ({p.stat().st_size//1024} KB)")
 
-# ---- Figure 6: the 13-paper dev sweep, one frozen prompt (gemma vs mistral complete)
+# ---- Figure 6: the 13-paper dev sweep, one frozen prompt
 import os
 if (R / "DEV13-sweep.xlsx").exists():
     d13 = pd.read_excel(R / "DEV13-sweep.xlsx", sheet_name="summary")
@@ -210,11 +210,11 @@ if (R / "DEV13-sweep.xlsx").exists():
                              for p in papers], fontsize=8.5)
     axes[1].axhline(5, ls=":", c="#999", lw=1)
     axes[1].text(len(papers) - .4, 5.9, "5% tolerance", fontsize=8, c="#999", ha="right")
-    # legend ABOVE the axes -- in the previous version it sat on top of the CF-P18 bars
+    # legend ABOVE the axes
     axes[0].legend(fontsize=10, frameon=False, ncol=len(done),
                    loc="lower left", bbox_to_anchor=(0, 1.03))
     axes[0].text(1.0, 1.03, "0.00 = conditions found, no usable values reported    "
-                            "n/s = ran, nothing scoreable    “not run” = not yet swept",
+                            "n/s = ran, nothing scoreable",
                  transform=axes[0].transAxes, ha="right", fontsize=8, color="#666")
     fig.suptitle("Dev-13 sweep: structure vs values. Models agree on WHICH conditions exist "
                  "and disagree on WHAT the numbers are.", fontsize=11.5, y=1.07)

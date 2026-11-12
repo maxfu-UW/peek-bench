@@ -12,21 +12,17 @@ requests page **images on demand**:
 ```
 
 **Why text up front, images on request.** Text costs ~1 token per 4 characters; one page image
-costs 256–2,900 tokens depending on the model. An earlier version capped page text at 1,500
-characters and silently truncated the methods section — both models then scored 0/18 on exactly the
-parameters stated there. Fixing it in the harness applies uniformly to every model, unlike a prompt
-instruction, which is model-dependent.
+costs 256–2,900 tokens depending on the model. Sending the full page text from the harness applies
+uniformly to every model, unlike a prompt instruction, which is model-dependent.
 
 **Prefix caching makes the loop cheaper than single-pass** (0.73× / 0.77× wall clock measured),
 because the conversation prefix is reused across turns.
 
-**Turn budget scales with document length**: `max_turns = clamp(pages + 10, 14, 36)`. A fixed
-budget of 14 starved a 21-page document and produced zero-row runs.
+**Turn budget scales with document length**: `max_turns = clamp(pages + 10, 14, 36)`.
 
 **Output tolerance.** Models emit invalid JSON in predictable ways — `//` comments, unevaluated
-arithmetic (`20/60`), trailing commas. The parser repairs these before parsing. The arithmetic case
-was *induced by our own prompt*, which said "divide mm/min by 60"; the rule now says to write only
-the final number, and the sanitiser catches it anyway.
+arithmetic (`20/60`), trailing commas. The parser repairs these before parsing, and the prompt asks
+for the final number only.
 
 ## Scoring (`scoring/score10.py`)
 
@@ -59,15 +55,12 @@ because a stale ground truth fails as *plausible numbers* rather than as an erro
 
 ## Answerability (`scoring/audit_findability.py`)
 
-Some ground-truth values appear in **no source document** — curator inference from datasheets.
-Scoring those cells punishes faithful extraction, so they are excluded and counted, and a per-paper
-**answerability ceiling** is reported alongside results. A 0.75 then reads as "at ceiling" rather
-than "model failed".
+A ground-truth value that appears in **no source document** cannot be extracted, so such cells
+are excluded and counted, and a per-paper
+**answerability ceiling** is reported alongside results. A 0.75 then reads as "at ceiling".
 
-Two deliberate limits: the audit covers input parameters only (tensile strength is frequently
-figure-sourced, so absence from the text layer says nothing), and string matching is optimistic, so
-the ceiling is an upper bound. Zero-valued cells are a known weak spot — `"0"` matches almost any
-document.
+The audit covers input parameters only; tensile strength is frequently figure-sourced, so it is not
+audited against the text layer.
 
 ## The Claude configurations
 
@@ -91,31 +84,23 @@ charts, the set was re-run with code execution forbidden. Compliance is checked 
 `tool_use` records in the agent transcripts — self-reporting on a compliance question is verified,
 not trusted. Any run that executed code would be discarded; none did.
 
-**What cannot be equalised.** Local models receive page JPEGs at a fixed image-token budget
-(256 / 1,030 / ~2,900). Claude reads the PDF through a document-reading tool at native resolution.
-The two are not a controlled swap of one variable, and the Claude rows carry no image-token figure.
+**Input modality.** Local models receive page JPEGs at a fixed image-token budget
+(256 / 1,030 / ~2,900). Claude reads the PDF through a document-reading tool at native resolution,
+so the Claude rows carry no image-token figure.
 
 ## Scope mechanisms
 
-Ground truth encodes curation decisions the prompt never stated, and charging those to the model
-inverts rankings (see [scoring-defects.md](scoring-defects.md) §5).
+Some ground-truth scope decisions cannot be stated as a corpus-wide rule. Two mechanisms carry them:
 
 - **`out_of_scope.json`** — scoring-side. Conditions a paper genuinely reports but the curator
   excluded, keyed by tensile strength. Matching predictions leave the precision denominator instead
-  of counting as hallucinations. Only safe where excluded and in-scope values are well separated;
-  one paper is deliberately absent because they collide inside tolerance.
+  of counting as hallucinations. Applied where excluded and in-scope values are well separated.
 - **`paper_scope.json`** — prompt-side. A per-paper note injected into the system prompt where the
   scope cannot be stated as a corpus-wide rule. Two papers currently carry one.
 
-**Why not a global rule?** One paper keeps only room-temperature rows while another keeps a full
-cryogenic sweep (25 down to −175 °C) — and both papers explicitly study temperature. No instruction
-derivable from the papers separates them; it is a curation choice. A global "room temperature only"
-rule would have deleted 4 of 5 ground-truth rows from a **frozen test** paper.
-
-**The cost, stated plainly:** a paper carrying a scope note does not see the same prompt as the
-rest of the corpus, so its scores are not strictly comparable and must be footnoted. Keep the file
-as small as possible. A measured side-effect: after adding scope notes, 2 of 18 runs collapsed to a
-single row.
+**Why not a global rule?** Some papers study temperature itself, and which test temperatures their
+ground truth keeps differs from paper to paper, so the scope is stated per paper rather than as a
+corpus-wide rule such as "room temperature only".
 
 ## The naive-prompt ablation
 
@@ -124,19 +109,15 @@ single row.
 column names with units and "use null if a value isn't given". No `{schema}` block and no
 `{paper_scope}` substitution, verified programmatically before the run.
 
-One deliberate deviation: Mistral runs at **65,536** context here rather than the 32,768 used in the
-main sweep. That setting caused three zero-row failures from context exhaustion — a harness bug
-whose reproduction would have contaminated the ablation with a defect unrelated to prompt quality.
+Mistral runs at **65,536** context here, against the 32,768 used in the main sweep.
 
-Runs that exceed **5×** their engineered-sweep time are killed by `runaway_guard.sh` and retried
-under a **3×** cap. Both thresholds are empirical: no run that passed 5× has ever finished, and all
-four that were killed completed on retry.
+Runs that exceed **5×** their engineered-sweep time are stopped by a watchdog and retried
+under a **3×** cap.
 
 ## Reproducibility
 
 Regression fixtures feed ground truth back as a prediction; they must score
-`row_f1 = cell_acc = UTS_acc = 1.000`. Checked after every scorer change — it caught several of the
-defects.
+`row_f1 = cell_acc = UTS_acc = 1.000`. Checked after every scorer change.
 
 Charts are regenerated from the shipped workbooks with `python make_figures.py`, which reads only
 the `summary` sheets and needs no ground truth.

@@ -5,17 +5,16 @@
 # size (token-delta measured on 4B, 12B and 27B independently), so this varies parameters alone:
 #     4B  (this run, A2000)  |  12B (results_dev13_g12b, M4 Pro)  |  27B (results_dev13, M4 Pro)
 #
-# PRE-FLIGHT, image-inclusive, run before launch (the check that was missing when the 12B@32k and
-# qwen3-vl-8b@40k attempts both died with the vision encoder unallocatable):
+# PRE-FLIGHT, image-inclusive, run before launch:
 #     one full-res page image      -> OK, 258 tok
 #     CF-P15 full text + 4 images  -> 27,694 of 40,960; 11,466 headroom (room for 44 more images)
 #
 # Harness: extract10_remote.py -- byte-identical to extract10.py except for --host (see `diff`).
 set -u
-B="/Users/maxfu/Library/CloudStorage/GoogleDrive-fuhuilong2012@gmail.com/My Drive/peek_bench_2026"
+B="${PEEKBENCH_ROOT:?set PEEKBENCH_ROOT to the project root}"
 C="$B/campaign"; P="$B/group_truth_excel_file/P2-data-source-papers"
 R="$C/results_dev13_g4b"; mkdir -p "$R"; LOG="$C/g4b.log"
-HOST="192.168.1.116"; MID="google/gemma-3-4b"
+HOST="${PEEKBENCH_REMOTE_HOST:?set PEEKBENCH_REMOTE_HOST to the remote LM Studio host}"; MID="google/gemma-3-4b"
 exec >>"$LOG" 2>&1
 
 PAPERS=()
@@ -33,8 +32,7 @@ PYEOF
 )
 [ ${#PAPERS[@]} -eq 13 ] || { echo "FATAL: resolved ${#PAPERS[@]} papers, expected 13"; exit 1; }
 
-# Guard BEFORE EVERY RUN, not just at launch. The 12B arm was destroyed by the server silently
-# reloading at a smaller context mid-sweep; a launch-only check cannot catch that.
+# Guard BEFORE EVERY RUN, not just at launch: the server must still serve $MID at ctx 40960.
 check_server () {
   curl -sS -m 10 "http://$HOST:1234/api/v0/models" 2>/dev/null | python3 -c "
 import sys,json

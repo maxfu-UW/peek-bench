@@ -1,13 +1,6 @@
 #!/bin/bash
 # CF-P13 SUPPLEMENTARY-INFORMATION A/B, v2 -- 2 arms x 3 models x 3 repeats = 18 runs.
 #
-# WHY BOTH ARMS RE-RUN. v1 compared a main-only control against a +SI treatment and found a
-# large effect, but two of nine runs died: one on turn exhaustion (21-page doc, fixed 14-turn
-# budget) and one on invalid JSON (`"printing_speed": 20/60,  // mm/s`). Three harness fixes
-# followed -- strict-JSON instruction, an output sanitiser, and a page-scaled turn budget.
-# All three change model behaviour in BOTH arms, so re-running only the treatment would
-# confound "document completeness" with "harness version". The control is re-collected here.
-#
 #   CONTROL   main article only, 11 pages. Parameter answerability ceiling 83%.
 #   TREATMENT main + supplementary merged, 21 pages. Ceiling 100%.
 # Only the input document differs between arms; model, harness, prompt, schema, GT identical.
@@ -17,11 +10,19 @@ B="${PEEKBENCH_ROOT:?set PEEKBENCH_ROOT to the project root}"
 C="$B/campaign"; P="$B/group_truth_excel_file/P2-data-source-papers"
 R="$C/results_si_ab"; mkdir -p "$R"; LOG="$C/si_ab.log"
 exec >>"$LOG" 2>&1
-echo "===== CF-P13 SI A/B v2 (18 runs, fixed harness) started $(date) ====="
+echo "===== CF-P13 SI A/B v2 (18 runs) started $(date) ====="
 
-MAIN="Li-2023-Improving mechanical performances at r.pdf"
-SI="Li-2023-Improving mechanical performances at r-WITH-SI.pdf"
-for f in "$MAIN" "$SI"; do [ -f "$P/$f" ] || { echo "FATAL: missing $f"; exit 1; }; done
+# PDF filenames resolved from the index, never hand-typed.
+p13_pdf () { python3 - "$P" "$1" <<'PYEOF'
+import json, sys
+from pathlib import Path
+PD = Path(sys.argv[1])
+idx = {p["cf_paper_id"]: p for p in json.loads((PD / "SUPPLEMENTARY-INDEX.json").read_text())["papers"]}
+print(idx["CF-P13"][sys.argv[2]])
+PYEOF
+}
+MAIN=$(p13_pdf main_pdf); SI=$(p13_pdf merged_pdf)
+for f in "$MAIN" "$SI"; do [ -n "$f" ] && [ -f "$P/$f" ] || { echo "FATAL: missing $f"; exit 1; }; done
 
 MODELS=(
 "gemma|gemma-3-27b-it|40960"

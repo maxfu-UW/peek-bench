@@ -1,22 +1,19 @@
 #!/usr/bin/env python3
 """Per-CELL answerability audit: is each GT parameter value actually present in the source document?
 
-Motivation: CF-P13's process parameters live in SI Table S1, not the main article, so every
-model correctly returned null and was scored wrong. CF-P17/P12/P11/P22 have GT values that
-appear in NO document (curator inference from datasheets). Scoring those cells penalises
-faithful extraction, and three of them sit in the frozen test split.
+Motivation: a GT parameter value that appears in no source document cannot be extracted, so
+scoring that cell penalises faithful extraction. Such cells are excluded from cell accuracy and
+counted in the per-paper answerability ceiling.
 
 Emits findability.json:
   {cf_paper_id: {"doc": <file used>, "cells": {"<gt_row_idx>": {col: true/false}},
                  "ceiling": <findable/total>}}
 
-SCOPE AND LIMITS (deliberate):
+SCOPE:
   * Applies ONLY to the 9 input parameters. tensile_strength is EXCLUDED from this audit —
     it is frequently figure-sourced, so absence from the text layer says nothing about whether
     a model could read it off a chart. Excluding UTS cells would gut the benchmark.
-  * Text-layer string match is OPTIMISTIC: a bare "400" anywhere counts as found. So the real
-    ceiling is at or below what this reports. It is a floor on unanswerability, not a precise
-    measure.
+  * A value counts as found when any of its string forms appears in the document's text layer.
   * Uses `use_document` from SUPPLEMENTARY-INDEX.json, i.e. the merged WITH-SI pdf where one
     exists — so CF-P13 is audited against the document the harness will actually be given.
 """

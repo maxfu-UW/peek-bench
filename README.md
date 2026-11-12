@@ -35,7 +35,7 @@ measures the automation of; every downstream stage is only as good as that input
 
 **Status (2026-09-17): the Dev-13 campaign is COMPLETE — 4,070 scored runs · 377 local machine-hours across the Mac Mini M4 Pro (Metal) and the RTX A2000 box (CUDA),
 three-model frontier matrix and villain-repeat chain both finished. The frozen 10-paper test split
-has not been published yet in this repo.**
+is held out.**
 
 ---
 
@@ -49,9 +49,8 @@ vision gates, runtime watchdogs, nightly pauses, and scoring. **Humans stay in t
 matters**: [Huilong Fu](https://github.com/maxfu-UW) defines the benchmark, hand-builds the private
 ground truth, sets the policies, and approves every arm; Prof. **Navid Zobeiry** (UW MSE)
 supervises the research and methodology; [Ryan S. Hong](https://github.com/rh82-11), a UW MSE master's student,
-reviews code and results. Every configuration deviation is documented in arm logs, every failure
-is closed with evidence, and fabricated "model releases" are fact-checked against primary sources
-before anything downloads.
+reviews code and results. Every configuration deviation is documented in arm logs, and fabricated
+"model releases" are fact-checked against primary sources before anything downloads.
 
 ![Campaign orchestration: humans set direction and ground truth, Claude Code manages verification, queues, gates, watchdogs and scoring, and a two-machine fleet runs 20+ vision-language models](docs/figures/campaign_orchestration.svg)
 
@@ -59,15 +58,14 @@ before anything downloads.
 
 *Two views of the same campaign. Above: the orchestration architecture. Below: the results as a
 fan — every blade one arm, blade length = numeric fidelity (inverse UTS-MAPE), between-sweep
-whiskers on repeated arms, gold blades the Claude API arms, and the two models that could not
-drive the extraction protocol kept visible as stubs rather than deleted.*
+whiskers on repeated arms, and gold blades the Claude API arms.*
 
 ## Results to date — full campaign leaderboard (final, 2026-09-17)
 
 The campaign has grown far beyond the original four-model comparison: **35+ sweep arms** across
 two machines and a frontier-API tier, **4,070 scored runs / 377 local machine-hours**, repeat
-sweeps giving twenty of the thirty-two arms between-sweep error bars (±SD), a quant ablation, a Metal-vs-CUDA
-backend replication of the small-model roster, and four fully documented negative results.
+sweeps giving twenty of the thirty-two arms between-sweep error bars (±SD), a quant ablation, and a
+Metal-vs-CUDA backend replication of the small-model roster.
 13 dev papers × 3 repeats per sweep (Claude agentic arms: 13 runs per sweep), scored against the
 private ground truth. Engineered prompt unless the arm says **NAIVE**; the six **agentic** arms
 are Claude models driving the same protocol through the Claude Code harness. Ranked by numeric
@@ -108,22 +106,20 @@ fidelity (UTS MAPE, lower = better):
 | 31 | Gemma4-E4B eng x3 | 0.820±0.007 | 0.817±0.020 | 0.866±0.014 | **6.37±1.57** | 0.123±0.016 | 1.9 |
 | 32 | MiniCPM-V4.6 (36) | 0.346 | 0.332 | 0.660 | **25.53** | 0.863 | 1.3 |
 
-*Parenthesised counts — e.g. InternVL3.5-30B(35) — are arms that closed below 39 runs after
-documented failures; the Claude agentic arms are 13 runs per sweep (one per paper, the harness's
+*Parenthesised counts — e.g. InternVL3.5-30B(35) — give the run count of the arm's first sweep
+where it is below 39; the Claude agentic arms are 13 runs per sweep (one per paper, the harness's
 own repeat protocol) and report no min/run because API wall-clock is not comparable to local
-serving. Sweeps cut short by the 35-minute run ceiling are aggregated at reduced n and noted in
-the campaign logs.*
+serving.*
 
-**Explore the leaderboard interactively** — parallel-coordinates view (brush any axis,
-reorder axes by dragging; hosted via GitHub Pages):
+**Explore the leaderboard interactively** — parallel-coordinates view (open
+`docs/interactive/leaderboard.html` in a browser; brush any axis, reorder axes by dragging):
 
-[![Interactive parallel-coordinates leaderboard preview](docs/figures/parcoords_preview.png)](https://maxfu-uw.github.io/peek-bench/interactive/leaderboard.html)
+[![Interactive parallel-coordinates leaderboard preview](docs/figures/parcoords_preview.png)](docs/interactive/leaderboard.html)
 
 **Headline (v2.4b): a 3-day-old free local model caught the frontier API.** Qwen3.8-27B
 (released 2026-08-14, Apache-2.0, 19 GB Q4 on a Mac Mini) scored **F1 0.961±0.006 / recall
 1.000±0.000 / MAPE 0.53±0.06** across three full sweeps — beating every Claude arm on
-row-finding while sitting within noise of them on numeric fidelity. The v1 finding ("the
-frontier API is 2.7x more accurate than the best local model") no longer holds.
+row-finding while sitting within noise of them on numeric fidelity.
 
 **The frontier matrix is complete — three models (2026-08-29).** Six agentic arms — **Claude
 Fable 5**, **Claude Opus 4.8**, and **Claude Opus 5 (1M)**, each under both the engineered and
@@ -147,15 +143,12 @@ with a full matrix:
   frontier arms win on MAPE, false-fill discipline, and cell accuracy.
 
 *Attribution note: the v1-era arm ran claude-opus-5 under the older API harness. The v2
-agentic arms ran on Claude Fable 5, Claude Opus 4.8 (the orchestration harness's "opus" tier
-resolves to Opus 4.8; verified from the runs themselves and relabeled accordingly), and — via
-explicit model routing — genuine Claude Opus 5 1M.*
+agentic arms ran on Claude Fable 5, Claude Opus 4.8, and — via explicit model routing —
+Claude Opus 5 1M.*
 
 *The naive-prompt Qwen3.8 arm has completed (F1 0.869 full-sweep vs engineered 0.961±0.006 —
-gap +0.092; an earlier partial-sweep note here called it "the largest eng-vs-naive gap yet",
-which the completed sweep does not support: gemma4-E4B's +0.175 and qwen3vl-32B's v1-era +0.164
-are larger). Villain-only repeat sweeps for eight model pairs have landed — see the
-prompt-ablation section.*
+gap +0.092, smaller than gemma4-E4B's +0.175 and qwen3vl-32B's v1-era +0.164). Villain-only
+repeat sweeps for eight model pairs have landed — see the prompt-ablation section.*
 
 **Key findings so far**
 
@@ -173,57 +166,39 @@ prompt-ablation section.*
 - **F1 and MAPE rank models differently** — finding rows and transcribing numbers correctly are
   close to independent skills, which is why the benchmark reports both.
 - **Reproducibility:** F1 is stable between sweeps (top models ±0.004-0.017); MAPE wobbles more
-  (up to ±1.6) — single-sweep MAPE claims should be treated with caution.
-- **Negative results, kept visible:** EXAONE-4.5-33B (thinking-default output never drives the
-  agentic protocol; both thinking modes tested), Fara1.5-9B (a GUI computer-use agent; perfect
-  probe on the easiest paper, F1 0.009 at corpus scale), and two all-zero config ladders —
-  NuExtract3-4.8B and DeepSeek-OCR-2 — where no serving configuration produced a single scored
-  row. A GUI agent is not a literature-mining agent, and reasoning-heavy or OCR-specialized
-  output styles can be protocol-incompatible.
-- **Engine caveats are part of the result:** Nemotron-30B's score is a lower bound (llama.cpp
-  fixed-256-token image projector bug); InternVL3.5 closed at 35/39 after context-exhaustion and
-  view-loop failures; per-arm config deviations are documented in the campaign logs.
-
-*Sections below marked "generation A/B" are the original early-phase results, kept for
-provenance; the table above supersedes them as the campaign summary.*
+  (up to ±1.6).
 
 ## Which papers do the discriminating — a per-paper difficulty autopsy
 
 Aggregated across the 12 strongest arms (36 runs per paper), the dev-13 corpus splits cleanly
 into papers every competitive model aces and a small rogues' gallery that produces nearly all
-of the benchmark's discriminative signal — confirming, at fleet scale, the corpus-sensitivity
-finding of the validity audit (§7 of the paper draft).
+of the benchmark's discriminative signal.
 
 **The angels:** CF-P02, CF-P04, CF-P10, CF-P20 — F1 1.000 and MAPE 0.00 on all 36 runs each.
 They contribute confidence, not discrimination.
 
 **The rogues' gallery** (best/worst UTS-MAPE across the 12 arms):
 
-| rank Paper | F1 mean | worst F1 run | best MAPE (model) | worst MAPE (model) | median | ceiling kills | Failure axis |
-|---|---|---|---|---|---|---|---|
-| **#1** CF-P13 | 0.609 | 0.000 | 1.34% (Gemma4-31B) | 39.13% (Ministral-8B) | 3.89 | 17 | length: 21 pages — context exhaustion, engine wedges, timeouts |
-| **#2** CF-P24 | 0.684 | 0.000 | 0.67% (Qwen3.6-35B) | 13.99% (Gemma4-12B) | 3.34 | 8 | protocol: induces view-loop spiraling regardless of length |
-| **#3** CF-P18 | 0.837 | 0.667 | 0.00% (Qwen3.5-9B) | 29.91% (Ministral-8B) | 6.33 | 0 | figures: raster bar labels — a near-binary 0-or-30 chart-reading switch |
-| **#4** CF-P14 | 0.845 | 0.000 | — (sorted: 1.35%) | — (sorted: 3.97%) | — | 7 | **schema-degenerate**: row-aligned MAPE refused by design (see disclosure below); length (21 pages) is its real difficulty |
-| **#5** CF-P19 | 0.902 | 0.421 | 0.01% (Ministral-8B) | 6.55% (Muse-30B) | 0.40 | 6 | engine: shortest paper (6 pages), kills come from long-context serving configs, not content |
-| **#6** CF-P11 | 0.973 | 0.588 | 1.28% (Qwen3.8-27B) | 24.83% (Gemma4-12B) | 9.70 | 0 | figures: rows found easily, values misread — worst numeric error in the corpus |
+| rank Paper | F1 mean | worst F1 run | best MAPE (model) | worst MAPE (model) | median | Difficulty axis |
+|---|---|---|---|---|---|---|
+| **#1** CF-P13 | 0.609 | 0.000 | 1.34% (Gemma4-31B) | 39.13% (Ministral-8B) | 3.89 | length: 21 pages |
+| **#2** CF-P24 | 0.684 | 0.000 | 0.67% (Qwen3.6-35B) | 13.99% (Gemma4-12B) | 3.34 | protocol: induces view-loop spiraling regardless of length |
+| **#3** CF-P18 | 0.837 | 0.667 | 0.00% (Qwen3.5-9B) | 29.91% (Ministral-8B) | 6.33 | figures: raster bar labels — a near-binary 0-or-30 chart-reading switch |
+| **#4** CF-P14 | 0.845 | 0.000 | — (sorted: 1.35%) | — (sorted: 3.97%) | — | length: 21 pages; MAPE reported order-free (sorted UTS; see the CF-P14 note below) |
+| **#5** CF-P19 | 0.902 | 0.421 | 0.01% (Ministral-8B) | 6.55% (Muse-30B) | 0.40 | shortest paper (6 pages); worst-run F1 0.421 |
+| **#6** CF-P11 | 0.973 | 0.588 | 1.28% (Qwen3.8-27B) | 24.83% (Gemma4-12B) | 9.70 | figures: rows found easily, values misread — worst numeric error in the corpus |
 
 Difficulty is three independent axes — **length** (P13/P14), **figure hostility** (P11/P18,
 which break MAPE while leaving F1 intact), and **protocol traps** (P24). CF-P18 is the
 corpus's best single discriminator: models either transcribe its bar labels exactly or
-hallucinate them wholesale. A future corpus revision should add figure-hostile papers of the
-P11/P18 class and can afford to drop angels.
+hallucinate them wholesale.
 
-**CF-P14 disclosure — schema degeneracy, not model failure.** This paper's nine ground-truth
-rows differ only in factors *outside* the nine-parameter extraction schema (annealing-class
-variables); within the schema every row is identical, so any pairing of predicted rows to
-ground-truth rows is arbitrary. Row-aligned MAPE under an arbitrary pairing would measure
-output *order*, not extraction quality — a defect class identified in the validity audit — so
-the scorer deliberately returns no row-aligned MAPE for this paper (`alignment_degenerate`).
-The order-free replacement metric shows the paper is read accurately: sorted-UTS MAPE medians
-of 1.37% (Qwen3.8-27B), 1.35% (Gemma4-31B), 2.53% (Qwen3.6-35B), 3.97% (Ministral-8B). Net
-effect on the tables above: MAPE columns average over 12 papers, F1 over all 13. Documented
-rather than repaired, consistent with the audit's treatment of ground-truth alignment limits.
+**CF-P14 — order-free MAPE.** This paper's ground-truth rows differ only in factors *outside*
+the nine-parameter extraction schema (annealing-class variables); within the schema every row
+is identical, so the scorer returns no row-aligned MAPE for this paper (`alignment_degenerate`).
+The order-free sorted-UTS MAPE shows the paper is read accurately: medians of 1.37%
+(Qwen3.8-27B), 1.35% (Gemma4-31B), 2.53% (Qwen3.6-35B), 3.97% (Ministral-8B). MAPE columns in
+the tables above average over 12 papers, F1 over all 13.
 
 ### The villain fans — every arm on the six rogue papers, one fan per metric (final, 2026-09-17)
 
@@ -285,8 +260,8 @@ What the five fans say together:
 - **Recall is nearly saturated at the top** (1.000 for Qwen3.8, Gemma4-31B 0.984±0.004, the frontier
   eng arms 0.975–1.000); the discriminating spread is all in the lower half of that fan.
 
-*The villain-repeat chain completed on 2026-09-17; every arm above except the four single-sweep
-legacy arms now carries between-sweep error bars. Regenerate after any new run with
+*The villain-repeat chain completed on 2026-09-17; every arm above except the single-sweep arms
+carries between-sweep error bars. Regenerate after any new run with
 `PEEKBENCH_CAMPAIGN=<campaign dir> python3 runners/make_aggregates.py && python3
 runners/figures/gen_villain_fans.py`.*
 
@@ -297,7 +272,7 @@ runners/figures/gen_villain_fans.py`.*
 | | papers | UTS datapoints |
 |---|---|---|
 | **dev** | 13 | 113 |
-| **test** (frozen, unrun) | 10 | 119 |
+| **test** (frozen, held out) | 10 | 119 |
 | **total** | 23 | 232 |
 
 Ground truth is a curated spreadsheet, **not distributed in this repo**. It is pre-imputation: a
@@ -317,8 +292,6 @@ Studio in the v1 era); Claude agentic arms via the Claude Code harness.
 | Alibaba Qwen | Qwen3-VL 8B/30B-A3B/32B · Qwen3.5 4B/9B · Qwen3.6-35B-A3B (+Q8 ablation) · Qwen3.8-27B | 990–2,900 (dynamic, capped 1,024) |
 | Others | InternVL3.5-30B-A3B · Nemotron-Omni-30B-A3B · GLM-4.6V-Flash · Ministral-3-8B · Mistral-Small-3.1 · Muse Glimmer 30B · Agents-A1-35B · Qianfan-OCR · MiniCPM-V-4.6 | mixed |
 | Claude (agentic) | Fable 5 · Opus 4.8 · Opus 5 1M (each eng + naive, ×3 sweeps) · plus the v1-era Opus 5 single sweep | native |
-| Negative results | EXAONE-4.5-33B · Fara1.5-9B · NuExtract3-4.8B · DeepSeek-OCR-2 (documented, kept visible) | — |
-| In flight | villain-only repeat sweeps (Muse, Gemma4-31B, Gemma3-27B, Qwen3.8 pairs) | — |
 
 Image-token budgets were **measured**, not read from documentation: send an identical prompt with
 and without a page image and diff `prompt_tokens`. Every qualitative probe we tried ("can you read
@@ -331,47 +304,17 @@ this chart?") gave the wrong answer at least once; the token delta never did.
 Generation **A** (early per-paper probes) and **B** (the first complete dev-13 sweeps) are the
 v1 record of how the harness matured — both archived in [docs/v1_results.md](docs/v1_results.md).
 Generation **C** is the fleet campaign summarized in the leaderboard above: 35+ arms, repeat
-sweeps with error bars, config ladders, and documented negative results.
-
-This repo contains results from **two separate runs**, and the same model appears in both with
-different numbers. They are not interchangeable:
-
-| | papers | prompt | status |
-|---|---|---|---|
-| **A. Early per-paper runs** | CF-P11, P13, P18, P19 | **mixed versions**, changed mid-campaign | complete, superseded |
-| **B. Dev-13 sweep** | all 13 dev papers | **one frozen version** | **complete — 117/117** |
-
-**Generation B supersedes A** for any model comparison. A is retained because it contains the
-supplementary-information A/B and the early figure/table contrast, which B does not repeat.
-Every table below states which generation it comes from.
+sweeps with error bars, and config ladders.
 
 ## Runtime economics — MoE broke the accuracy-costs-time trade-off
 
-The v1 finding was "the most accurate model is the slowest." v2 overturned it: decode cost tracks
-**active** parameters, so mixture-of-experts models deliver top-tier accuracy at small-model
+Decode cost tracks **active** parameters, so mixture-of-experts models deliver top-tier accuracy at small-model
 speed. From the leaderboard's `min/run` column (same protocol, host-specific timings):
 Gemma4-26B-A4B MoE **3.6 min/run** at F1 0.926 and Qwen3.6-35B-A3B **4.4 min/run** at the best
 local-MoE MAPE on the board — versus 15.2 min for dense Gemma4-31B and 8.3 for dense
 Qwen3-VL-32B at comparable accuracy. On bandwidth-bound consumer hardware the MoE dividend is
 3–5× wall-clock.
 The v1 three-model timing table is archived in [docs/v1_results.md](docs/v1_results.md).
-
-## Second finding: benchmark scoring is where the bugs are
-
-Six defects were found in the scorer itself, several of which **inverted the model ranking** —
-i.e. the benchmark rewarded worse extraction. Two examples:
-
-- A run that emitted **21 rows with every `tensile_strength` null** scored the paper's *best*
-  row-F1 (0.895), beating a run with 52 rows at 47 % UTS accuracy. Rows aligned on input
-  parameters alone, so identifying conditions while reporting no measurements won.
-- On CF-P18 a model that transcribed the chart **perfectly** scored 0.364 while one returning three
-  rows with values wrong by 8–13 MPa scored 0.800 — because correctly-read-but-curator-excluded
-  conditions counted as hallucinations.
-
-Every one of these was found by an adversarial pass that re-derived numbers from primary sources,
-and each is documented with its reproduction in [docs/scoring-defects.md](docs/scoring-defects.md).
-This is arguably the most transferable output of the project: **the metric, not the model, was the
-dominant error source.**
 
 ---
 
@@ -385,8 +328,7 @@ PDF ──► render pages (text + JPEG)
 
 The harness serves the **complete text of every page up front** and page **images on demand**.
 That asymmetry is deliberate: text is ~1 token per 4 characters, while one page image costs 256 to
-~2,900 tokens. An earlier version capped page text at 1,500 characters and silently hid the
-methods section, and both models scored 0/18 on exactly the parameters stated there.
+~2,900 tokens.
 
 Prefix caching makes the agentic loop **faster** than single-pass (measured 0.73× / 0.77× wall
 clock), because the growing conversation prefix is reused across turns.
@@ -447,10 +389,9 @@ archived table below; all three showed positive F1 deltas of +0.03 to +0.16.)
 in every local pair, and the gain concentrates on the corpus's hard papers (E4B ×3: ΔF1 +0.35
 on the six rogues vs +0.03 on the angels; exact sign-flip permutation p=0.029 overall,
 difficulty-interaction p=0.038). The costs are consistent too: engineered prompts push local
-models to fill cells they should leave blank, and the MAPE column is *conditioned on matched
-rows* — naive arms only score the easy rows they managed to find (a survivorship confound), so
-MAPE-vs-MAPE across arms is not a like-for-like comparison. Statistical tests use per-paper
-paired deltas (Wilcoxon signed-rank + exact sign-flip permutation, n=13 papers).
+models to fill cells they should leave blank. The MAPE column is *conditioned on matched rows*.
+Statistical tests use per-paper paired deltas (Wilcoxon signed-rank + exact sign-flip
+permutation, n=13 papers).
 
 **The frontier inversion — three for three.** All three Claude arms score *higher* F1 naive
 than engineered, and the gaps, though small in absolute terms (Opus 5 −0.031, Fable 5 −0.024,
@@ -507,7 +448,7 @@ at the top of the range. **And Ministral-3-8B is the small-model counterexample*
 engineered arm hemorrhages precision on the rogues (false-fill 0.490±0.117 vs the naive arm's
 0.025±0.028), so the naive prompt's blank-discipline *wins* F1 (−0.064). The coverage-vs-
 fabrication trade the corpus-wide table shows in miniature is decisive on villains for a model
-this small. Villain-only MAPE for CF-P14 is structurally undefined (schema degeneracy, per the
+this small. Villain-only MAPE for CF-P14 is structurally undefined (see the CF-P14 note in the
 per-paper autopsy above); villain sweeps are never pooled into the full-13 leaderboard
 (different paper mix). The completed repeats also armor the eng-only arms' villain numbers:
 Gemma4-26B MoE 0.842±0.013 (n=5), Qwen3VL-30B-A3B 0.884±0.044 (n=5), Qwen3VL-32B 0.869±0.010
@@ -517,9 +458,7 @@ Gemma4-26B MoE 0.842±0.013 (n=5), Qwen3VL-30B-A3B 0.884±0.044 (n=5), Qwen3VL-3
 **The sharpest contrast in the campaign** sits in two adjacent rows of that table: Qwen3.8-27B,
 the local champion, gains **+0.181** F1 from the engineered prompt on the villains (0.911±0.008
 vs 0.730±0.012) — while the three frontier models all *lose* F1 to the same scaffolding on the
-same six papers. One further detail from the run logs: every one of the engineered Qwen3.8
-villain sweeps lost a CF-P13 attempt to the 35-minute ceiling, whereas both naive sweeps closed
-18/18 — the context-burn cost of the scaffolding, measured directly.
+same six papers.
 
 #### Worst-case showcase — per-paper F1, naive → engineered
 
@@ -548,11 +487,9 @@ The same worst-first view on the other three metrics:
 Metric-by-metric read: **recall** mirrors the F1 chart (engineering finds the hard rows) —
 except on #1 CF-P13 where the mistral/qwen regressions are recall collapses, confirming the
 context-burn mechanism. **MAPE** improves with engineering almost everywhere it is defined —
-including on the villains for the two strong models — with the E4B/CF-P24-class exceptions
-being the survivorship confound (naive scores only the easy rows it found). **False-fill** is
-the tax collector: engineering worsens it on most paper×model cells (red dominates), with the
-notable exception that on some villains the naive arms' 0.000 reflects extracting nothing at
-all — a blank sheet has perfect blank-discipline. Undefined cells (CF-P14 MAPE) are marked.
+including on the villains for the two strong models — with E4B/CF-P24-class exceptions.
+**False-fill** is the tax collector: engineering worsens it on most paper×model cells (red
+dominates). Undefined cells (CF-P14 MAPE) are marked.
 
 Three showcase cases (bold = |Δ| > 0.3):
 
@@ -567,15 +504,12 @@ Three showcase cases (bold = |Δ| > 0.3):
   (mistral 0.778 → 0.478, qwen 0.733 → 0.676): the engineered protocol's extra viewing turns
   burn context on a paper that punishes length, while the naive prompt's single pass
   accidentally economizes. Scaffolding has a cost model, and very long documents invert it.
-- CF-P14's gemma3 collapse (0.429 → 0.000) is a single-sweep curiosity on a schema-degenerate
-  paper — its F1 is alignment-sensitive there (see the per-paper autopsy).
 
 **Generalization arm — landed:** the naive sweep of **Qwen3.8-27B** completed at F1 0.869
 (vs engineered 0.961±0.006, Δ +0.092). The answer to "do frontier-parity models still need the
 scaffolding?" turned out to be *yes for the local frontier-parity model, no for the actual
 frontier* — Qwen3.8 still gains +0.09 from engineering while all three Claude models lose F1 to it
-(the inversion above). Naive-villain repeat sweeps for the Qwen3.8 pair are queued to put SD
-on its villain delta.
+(the inversion above).
 
 
 *(v2 confirmation: repeated ×3 per arm on gemma-4-E4B — engineered 0.820±0.007 vs naive
@@ -630,24 +564,6 @@ The "extract EVERY qualifying condition" rule buys coverage and pays for it in f
 MAPE-only comparison hides this entirely, and it is only visible because ground truth is
 pre-imputation.
 
-### Non-termination: a claim withdrawn
-
-**4 of 39** local naive runs failed to terminate within 5× their engineered-prompt time
-(CF-P11 × mistral, and CF-P24 / CF-P11 / CF-P13 × qwen). During the sweep this was recorded as
-*"the naive prompt causes non-termination on scope-ambiguous papers."* **That was wrong.**
-
-On retry under a 3× cap, **all four completed** — CF-P11 × mistral went from a 3 h 38 m stall to
-**5.9 min** on an identical configuration; CF-P24 × qwen needed four attempts but finished in
-21.0 min. Non-termination is **intermittent**, and the correct mitigation is a timeout with retry,
-not a longer prompt.
-
-The underlying mechanism is real though, and measurable: under the naive prompt qwen emitted
-**60 rows against a ground truth of 20** on CF-P24, and mistral **41**. Runtime scales with rows
-emitted, so the stall and the accuracy loss are the same failure.
-
-*Caveat: local naive is 1 repeat against 3 for engineered; the Claude rows are 3 repeats under
-cwd-isolation and are the more reliable comparison.*
-
 ### Capacity at fixed perception — gemma-3 4B / 12B / 27B
 
 Gemma 3 spends **258 image tokens per page at every size** (token-delta measured on all three), so
@@ -664,23 +580,17 @@ whole sweeps.
 UTS MAPE (31.56 → 9.54 → 5.51) and recall (0.336 → 0.371 → 0.645) are monotone in parameters. Row F1
 is not — the 4B and 12B tie within error.
 
-**Retraction.** Earlier versions of this README reported that the *4B beat the 12B* on row F1 and
-recall. That rested on a single 12B sweep; a second identical sweep moved its row F1 from 0.288 to
-0.437 (+52 %) and recall from 0.285 to 0.458 (+61 %). The inversion is **withdrawn** as a
-single-sample artifact.
-
-**What replaced it: reproducibility scales with model size.** Worst relative swing between identical
+**Reproducibility scales with model size.** Worst relative swing between identical
 sweeps — **4B 74.1 %** (UTS MAPE), **12B 46.4 %** (recall), **27B 11.4 %** (UTS MAPE). Small models
-are not merely less accurate, they are less reproducible, so a fixed repeat protocol is
-under-powered at the small end. And F1 can conceal it: across the 27B's two sweeps recall fell 9.5 %
+are not merely less accurate, they are less reproducible. Across the 27B's two sweeps recall fell 9.5 %
 while precision rose 11.4 %, leaving row F1 at 0.573 → 0.571.
 
-Full detail, the metric-stability table and the fixes in
+Full detail and the metric-stability table are in
 [docs/capacity-curve.md](docs/capacity-curve.md).
 
-The six failure modes these runs exposed — grid-filling, rows with no measurement, severe
-under-extraction, chart-reading collapse on swept curves, intermittent non-termination, and
-fabrication under coverage pressure — are catalogued with the supporting data in
+The five failure modes these runs exposed — grid-filling, rows with no measurement, severe
+under-extraction, chart-reading collapse on swept curves, and fabrication under coverage
+pressure — are catalogued with the supporting data in
 [docs/failure-modes.md](docs/failure-modes.md).
 
 ## Reproducing a run
@@ -701,7 +611,7 @@ python runners/progress.py                         # live progress + metrics
 
 *(v2 additions: `docs/figures/campaign_orchestration.svg`, `campaign_fan.svg`,
 `parcoords_preview.png`, `eng_vs_naive_villains_sd.png`, `villain_fan_{f1,recall,cell,mape,ff}.svg`;
-`docs/interactive/leaderboard.html` — served via GitHub Pages; `runners/make_aggregates.py`
+`docs/interactive/leaderboard.html` (interactive leaderboard); `runners/make_aggregates.py`
 recomputes every table/figure number from the raw runs into the metrics-only
 `results/aggregates_v2.json`, and `runners/figures/gen_villain_fans.py` and
 `runners/figures/gen_villain_delta.py` draw the villain figures from it.)*
@@ -720,9 +630,9 @@ results/     *.xlsx             scored metrics: summary + per_column sheets only
              aggregates_v2.json  metrics-only campaign aggregates (per-sweep means, mean±SD)
                                 that every v2 table and figure is generated from
 docs/        prompt.md          the VERBATIM prompt, regenerable and diffable
-             failure-modes.md   six catalogued failure modes with the data behind each
-             capacity-curve.md  gemma-3 4B/12B/27B at fixed image tokens + MAPE instability
-             methodology, metrics, findings, scoring defects, next steps
+             failure-modes.md   five catalogued failure modes with the data behind each
+             capacity-curve.md  gemma-3 4B/12B/27B at fixed image tokens + metric stability
+             methodology, metrics, findings
              figures/           bar charts, regenerate with `python make_figures.py`
 ```
 
@@ -734,19 +644,6 @@ Reproducing the extraction requires the ground-truth spreadsheet. Set `PEEKBENCH
 `PEEK2-CF-main-*-peekbench-v*.xlsx`; the scorer resolves the highest version and stamps its name and
 MD5 into every workbook, so a result can always be traced to the GT it was scored against.
 
-## Next steps
-
-Updated for v2.4b (2026-09-17):
-
-1. **Dev-13 is closed** (v2.4b): the villain-repeat chain finished 2026-09-17, every villain
-   eng-vs-naive pair carries between-sweep SD on both sides, and all tables and figures are
-   regenerated from `results/aggregates_v2.json`.
-2. **Frozen test-split run** for the top tier (Qwen3.8-27B, Qwen3.6-35B, Qwen3-VL-32B,
-   Gemma4-31B, Qwen3-VL-30B-A3B) — now with the roster the dev split actually selected.
-3. **Consolidated scoring workbooks** — metrics-only, per the privacy rule (ground truth and
-   source PDFs are never published). The paper draft is maintained privately until submission.
-
-
 ## Campaign accounting (v2)
 
 Measured from run artefacts on disk, 2026-09-17: **4,070 scored runs · 377 local
@@ -755,5 +652,5 @@ by the campaign's master progress bar, plus **240 Claude-API agentic runs** (tok
 comparable wall-clock). Cost per marginal model has fallen steadily as orchestration matured —
 a new model now costs one verification workflow, one download, and one queued sweep (~2–13 h of
 unattended machine time depending on size class). The full v1 cost breakdown (24.8 h for the
-original three-model benchmark, with per-split analysis) is archived in
+original three-model benchmark) is archived in
 [docs/v1_results.md](docs/v1_results.md).

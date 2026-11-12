@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Live progress: gemma-3 CAPACITY CURVE at fixed image tokens (258 tok/page, measured at all sizes).
 
-  4B  MAC   results_dev13_g4b_mac/   lmstudio-community  Metal   <- LIVE, closes the confound
-  4B  A2000 results_dev13_g4b/       google              CUDA    <- done; publisher+backend differ
-  12B MAC   results_dev13_g12b/      lmstudio-community  Metal   <- done
-  27B MAC   results_dev13/           lmstudio-community  Metal   <- done
+  4B  MAC   results_dev13_g4b_mac/   lmstudio-community  Metal
+  4B  A2000 results_dev13_g4b/       google              CUDA
+  12B MAC   results_dev13_g12b/      lmstudio-community  Metal
+  27B MAC   results_dev13/           lmstudio-community  Metal
 
 RECALL is shown next to row F1 deliberately: a model that under-extracts scores F1 on a small
-self-selected subset, so F1 can invert while recall does not (docs/failure-modes.md sec.3).
+self-selected subset, so F1 can invert while recall does not.
 """
 import glob, json, os, re, time, ast
 from datetime import datetime
@@ -68,11 +68,8 @@ def _stamp(ln, kind):
 def span(log):
     """(start, finish|None) from the banner lines.
 
-    Parses the FULL date, not just the clock. Two bugs this fixes:
-      - a completed arm was timed as now-start, so its duration grew as the night went on
-        (the 12B arm read 9h53m for a run that took 2h48m);
-      - the old same-day-then-subtract-one hack mis-dated any sweep crossing midnight, which
-        both of tonight's arms did.
+    Parses the FULL date, not just the clock, so a finished arm is timed start-to-finish and a
+    sweep that crosses midnight is dated correctly.
     """
     st = fi = None
     try:

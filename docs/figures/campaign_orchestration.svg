@@ -53,8 +53,8 @@
   <text x="1294" y="194" font-size="14" fill="#4a3a63">13 CF-PEEK papers + ground truth</text>
   <text x="1294" y="214" font-size="13.5" fill="#7a5ea6">🔒 GT &amp; PDFs never published</text>
   <text x="1294" y="240" font-size="14" fill="#4a3a63">→ metrics-only workbooks (F1, MAPE)</text>
-  <text x="1294" y="262" font-size="14" fill="#4a3a63">→ public leaderboard + README</text>
-  <text x="1294" y="284" font-size="14" fill="#4a3a63">→ paper draft with error bars</text>
+  <text x="1294" y="262" font-size="14" fill="#4a3a63">→ leaderboard + README</text>
+  <text x="1294" y="284" font-size="14" fill="#4a3a63">→ paper figures with error bars</text>
 
   <!-- arrows humans -> claude -->
   <line x1="425" y1="316" x2="425" y2="376" stroke="#c2711d" stroke-width="3" marker-end="url(#arrO)"/>
@@ -103,16 +103,15 @@
     <text x="582" y="598">30+ arms · master hours bar</text>
     <rect x="820" y="554" width="236" height="62" rx="9" fill="#ffffff" stroke="#7fa8cf"/>
     <text x="834" y="578" font-weight="bold">Daily summaries</text>
-    <text x="834" y="598">findings · kills · ETAs</text>
+    <text x="834" y="598">findings · ETAs</text>
     <rect x="1072" y="554" width="236" height="62" rx="9" fill="#ffffff" stroke="#7fa8cf"/>
-    <text x="1086" y="578" font-weight="bold">Failure forensics</text>
-    <text x="1086" y="598">engine bugs · negative results</text>
+    <text x="1086" y="578" font-weight="bold">Run diagnostics</text>
+    <text x="1086" y="598">engine checks · arm logs</text>
     <rect x="1324" y="554" width="292" height="62" rx="9" fill="#ffffff" stroke="#7fa8cf"/>
     <text x="1338" y="578" font-weight="bold">Release watch</text>
     <text x="1338" y="598">new models fact-checked, phantoms rejected</text>
   </g>
-  <text x="64" y="652" font-size="14" fill="#3c648c" font-style="italic">Every claim verified against primary sources; every config deviation documented in arm logs; every failure closed with evidence, not deleted.</text>
-  <text x="64" y="694" font-size="15.5" font-weight="bold" fill="#153c60">Campaign to date: 30+ sweep arms · ~200 machine-hours · 9 models with between-sweep error bars · 2 documented negative results · 4 phantom "releases" caught pre-download</text>
+  <text x="64" y="652" font-size="14" fill="#3c648c" font-style="italic">Every claim verified against primary sources; every config deviation documented in arm logs.</text>
 
   <!-- arrows claude -> machines -->
   <line x1="440" y1="722" x2="440" y2="782" stroke="#5b6b7c" stroke-width="3" marker-end="url(#arr)"/>
@@ -133,8 +132,8 @@
     <rect x="676" y="902" width="126" height="26" rx="13" fill="#ffffff" stroke="#79b995"/><text x="692" y="920">Nemotron-30B</text>
     <rect x="64" y="936" width="150" height="26" rx="13" fill="#ffffff" stroke="#79b995"/><text x="80" y="954">Muse Glimmer 30B</text>
     <rect x="222" y="936" width="120" height="26" rx="13" fill="#ffffff" stroke="#79b995"/><text x="238" y="954">Agents-A1 35B</text>
-    <rect x="350" y="936" width="196" height="26" rx="13" fill="#ffffff" stroke="#79b995"/><text x="366" y="954">NuExtract3 · Qianfan-OCR</text>
-    <rect x="554" y="936" width="248" height="26" rx="13" fill="#ffffff" stroke="#79b995"/><text x="570" y="954">MiniCPM-V-4.6 · Metal replications ×7</text>
+    <rect x="350" y="936" width="104" height="26" rx="13" fill="#ffffff" stroke="#79b995"/><text x="366" y="954">Qianfan-OCR</text>
+    <rect x="462" y="936" width="248" height="26" rx="13" fill="#ffffff" stroke="#79b995"/><text x="478" y="954">MiniCPM-V-4.6 · Metal replications ×7</text>
   </g>
   <text x="64" y="994" font-size="13" fill="#2c5c42">Repeat sweeps for error bars · quant ablation (Q8 vs Q4) · dense-vs-MoE capacity curve</text>
   <text x="64" y="1052" font-size="13.5" font-style="italic" fill="#1e7a4a">Per model: serve → vision gate → 39 agentic runs (13 papers × 3) → score vs private GT</text>
@@ -144,13 +143,11 @@
   <text x="874" y="886" font-size="13.5" fill="#2c5c42">self-built llama.cpp CUDA (backend cross-validated vs Metal)</text>
   <g font-size="12.5" fill="#155c38">
     <rect x="874" y="902" width="172" height="26" rx="13" fill="#ffffff" stroke="#79b995"/><text x="890" y="920">Gemma-4-12B + QAT</text>
-    <rect x="1054" y="902" width="180" height="26" rx="13" fill="#ffffff" stroke="#79b995"/><text x="1070" y="920">Qwen3.5 4B / 9B (FA fix)</text>
+    <rect x="1054" y="902" width="180" height="26" rx="13" fill="#ffffff" stroke="#79b995"/><text x="1070" y="920">Qwen3.5 4B / 9B</text>
     <rect x="1242" y="902" width="130" height="26" rx="13" fill="#ffffff" stroke="#79b995"/><text x="1258" y="920">Qwen3-VL-8B</text>
     <rect x="1380" y="902" width="134" height="26" rx="13" fill="#ffffff" stroke="#79b995"/><text x="1396" y="920">GLM-4.6V-Flash</text>
     <rect x="874" y="936" width="130" height="26" rx="13" fill="#ffffff" stroke="#79b995"/><text x="890" y="954">Ministral-3-8B</text>
-    <rect x="1012" y="936" width="200" height="26" rx="13" fill="#ffffff" stroke="#79b995"/><text x="1028" y="954">Fara1.5-9B (negative result)</text>
-    <rect x="1220" y="936" width="220" height="26" rx="13" fill="#ffffff" stroke="#79b995"/><text x="1236" y="954">×2 repeat sweeps per model</text>
+    <rect x="1012" y="936" width="220" height="26" rx="13" fill="#ffffff" stroke="#79b995"/><text x="1028" y="954">×2 repeat sweeps per model</text>
   </g>
-  <text x="874" y="994" font-size="13" fill="#2c5c42">Engine-bug discoveries fed upstream context: FA-inverted crash fix · silent OOM diagnosis</text>
   <text x="874" y="1052" font-size="13.5" font-style="italic" fill="#1e7a4a">Same protocol, same gates — wall-clock never pooled across machines</text>
 </svg>

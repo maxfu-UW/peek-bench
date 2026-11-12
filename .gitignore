@@ -6,3 +6,5 @@ ground_truth/
 __pycache__/
 __pycache__/
 *.pyc
+# Private corpus whitelist (names the source papers); it lives beside the GT, never in the repo.
+corpus_whitelist.json

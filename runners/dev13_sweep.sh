@@ -1,13 +1,10 @@
 #!/bin/bash
 # FULL DEV-13 SWEEP -- 13 papers x 3 models x 3 repeats = 117 runs.
 #
-# Every dev paper under ONE frozen prompt version. Earlier dev results came from mixed prompt
-# versions (pre-ROUTE, post-ROUTE, plus per-paper scope notes added mid-campaign), so they are not
-# poolable; this sweep re-runs all 13 including the six already done.
+# Every dev paper under ONE frozen prompt version.
 #
 # MODEL-OUTER loop: 3 model loads total instead of 39, cutting ~2 h of load overhead to ~9 min.
-# Paper list and PDF filenames resolve from SUPPLEMENTARY-INDEX.json -- never hand-typed, after a
-# truncated literal silently killed an earlier run.
+# Paper list and PDF filenames resolve from SUPPLEMENTARY-INDEX.json -- never hand-typed.
 set -u
 export PATH="$HOME/.lmstudio/bin:$PATH"
 B="${PEEKBENCH_ROOT:?set PEEKBENCH_ROOT to the project root}"

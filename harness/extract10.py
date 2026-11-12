@@ -9,7 +9,7 @@ The GT inclusion criteria are stated in the prompt so the task is well-posed
 (otherwise a correct extractor is penalised for rows the curator excluded).
 
 Usage:
-  python extract10.py --cf-id CF-P05 --pdf ".../Bashir-2025-....pdf" \
+  python extract10.py --cf-id CF-P05 --pdf "/path/to/paper.pdf" \
       --model gemma-3-27b-it --out results10/CF-P05__gemma.json
 """
 import argparse, json, os, re, sys, time
@@ -26,12 +26,11 @@ def full_text_index(pages, budget_chars=90000):
     """Serve the COMPLETE text of every page up front.
 
     Text is ~1 token per 4 chars; a page IMAGE costs 256 (Gemma) to ~2900 (Qwen3-VL) tokens.
-    So full text is cheap and images are what must stay on-demand. The previous 1500-char
-    per-page cap was silently hiding the methods/setup section, where the FIXED process
-    parameters (nozzle diameter, fibre wt%, platform temp, specimen thickness) are stated
-    once — both models scored 0/18 on exactly those columns because they never navigated
-    there. Fixing this in the harness applies uniformly to every system, unlike a prompt
-    instruction, which we measured to be model-dependent.
+    So full text is cheap and images are what must stay on-demand. Full text also puts the
+    methods/setup section, where the FIXED process parameters (nozzle diameter, fibre wt%,
+    platform temp, specimen thickness) are stated once, in front of every model. Doing this in
+    the harness applies uniformly to every system, unlike a prompt instruction, which we
+    measured to be model-dependent.
     """
     total = sum(len(p["text"]) for p in pages)
     per = None if total <= budget_chars else max(1500, budget_chars // max(len(pages), 1))
@@ -47,11 +46,11 @@ def full_text_index(pages, budget_chars=90000):
 def view_message(page):
     """Return FULL page text + the page image.
 
-    Critical: the up-front index truncates each page to ~1500 chars, which cuts off large
-    results tables. And Gemma-3 encodes any image as a fixed 256 tokens (896x896), so a
-    journal page is unreadable as an image. Serving the untruncated text layer with the
-    image is what makes table transcription possible at all; the image still carries the
-    charts, which is where models with dynamic image tokenisation (e.g. Qwen3-VL) win.
+    Critical: the up-front index can truncate pages of very long documents (budget_chars), and
+    Gemma-3 encodes any image as a fixed 256 tokens (896x896), so a journal page is unreadable
+    as an image. Serving the untruncated text layer with the image is what makes table
+    transcription possible at all; the image still carries the charts, which is where models
+    with dynamic image tokenisation (e.g. Qwen3-VL) win.
     """
     return {"role": "user", "content": [
         {"type": "text", "text": f"--- FULL TEXT OF PAGE {page['idx']} ---\n{page['text']}\n"
@@ -126,8 +125,8 @@ Respond with ONLY one JSON object per turn."""
 
 
 def paper_scope_block(cf_id):
-    """Paper-specific scope note, or empty string. See paper_scope.json for why this exists and
-    what it costs: a paper carrying a note does not see the same prompt as the rest of the corpus."""
+    """Paper-specific scope note from paper_scope.json, or empty string; a paper with a note
+    gets one extra PAPER-SPECIFIC SCOPE block in its prompt."""
     f = Path(__file__).parent / "paper_scope.json"
     if not f.exists():
         return ""
@@ -164,8 +163,7 @@ def sanitize_json_text(t):
     """Repair the malformations models actually emit before JSON parsing.
 
     Observed: `"printing_speed": 20/60,  // mm/s` — a JS comment plus an unevaluated expression,
-    both invalid JSON, which discarded an otherwise perfect extraction. The prompt is fixed too,
-    but tolerate it here so no other model loses data the same way.
+    both invalid JSON. The prompt asks for strict JSON; this tolerates the malformation anyway.
     """
     if not t:
         return t
@@ -250,8 +248,8 @@ def main():
     pages, _mb, _tot = render_pages(args.pdf, args.dpi, 0, img_dir)
     by_idx = {p["idx"]: p for p in pages}
     if not args.max_turns:
-        # Sequential browsers spend ~2 turns/page (view + note). A fixed 14 starved the 21-page
-        # WITH-SI document into zero-row runs; scale the budget with document length instead.
+        # Sequential browsers spend ~2 turns/page (view + note), so the turn budget scales
+        # with document length.
         args.max_turns = max(14, min(36, len(pages) + 10))
     print(f"[render] {args.cf_id} {len(pages)} pages | max_turns={args.max_turns}", flush=True)
 

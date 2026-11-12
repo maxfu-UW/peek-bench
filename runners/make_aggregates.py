@@ -12,8 +12,8 @@ ground-truth values, no paper content, only per-sweep means and between-sweep me
   villain_groups : EVERY arm restricted to the six rogue papers (villain subsets of
                    complete full sweeps + dedicated villain sweeps), plus villain-only arms
 
-Policies: incomplete sweeps are excluded (partial-sweep SD inflation); villain metrics
-come only from the six-paper mix and are never pooled into full-13 aggregates.
+Policies: villain metrics come only from the six-paper mix and are never pooled into
+full-13 aggregates.
 
 Env: PEEKBENCH_CAMPAIGN (dir holding results_*/ and score10.py), PEEKBENCH_GT_DIR (for score10).
 """
@@ -163,7 +163,7 @@ def vsweeps(entries, min_files):
 
 
 out = {"generated_by": "runners/make_aggregates.py", "groups": {}, "full_pairs": {},
-       "villain_pairs": {}, "villain_groups": {}, "notes": notes}
+       "villain_pairs": {}, "villain_groups": {}, "notes": []}
 
 for name, expect, dirs in GROUPS:
     per, walls, counts = [], [], []

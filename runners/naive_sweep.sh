@@ -5,9 +5,6 @@
 # the prompt asks for the columns and says "use null if not given", and nothing else. No field
 # disambiguations, no inclusion criteria, no "charts count", no "never invent combinations",
 # no per-paper scope notes, no method. 869 chars vs the engineered prompt's 6,820.
-#
-# 1 repeat only (the user's choice, to save time). NOTE: this campaign showed large run-to-run
-# variance, so these numbers carry no error bars and should be read as directional.
 set -u
 export PATH="$HOME/.lmstudio/bin:$PATH"
 B="${PEEKBENCH_ROOT:-${PEEKBENCH_ROOT:?set PEEKBENCH_ROOT}}"

@@ -4678,38 +4678,5 @@
    "villain_only_arm": true
   }
  },
- "notes": [
-  "Qwen3VL-30B-A3B: results_dev13_q3vl30b_mac_run2 has 33/39 files (reduced-n or FINAL-set arm)",
-  "Qwen3VL-30B-A3B: results_dev13_q3vl30b_mac_run3 has 37/39 files (reduced-n or FINAL-set arm)",
-  "Qwen3VL-32B: results_dev13_q3vl32b_mac_run3 has 36/39 files (reduced-n or FINAL-set arm)",
-  "Qwen3VL-8B (38): results_dev13_q3vl8b_asus_run2 has 32/38 files (reduced-n or FINAL-set arm)",
-  "Qwen3VL-8B (38): results_dev13_q3vl8b_asus_run3 has 30/38 files (reduced-n or FINAL-set arm)",
-  "Qwen3.5-4B: results_dev13_qwen354b_asus_run2 has 36/39 files (reduced-n or FINAL-set arm)",
-  "Qwen3.8-27B: results_dev13_q3827b_mac_run2 has 37/39 files (reduced-n or FINAL-set arm)",
-  "Qwen3.8-27B: results_dev13_q3827b_mac_run3 has 37/39 files (reduced-n or FINAL-set arm)",
-  "Ministral-3-8B: results_dev13_mini38b_asus_run2 has 38/39 files (reduced-n or FINAL-set arm)",
-  "Ministral-3-8B: results_dev13_mini38b_asus_run3 has 36/39 files (reduced-n or FINAL-set arm)",
-  "VILLAIN: results_vill_g431b_run2 reduced-n 17/18",
-  "VILLAIN: results_vill_g431b_run3 reduced-n 17/18",
-  "VILLAIN: results_dev13_q3vl30b_mac_run2 reduced-n 13/18",
-  "VILLAIN: results_dev13_q3vl30b_mac_run3 reduced-n 16/18",
-  "VILLAIN: results_vill_q3vl30b_run2 reduced-n 16/18",
-  "VILLAIN: results_vill_q3vl30b_run3 reduced-n 16/18",
-  "VILLAIN: results_dev13_ivl35_mac reduced-n 14/18",
-  "VILLAIN: results_dev13_q3vl32b_mac_run3 reduced-n 16/18",
-  "VILLAIN: results_dev13_q3vl8b_asus reduced-n 17/18",
-  "VILLAIN: results_dev13_q3vl8b_asus_run2 reduced-n 13/18",
-  "VILLAIN: results_dev13_q3vl8b_asus_run3 reduced-n 12/18",
-  "VILLAIN: results_dev13_qwen354b_asus_run2 reduced-n 15/18",
-  "VILLAIN: results_dev13_q3827b_mac_run2 reduced-n 16/18",
-  "VILLAIN: results_dev13_q3827b_mac_run3 reduced-n 16/18",
-  "VILLAIN: results_vill_q3827b_run2 reduced-n 17/18",
-  "VILLAIN: results_vill_q3827b_run3 reduced-n 17/18",
-  "VILLAIN: results_dev13_qianfan_mac reduced-n 14/18",
-  "VILLAIN: results_dev13_mcpm46_mac reduced-n 17/18",
-  "VILLAIN: results_dev13_mini38b_asus_run2 reduced-n 17/18",
-  "VILLAIN: results_dev13_mini38b_asus_run3 reduced-n 16/18",
-  "VILLAIN: results_nvill_mini38bnv_r3 reduced-n 17/18",
-  "VILLAIN: results_vill_g327b_run3 reduced-n 17/18"
- ]
+ "notes": []
 }

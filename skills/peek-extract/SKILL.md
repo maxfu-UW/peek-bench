@@ -50,11 +50,10 @@ the text layer alone silently loses most of the data.
 Carbon **nanotube**-filled PEEK has `fiber_weight_fraction = 0` — it is not carbon-fibre reinforced.
 Neat PEEK is also 0.
 
-## Rules learned the hard way
+## Rules
 
 1. **Transcribe real numbers.** Every row must have a non-null `tensile_strength`. A row with no
-   measurement is not a row — this was the single most common failure in benchmarking, and such runs
-   score zero by design.
+   measurement is not a row, and such runs score zero by design.
 2. **Completeness, but never invent combinations.** A sweep applies only to the materials the paper
    actually swept. Five nozzle diameters for one material plus a single value for another is
    5 + 1 rows, not 10. Never copy one material's value across another's sweep levels, and never

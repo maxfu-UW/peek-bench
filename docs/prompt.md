@@ -118,7 +118,7 @@ Respond with ONLY one JSON object per turn.````
 
 Two of the 13 dev papers carry an extra block, injected after INCLUSION CRITERIA. These exist
 because the ground truth encodes curation decisions that cannot be stated as a corpus-wide rule
-— see [methodology.md](methodology.md). **They break prompt uniformity and must be footnoted.**
+— see [methodology.md](methodology.md).
 
 ### CF-P18
 

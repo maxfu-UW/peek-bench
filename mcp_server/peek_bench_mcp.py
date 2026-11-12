@@ -3,9 +3,8 @@
 
 Why this exists
 ---------------
-The benchmark harness is bespoke Python driving a local LM Studio endpoint, which makes the
-benchmark hard to run against anything else and forces the ground truth to sit on the same machine
-as the model. Serving it over MCP fixes both:
+The benchmark harness is Python driving a local LM Studio endpoint. Serving the benchmark over
+MCP adds two things:
 
   * ANY MCP-capable agent can be evaluated on identical tooling.
   * `submit_extraction` scores server-side and returns METRICS ONLY. Ground truth never reaches the
@@ -32,7 +31,7 @@ Design notes that came out of the benchmark itself
 Run
 ---
   export PEEKBENCH_ROOT=/path/to/peek_bench_2026
-  python mcp/peek_bench_mcp.py
+  python mcp_server/peek_bench_mcp.py
 """
 from __future__ import annotations
 

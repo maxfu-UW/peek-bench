@@ -27,7 +27,8 @@ import pandas as pd
 from scipy.optimize import linear_sum_assignment
 
 # Ground truth is NOT distributed with this repo (it is the curated research dataset).
-# Point PEEKBENCH_GT_DIR at a directory holding PEEK2-CF-main-*-peekbench-v*.xlsx.
+# Point PEEKBENCH_GT_DIR at a directory holding PEEK2-CF-main-*-peekbench-v*.xlsx and the
+# private corpus whitelist (corpus_whitelist.json, see load_whitelist).
 GT_DIR = Path(os.environ.get("PEEKBENCH_GT_DIR", "./ground_truth"))
 
 
@@ -50,11 +51,9 @@ def resolve_gt(directory=None):
 
 
 GT_XLSX = str(resolve_gt())
-WHITELIST = {"Adarsh et al. 2025","Allouch et al. 2024","Bala Santhosh et al. 2025","Bashir et al. 2025",
- "Cui et al. 2025","de Carvalho et al. 2023","Fu et al. 2023","Gupta et al. 2023","Han et al. 2019",
- "Hu et al. 2021","Hu et al. 2024","Li et al. 2023","Lv et al. 2024","Megersa et al. 2026",
- "Mutyala et al. 2022","Naganaboyina et al. 2023","Nyman et al. 2024","Rehekampff et al. 2019",
- "Subramani et al. 2024","Vasu et al. 2026","Wang et al. 2020","Wang et al. 2021","Wang et al. 2022"}
+# The source whitelist names the corpus papers, so it is private like the GT: a JSON list of
+# the 23 GT `source` values, kept in the same directory as the GT workbook.
+WHITELIST_FILE = "corpus_whitelist.json"
 
 NUMERIC = ["nozzle_diameter","nozzle_temp","printing_speed","fiber_weight_fraction",
            "infill_percentage","specimen_thickness","layer_thickness","platform_temp"]
@@ -89,11 +88,25 @@ def load_out_of_scope():
     return OOS_MAP
 
 
+def load_whitelist(gt_path):
+    """The 23-paper source whitelist: WHITELIST_FILE in the GT workbook's directory."""
+    f = Path(gt_path).parent / WHITELIST_FILE
+    if not f.exists():
+        raise FileNotFoundError(
+            f"{f} not found: the GT filter needs the private corpus whitelist, a JSON list of "
+            f"the 23 GT 'source' values, in the same directory as the GT workbook")
+    wl = json.loads(f.read_text(encoding="utf-8"))
+    if not (isinstance(wl, list) and all(isinstance(s, str) for s in wl)):
+        raise ValueError(f"{f} must hold a JSON list of GT 'source' strings")
+    return set(wl)
+
+
 def load_gt(path=GT_XLSX):
+    whitelist = load_whitelist(path)
     df = pd.read_excel(path, sheet_name="Sheet1").dropna(how="all")
     df = df.dropna(subset=["tensile_strength"]).dropna(subset=["cf_paper_id"])
     df = df[df["coupon_orientation"] != "vertical"]
-    df = df[df["source"].isin(WHITELIST)]
+    df = df[df["source"].isin(whitelist)]
     return df.reset_index(drop=True)
 
 
@@ -144,10 +157,7 @@ def varying_cols(gt_rows, pred_rows=()):
     genuinely indistinguishable, which callers need to know; identity_cols() hides that
     behind a fallback because the matcher still needs some column list to work with.
 
-    Includes TEXT columns. raster_angle was previously omitted because the loop ran over
-    NUMERIC only, which made CF-P09 and CF-P02 look degenerate when their rows are in fact
-    uniquely labelled by raster angle, and left CF-P19 with 7 distinct conditions instead
-    of 12.
+    Includes TEXT columns: raster_angle alone can uniquely label a paper's rows.
     """
     out = []
     for c in NUMERIC + TEXT:
@@ -156,8 +166,6 @@ def varying_cols(gt_rows, pred_rows=()):
         # Varying in GT always counts. Varying only in the PREDICTION counts ONLY if GT has
         # at least one value in that column: a column GT leaves entirely blank cannot identify
         # a GT row, and selecting it makes every distance 1.0 so nothing matches at all.
-        # CF-P10 hit this -- the paper states 0 wt% (neat PEEK) and 5 wt% (CFR-PEEK) but GT is
-        # blank for both, so a model that read it CORRECTLY scored matched=0 and all-None.
         if len(gv) > 1 or (len(pv) > 1 and len(gv) >= 1):
             out.append(c)
     return out
@@ -168,10 +176,10 @@ def identity_cols(gt_rows, pred_rows=()):
 
     Varying-in-GT gives the experimental design's real factors, so a wrong value in a
     column that is constant anyway cannot veto an otherwise perfect match.
-    Varying-in-PRED is equally necessary: CF-P24's GT is all fiber_weight_fraction=5.0
-    (CF arm only), but a model may also extract neat-PEEK and GF rows. Without this clause
-    those rows are indistinguishable from the CF rows and get mis-assigned, scoring a
-    correct extraction as wrong. Constant columns are still fully scored for cell accuracy.
+    Varying-in-PRED is equally necessary: when GT holds a single material, a model may also
+    extract rows for other materials. Without this clause those rows are indistinguishable
+    from the GT rows and get mis-assigned, scoring a correct extraction as wrong. Constant
+    columns are still fully scored for cell accuracy.
     """
     vc = varying_cols(gt_rows, pred_rows)
     if not vc:
@@ -189,9 +197,8 @@ def alignment_diagnosis(gt_rows, pred_rows=()):
     """Can GT rows be told apart at all by the columns the matcher compares?
 
     When two GT rows share an identity tuple the Hungarian assignment between them is
-    arbitrary, so per-row UTS is a coin flip dressed as a measurement. Four papers
-    (CF-P04/P06/P10/P14) vary only factors outside this schema — chamber temperature,
-    annealing temperature — so no column distinguishes their rows at all.
+    arbitrary, so per-row UTS for those rows does not measure extraction. A paper whose
+    experimental factors all lie outside this schema has no column that distinguishes its rows.
 
     Two distinct conditions, deliberately not conflated:
       alignment_degenerate  NO column varies at all -> every pairing is arbitrary and row_f1
@@ -231,9 +238,8 @@ def row_distance(p, g, cols=None):
     comparable, missing, gt_present = [], 0, 0
     for c in (cols if cols is not None else NUMERIC):
         if c in TEXT:
-            # String identity: raster angle is categorical, so distance is 0 or 1. Without
-            # this branch the column was silently skipped and papers distinguished only by
-            # raster angle became unalignable.
+            # String identity: raster angle is categorical, so distance is 0 or 1. This branch
+            # lets papers distinguished only by raster angle align.
             gv, pv = norm_raster(g.get(c)), norm_raster(p.get(c))
             if gv is not None:
                 gt_present += 1
@@ -281,21 +287,16 @@ def score_one(pred_rows, gt_rows, label, cf_id=None):
         # A predicted row with NO tensile_strength is not a row at all: the task's first
         # inclusion criterion is "has a reported UTS; no UTS => not a row", and CRITICAL RULE 1
         # requires every row to carry one. Left matchable, such rows align on process parameters
-        # alone and score full marks for identifying conditions while reporting no measurement --
-        # CF-P11 gemma-r3 posted the paper's BEST row_f1 (0.895) with all 21 values null, beating
-        # a run that read 52 rows at 47% UTS accuracy. They stay in the precision denominator
-        # (they were claimed) but can never match.
+        # alone and score full marks for identifying conditions while reporting no measurement.
+        # They stay in the precision denominator (they were claimed) but can never match.
         C = np.array([[(1.0 if np.isnan(num(p.get("tensile_strength")))
                         else row_distance(p, g, idc)) for g in gt_rows] for p in pred_rows])
         for i, j in zip(*linear_sum_assignment(C)):
             if C[i, j] < 0.5:
                 pairs.append((i, j, C[i, j])); mp.add(i); mg.add(j)
-    # CHANGE 2 -- OUT-OF-SCOPE PREDICTIONS ARE NOT HALLUCINATIONS.
-    # CF-P18 demonstrated the failure: a model that transcribed all 9 of Fig. 4a's printed bar
-    # labels correctly (2 in scope, 7 deliberately excluded) scored row_f1 0.364, while a model
-    # returning 3 rows with values wrong by 8-13 MPa scored 0.800. Counting correctly-read but
-    # curator-excluded conditions as hallucinations rewards narrowness over accuracy. Such rows
-    # leave the precision denominator; they earn no credit either.
+    # OUT-OF-SCOPE PREDICTIONS ARE NOT HALLUCINATIONS. A correctly read condition that the
+    # curator deliberately excluded (out_of_scope.json) is not counted as a hallucination:
+    # such rows leave the precision denominator; they earn no credit either.
     oos_vals = (load_out_of_scope().get(cf_id) or {}).get("excluded_uts", []) if cf_id else []
     oos_hits = 0
     if oos_vals:
@@ -362,7 +363,7 @@ def score_one(pred_rows, gt_rows, label, cf_id=None):
                "missed_gt": G-len(mg), "hallucinated": P-len(mp),
                "cell_acc": round(tc/tn,3) if tn else None, "cells_scored": tn,
                "param_acc": round(dc/dn,3) if dn else None,
-               # CHANGE 3 -- per-row UTS is withheld when no column distinguishes the GT rows:
+               # Per-row UTS is withheld when no column distinguishes the GT rows:
                # the Hungarian pairing is then arbitrary, so UTS_acc/MAPE measure output ORDER
                # rather than extraction. UTS_sorted_MAPE_pct below is the order-free replacement.
                "UTS_acc": (None if diag["alignment_degenerate"]
@@ -417,8 +418,8 @@ def main():
         PR += [{"run": label, **r} for r in rows]
         GR += [{"cf_paper_id": cid, **r} for r in grows]
         if s["alignment_degenerate"]:
-            deg = ("  [DEGENERATE: no column varies, all %d rows interchangeable; row_f1/UTS_acc "
-                   "are artefacts -- use sorted MAPE %s]" % (s["gt_rows"], s["UTS_sorted_MAPE_pct"]))
+            deg = ("  [DEGENERATE: no column varies, all %d rows interchangeable -- use sorted "
+                   "MAPE %s]" % (s["gt_rows"], s["UTS_sorted_MAPE_pct"]))
         elif s["colliding_gt_rows"]:
             deg = "  [%d/%d rows ambiguous, %d conditions]" % (
                 s["colliding_gt_rows"], s["gt_rows"], s["gt_conditions"])

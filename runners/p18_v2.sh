@@ -1,25 +1,12 @@
 #!/bin/bash
 # CF-P18 re-run under the REVISED PROMPT -- 3 models x 3 repeats = 9 runs.
 #
-# WHY CF-P18 ALONE. CF-P19 was dropped: all 9 of its runs matched 12/12 GT rows with UTS MAPE
-# 0.01-2.24%, a ceiling effect that cannot separate models. CF-P18 does the opposite -- its
-# values exist only as printed labels on a raster bar chart (Fig. 4a), and only qwen read them
-# (9/9 labels vs 0-1/9 for gemma and mistral). Three repeats matches the protocol used for every other paper in the
-# campaign, keeping results poolable.
-#
 # PROMPT CHANGES UNDER TEST. Two are CORPUS-WIDE rules in INCLUSION CRITERIA:
 #   ROUTE       exclude non-FFF reference specimens (CNC, injection-moulded) even from the same
 #               authors -- Fig. 4a's legend marks these "Plain PEEK (CNC)".
 #   FIBRE TYPE  carbon NANOTUBE-filled PEEK is fiber_weight_fraction = 0, not a CF grade.
 # The third is a PAPER-SPECIFIC note from paper_scope.json, applied to CF-P18 only:
 #   "extract ONLY the room-temperature results; exclude 110 C and 130 C."
-# It is per-paper rather than global because a global room-temperature rule would delete 4 of
-# CF-P06's 5 GT rows -- that paper IS a temperature sweep (25 to -175 C) and sits in the FROZEN
-# TEST split. Both papers study temperature, so no corpus-wide rule can separate them.
-# COST: CF-P18 no longer sees the same prompt as the rest of the corpus; footnote it.
-# Prediction: predicted rows fall from ~9 to ~2 without losing the correct room-temperature
-# values, so precision rises while UTS accuracy holds. If qwen's UTS MAPE degrades, the added
-# rules are costing attention rather than focusing it.
 set -u
 export PATH="$HOME/.lmstudio/bin:$PATH"
 B="${PEEKBENCH_ROOT:?set PEEKBENCH_ROOT to the project root}"
@@ -27,7 +14,7 @@ C="$B/campaign"; P="$B/group_truth_excel_file/P2-data-source-papers"
 R="$C/results_p18_v2"; mkdir -p "$R"; LOG="$C/p18_v2.log"
 exec >>"$LOG" 2>&1
 
-# Filename resolved from the index, never hand-typed (a truncated literal killed an earlier run).
+# Filename resolved from the index, never hand-typed.
 PDF=$(python3 - "$P" <<'PYEOF'
 import json, sys
 from pathlib import Path

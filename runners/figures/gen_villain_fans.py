@@ -11,7 +11,7 @@ Reads  <repo>/results/aggregates_v2.json  (key "villain_groups") and writes
 
 The visual language is that of docs/figures/campaign_fan.svg (the Precision Fan):
 header band, radial blades around the "Claude Code" pivot, dashed reference rings,
-+-SD whiskers, hatched NAIVE arms, family colours, two gray negative-result stubs,
++-SD whiskers, hatched NAIVE arms, family colours,
 legend top-left, team-credit "hand" box, footnotes bottom-left.  Villain-only arms
 (no full-13 counterpart) additionally get a dashed blade outline.
 
@@ -45,7 +45,7 @@ RMAX = R0 + NRINGS * RING  # 715 = axis edge
 FAN_HALF = 78.0          # dashed rings span +-78 deg from vertical
 BLADE_EDGE = 72.7        # centre of the outermost blade slot
 BLADE_FRAC = 3.6 / 4.4   # blade width as a fraction of the slot pitch
-STUB_R = 202             # negative-result stubs
+STUB_R = 202             # radius of the STUBS blades
 CLAMP_R = 204            # off-scale (clamped) blades
 VALUE_OFFSETS = (24, 40, 54)   # stagger ladder for the in-blade value text
 LABEL_GAP = 16
@@ -61,7 +61,7 @@ FAMILIES = {
 }
 STUB_FILL, STUB_STROKE, STUB_TEXT = "#d7dce1", "#8a939c", "#7c8690"
 WHISKER = "#233340"
-STUBS = ["EXAONE-4.5-33B — no protocol drive", "Fara1.5-9B — no protocol drive"]
+STUBS = []
 
 
 def family_of(name):
@@ -136,7 +136,7 @@ METRICS = [
            _log2, lambda a: (_f(a, "UTS_MAPE_pct"), -_f(a, "row_f1"), a["name"]),
            "longer blade → lower UTS-MAPE (log scale, halving per ring)",
            lambda v: f"{v:.2f}% off-scale (clamped)",
-           "CF-P14 MAPE undefined by design (schema-degenerate) — MAPE averages the other five papers"),
+           "UTS MAPE averages CF-P11 · P13 · P18 · P19 · P24"),
     Metric("false_fill_rate", "false-fill rate", "false-fill", "villain_fan_ff.svg", 3,
            [0.75, 0.50, 0.25, 0.10, 0.00], lambda v: f"{v:.2f}", "false-fill 1.00",
            _lin(0, 1, invert=True), lambda a: (_f(a, "false_fill_rate"), -_f(a, "row_f1"), a["name"]),
@@ -343,7 +343,6 @@ def footnote_lines(metric, items, max_w=1650):
     for it in origins:
         notes.append(f"{it['name']} sits at the axis origin ({metric.label} {metric.fmt(it['mean'])}{pct}): "
                      f"zero-length blade drawn as a stub")
-    notes.append("gray stubs = negative results, not scored (EXAONE-4.5-33B & Fara1.5-9B: no protocol drive)")
     lines, cur = [], ""
     for n in notes:
         cand = n if not cur else f"{cur} · {n}"
@@ -459,8 +458,6 @@ def render(metric, items, cy, n_arms, report, n_foot_lines):
         o.append(f'<text x="{x + 28}" y="{y + 11}" font-size="12.5" fill="#233340">{esc(txt)}</text>')
     o.append('<rect x="330" y="112" width="20" height="13" rx="2" fill="url(#hatch-qwen)" stroke="#1a5182" stroke-width="1.2"/>')
     o.append('<text x="358" y="123" font-size="12.5" fill="#233340">hatched = NAIVE-prompt arm</text>')
-    o.append(f'<rect x="330" y="138" width="20" height="13" rx="2" fill="{STUB_FILL}" stroke="{STUB_STROKE}" stroke-width="1.2"/>')
-    o.append('<text x="358" y="149" font-size="12.5" fill="#233340" font-style="italic">gray stub = negative result</text>')
     o.append(f'<line x1="332" y1="170" x2="350" y2="170" stroke="{WHISKER}" stroke-width="2.6" stroke-linecap="round"/>')
     o.append(f'<line x1="332" y1="165" x2="332" y2="175" stroke="{WHISKER}" stroke-width="2.6" stroke-linecap="round"/>')
     o.append(f'<line x1="350" y1="165" x2="350" y2="175" stroke="{WHISKER}" stroke-width="2.6" stroke-linecap="round"/>')

@@ -14,20 +14,17 @@ score the parameters → score the answer.**
 
 **Row alignment uses input parameters only — never the output.** Including UTS in the matching
 distance lets the matcher pair rows that already agree on the answer and then score that answer as
-correct. That bug existed, and it manufactured near-perfect UTS accuracy from wrong extractions.
+correct.
 
 **UTS gets a looser tolerance than parameters** because it is frequently read off a chart, while
 parameters are usually tabulated.
 
-**MAPE is the more informative metric — but not a stable one, and no metric is stable in general.**
-Which metric is least reliable depends on the model: on gemma-3-4b it is UTS MAPE (CV 39.3 %),
-on gemma-3-12b it is recall (46.4 % swing), and on gemma-3-27b row F1 and cell accuracy
-reproduce to three decimals. Three identical re-runs of the
-gemma-3-4b sweep put its mean UTS MAPE at 40.85 / 17.47 / 36.36 (CV **39.3 %**) while cell accuracy
-moved 1.1 %. MAPE is unbounded above and averaged per-paper, so a 2-row paper such as CF-P18 can
-swing the arm mean by 180 points. See [capacity-curve.md](capacity-curve.md#the-methodological-result-uts-mape-is-not-a-stable-estimator).
-Prefer `UTS_medAPE_pct` and bootstrap CIs over papers. Originally: Accuracy is a step function that cannot distinguish missing by 6 %
-from missing by 60 %.
+**MAPE is the more informative metric**: accuracy is a step function that cannot distinguish missing
+by 6 % from missing by 60 %. Which metric is least reliable depends on the model: on gemma-3-4b it
+is UTS MAPE (CV 39.3 %), on gemma-3-12b it is recall (46.4 % swing), and on gemma-3-27b row F1 and
+cell accuracy reproduce to three decimals. Three identical re-runs of the gemma-3-4b sweep put its
+mean UTS MAPE at 40.85 / 17.47 / 36.36 (CV **39.3 %**) while cell accuracy moved 1.1 %. See
+[capacity-curve.md](capacity-curve.md#metric-stability-measured).
 
 ## Row F1 and UTS accuracy measure different capabilities
 
@@ -41,10 +38,9 @@ sweep:
 | CF-P20 gemma | **0.000** | — | found every condition, reported `tensile_strength = null` on all |
 | CF-P24 qwen | 0.667 | **0.967** | the inverse — read almost every value, mis-identified rows |
 
-The last row is the important one. `0.000` does not mean "found nothing" — it means the model
+The CF-P20 gemma row is the important one. `0.000` does not mean "found nothing" — it means the model
 identified the experiment and reported **no measurements**. A null-UTS row cannot match by design,
-because the task's first inclusion criterion is *"has a reported UTS; no UTS ⇒ not a row"*. Before
-that rule was enforced, such runs scored near the top of the table.
+because the task's first inclusion criterion is *"has a reported UTS; no UTS ⇒ not a row"*.
 
 Report **row F1 and UTS MAPE together**, always.
 
@@ -56,14 +52,12 @@ how often did the model invent a value? The curator's imputation defaults (0.4 m
 *convention-guessing*.
 
 **`answerability_ceiling`** — fraction of ground-truth cells actually present in the source
-document. Some GT values appear in no document at all (curator inference from datasheets); scoring
-those punishes faithful extraction. The ceiling lets a 0.75 be read as "at ceiling" rather than
-"model failed".
+document; cells absent from it are excluded from scoring. The ceiling lets a 0.75 be read as
+"at ceiling".
 
-**`alignment_degenerate` / `ambiguous_row_frac`** — whether GT rows can be told apart at all. Four
-papers vary only factors outside the schema (chamber temperature, annealing temperature), so every
-pairing is arbitrary; for those, per-row UTS is withheld and an order-free **sorted MAPE** is
-reported instead. Eleven more papers have *some* colliding rows, reported as a fraction.
+**`alignment_degenerate` / `ambiguous_row_frac`** — whether GT rows can be told apart. Where a paper
+varies only factors outside the schema (chamber or annealing temperature), per-row UTS is withheld and
+an order-free **sorted MAPE** is reported instead; partial collisions are reported as a fraction.
 
 ## Reading a model row
 

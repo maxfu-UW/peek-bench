@@ -1,16 +1,14 @@
 #!/bin/bash
-# GEMMA-3-4B ARM -- ON THE MAC. Closes two confounds the A2000 arm carried:
-#   publisher: A2000 served google/gemma-3-4b; the 12B and 27B arms are BOTH
-#              lmstudio-community. This uses lmstudio-community/gemma-3-4b-it-Q4_K_M.gguf.
-#   backend:   A2000 = llama.cpp CUDA; 12B/27B = llama.cpp Metal. Different kernels and
-#              float reduction orders can diverge over ~3k output tokens.
-# Result: 4B / 12B / 27B become same publisher, same backend, same machine, same ctx 40,960,
-# same 258 image tok/page -- varying PARAMETERS alone.
+# GEMMA-3-4B ARM -- ON THE MAC, matching the 12B and 27B arms:
+#   publisher: lmstudio-community (this run: lmstudio-community/gemma-3-4b-it-Q4_K_M.gguf)
+#   backend:   llama.cpp Metal
+# 4B / 12B / 27B share publisher, backend, machine, ctx 40,960 and 258 image tok/page --
+# varying PARAMETERS alone.
 #
 # Uses extract10.py (the arm-defining harness), NOT extract10_remote.py -- local, so identical.
 set -u
 export PATH="$HOME/.lmstudio/bin:$PATH"
-B="/Users/maxfu/Library/CloudStorage/GoogleDrive-fuhuilong2012@gmail.com/My Drive/peek_bench_2026"
+B="${PEEKBENCH_ROOT:?set PEEKBENCH_ROOT to the project root}"
 C="$B/campaign"; P="$B/group_truth_excel_file/P2-data-source-papers"
 R="$C/results_dev13_g4b_mac"; mkdir -p "$R"; LOG="$C/g4b_mac.log"
 MID="gemma-3-4b-it"; CTX=40960

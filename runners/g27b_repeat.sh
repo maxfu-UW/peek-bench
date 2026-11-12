@@ -3,15 +3,11 @@
 # the capacity curve. Run 1 lives in results_dev13/*__gemma-r*.json (alongside mistral and qwen);
 # this writes to its own directory so neither can contaminate the other.
 #
-# WHY: two arms have now each swung >50% relative on a headline metric between IDENTICAL sweeps --
-# gemma-3-4b UTS MAPE 40.85/17.47/36.36 (CV 39.3%), and gemma-3-12b row F1 0.288 -> 0.437. The 27B
-# is the last unrepeated arm and currently carries the monotonicity claim on a single sample.
-#
-# CONFIG PARITY with run 1, from dev13_sweep.sh:35 -- gemma-3-27b-it @ ctx 40960, extract10.py,
+# CONFIG PARITY with run 1, from dev13_sweep.sh (MODELS) -- gemma-3-27b-it @ ctx 40960, extract10.py,
 # --max-tokens 16000, temperature default (0.1), same frozen prompt, same paper order.
 set -u
 export PATH="$HOME/.lmstudio/bin:$PATH"
-B="/Users/maxfu/Library/CloudStorage/GoogleDrive-fuhuilong2012@gmail.com/My Drive/peek_bench_2026"
+B="${PEEKBENCH_ROOT:?set PEEKBENCH_ROOT to the project root}"
 C="$B/campaign"; P="$B/group_truth_excel_file/P2-data-source-papers"
 R="$C/results_dev13_g27b_run2"; mkdir -p "$R"; LOG="$C/g27b_run2.log"
 MID="gemma-3-27b-it"; CTX=40960
@@ -32,8 +28,7 @@ PYEOF
 )
 [ ${#PAPERS[@]} -eq 13 ] || { echo "FATAL: resolved ${#PAPERS[@]} papers, expected 13"; exit 1; }
 
-# The 12B repeat lost its first launch to a stopped server (lms unload had killed it) and failed
-# every run with connection-refused. Check before loading, and check again before every run.
+# Check the server before loading, and again before every run.
 lms server start >/dev/null 2>&1
 curl -sS -m 8 http://localhost:1234/v1/models >/dev/null 2>&1 || { echo "FATAL: no server on :1234"; exit 1; }
 

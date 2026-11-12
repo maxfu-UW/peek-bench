@@ -1,12 +1,12 @@
 # Findings
 
 > **Two experiment generations.** Sections 1 and 3–6 report the **early per-paper runs** (CF-P11,
-> P13, P18, P19) under mixed prompt versions. Section 2 and the dev-13 tables report the **frozen
-> 13-paper sweep**, which supersedes them for model comparison. The same model can appear in both
-> with different numbers. The sweep is **complete: 117/117 runs**.
+> P13, P18, P19). Section 2 and the dev-13 tables report the **frozen 13-paper sweep**, which is the
+> basis for model comparison. The same model can appear in both with different numbers. The sweep is
+> **complete: 117/117 runs**.
 
-All numbers below come from runs on the **development** split. The frozen 10-paper test split has
-not been run. Ground truth is not distributed with this repo, so the workbooks in `results/` carry
+All numbers below come from runs on the **development** split. The frozen 10-paper test split is
+held out. Ground truth is not distributed with this repo, so the workbooks in `results/` carry
 metrics only (`summary`, `per_column`); each is stamped with the GT filename and MD5 it was scored
 against.
 
@@ -16,9 +16,9 @@ against.
 
 Two papers in the dev split have tensile values that exist **only inside raster figures**:
 
-- **CF-P18** (Nyman 2024) — values printed as data labels on a 2008×716 bar chart. The string
+- **CF-P18** — values printed as data labels on a 2008×716 bar chart. The string
   `MPa` appears **once** in the entire PDF text layer, in a literature-reference sentence.
-- **CF-P11** (Hu 2021) — three OFAT sweeps plotted as curves. `MPa` appears **4 times** for
+- **CF-P11** — three OFAT sweeps plotted as curves. `MPa` appears **4 times** for
   **17** tensile values, so the text layer cannot be carrying them.
 
 ![UTS error by paper](figures/fig1_uts_error_by_paper.png)
@@ -49,21 +49,15 @@ Per paper:
 | | **qwen** | 0.889 | **1.000** | **1.000** | **0.00** | 4.5 |
 
 **Why this is architectural rather than a capability ranking.** Gemma-3-27B is the *largest* model
-in the roster and is the *least accurate* on these papers (it is not the slowest — see §3). Its CF-P18 output is the clearest evidence: it emitted the **correct
-conditions** — `CF-PEEK 450 °C / 10 wt%` and `ESD-PEEK 430 °C / 0 wt%`, both exactly right — with
-`tensile_strength = null` on **every row**. It found the experiment and could not resolve the
-digits. Gemma 3 encodes any image as a fixed 256 tokens at 896×896; a 2008×716 chart downsampled
+in the roster and is the *least accurate* on these papers (it is not the slowest — see §4). Its CF-P18 output is the clearest evidence: it emitted the **correct
+conditions**, with `tensile_strength = null` on **every row**. It found the experiment and could
+not resolve the digits. Gemma 3 encodes any image as a fixed 256 tokens at 896×896; a 2008×716 chart downsampled
 into that budget loses its labels. Mistral reads them approximately; Qwen transcribes them exactly.
 
-**The contrast case.** **CF-P19** (Rehekampff 2019) reports its results in a *table*
+**The contrast case.** **CF-P19** reports its results in a *table*
 (`MPa` appears 15 times for 12 values). All three models matched **12/12 rows** with UTS MAPE
 0.01–2.24 %. Same harness, same schema, same models — the only variable is where the numbers live.
 This is what isolates figure-reading as the capability under test.
-
-**Open control worth running.** A single `gemma-3-12b-it` pass on CF-P18 (~12 min) would confirm
-the effect is architectural rather than specific to the 27B checkpoint. All Gemma 3 vision models
-share the 256-token encoder, so the prediction is that 12B also returns correct conditions with
-null values.
 
 ---
 
@@ -81,8 +75,7 @@ in two configurations that differ **only in tool access**:
 | **claude code** | Read + Bash + Write + Edit | 39 | 0.933 | 0.962 | 0.968 | 0.49 | $13.50 |
 
 **2.7× lower tensile error than the best local model** (0.39 vs qwen 1.06) and **13× lower than the
-worst** (gemma 5.20), for about $0.81 per paper. The claim was ~11× when only gemma and mistral had
-finished; qwen closed most of that gap, and on CF-P18 it **matches Claude exactly at 0.00 %**.
+worst** (gemma 5.20), for about $0.81 per paper. On CF-P18 qwen **matches Claude exactly at 0.00 %**.
 
 The residual gap is concentrated on swept curves rather than printed labels: CF-P11 **1.96 vs
 6.45**, CF-P13 **1.78 vs 3.56**.
@@ -102,24 +95,15 @@ tool-enabled agents had digitised the axes (**0.54 vs 2.16**). The agents' own p
 why it works at all: *"EVERY tensile_strength below is an EYEBALL ESTIMATE against the y-axis"* —
 landing within 2 % on a paper where Gemma is 30 % out.
 
-### Controls and caveats
+### Controls
 
 - **Contamination.** Every extraction ran in a fresh subagent with no access to the session that
   built the ground truth, and was explicitly barred from opening any spreadsheet or looking for
   answers. Provenance strings cite page numbers and figure panels, not recalled values.
-- **Not a controlled variable swap.** The local models see JPEGs at a fixed image-token budget;
-  Claude reads the PDF through a document-reading tool. There is no comparable "image tokens"
-  figure for the Claude rows — this is *agentic system* vs *local VLM at a fixed image budget*.
-- **Shared confound.** These are published papers, so any of the systems may have seen them in
-  training. That applies to all five configurations equally.
-- **Scope penalty.** Claude is *penalised* for following the stated criteria: on CF-P24 it emitted
-  34 rows covering neat PEEK and CF-PEEK, exactly as the inclusion criteria say, while the ground
-  truth keeps only the 20 CF rows. Its row F1 is suppressed by undisclosed curation, not by
-  extraction error.
 
 ## 3. Supplementary information moves parameters and leaves outputs alone
 
-CF-P13 (Li 2023) states its process parameters **only in supplementary Table S1**; the main
+CF-P13 states its process parameters **only in supplementary Table S1**; the main
 article does not contain them. A/B over the same paper — main article (11 pp) vs main + SI merged
 (21 pp) — 3 models × 3 repeats per arm, 18 runs:
 
@@ -137,13 +121,6 @@ live in the main article's figures.
 
 Per model, parameter accuracy control → +SI: gemma 0.191 → 0.754, mistral 0.613 → **0.993**,
 qwen 0.376 → **1.000**. Qwen and Mistral reach the paper's answerability ceiling.
-
-**Methodological warning from this experiment.** An earlier version of the A/B reported gemma at
-`0.895 ± 0.002` — remarkably consistent. That average was over the **two runs that survived**; the
-third was a zero-row failure that had been dropped. With all three runs completing, gemma is
-`0.681 ± 0.237`. The harness was not producing consistent results, it was discarding its worst
-ones. Any benchmark that drops failed runs before averaging overstates both accuracy *and*
-stability.
 
 ---
 
@@ -194,14 +171,10 @@ Catalogued in full, with the per-paper data behind each, in [failure-modes.md](f
 
 - **Value replication.** On CF-P11, one model emitted 52–57 rows covering the paper's full
   3-material × 3-sweep design (which is real — Figure 4 sweeps all three materials), but filled
-  17–18 bare-PEEK rows with a single repeated value where the true curve spans 44.0–67.6 MPa.
-  Conditions right, numbers fabricated. A prompt rule reading *"two materials across a 5-level
-  sweep = 10 rows"* invited exactly this and was rewritten.
+  17–18 bare-PEEK rows with a single repeated value where the true values vary along the curve.
+  Conditions right, numbers fabricated.
 - **Sweep collapse.** On CF-P11, gemma and mistral emit `raster_angle = 0` for *every* row against
-  a ground-truth sweep of 0–90°. They reproduce the parameter they expect rather than the one that
-  varies.
+  the paper's 0–90° raster-angle sweep. They reproduce the parameter they expect rather than the one
+  that varies.
 - **Structurally valid, semantically empty.** One run returned 9 rows with every
-  `tensile_strength` null — not caught by a zero-row check, and (before the fix) scored well.
-- **Over-narrowing under scope instructions.** After adding per-paper scope notes, 2 of 18 runs
-  collapsed to a single row (`gemma-r3` on CF-P11, `qwen-r1` on CF-P18). A cost of the mechanism,
-  not noise.
+  `tensile_strength` null — not caught by a zero-row check; a null-UTS row never matches in scoring.

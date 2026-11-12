@@ -3,8 +3,7 @@
 
 Each is 3 models x 3 repeats = 9 runs. Glyphs encode ROW COUNT against the paper's GT, because
 for these two papers row count IS the headline behaviour under test: CF-P18 should yield exactly
-2 rows (room-temperature FFF only) and CF-P11 exactly 17 (the 2% SCF sweeps). Before the scope
-notes, runs returned 9 and 52-57 rows respectively.
+2 rows (room-temperature FFF only) and CF-P11 exactly 17 (the 2% SCF sweeps).
 """
 import glob, json, os, re, time
 from datetime import datetime

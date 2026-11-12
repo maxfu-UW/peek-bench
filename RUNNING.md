@@ -11,6 +11,7 @@ reproduce a run.
 | **Ground truth** | `PEEK2-CF-main-*-peekbench-v*.xlsx` | any directory; point `PEEKBENCH_GT_DIR` at it |
 | **Source PDFs** | 23 paper PDFs + `SUPPLEMENTARY-INDEX.json` | a `P2-data-source-papers/` directory |
 | **Splits** | `splits_v3_dev_test.json` | referenced by the sweep runner |
+| **Corpus whitelist** | `corpus_whitelist.json` (JSON list of the 23 GT `source` values) | next to the ground truth in `PEEKBENCH_GT_DIR`; `scoring/score10.py` reads it |
 
 The scorer resolves the **highest-versioned** GT file automatically and prints the filename and MD5
 on every run. Check that hash matches Max's — a stale ground truth fails as *plausible numbers*
@@ -29,10 +30,8 @@ lms load mistral-small-3.1-24b-instruct-2503   --context-length 65536 --gpu max 
 lms load qwen3-vl-32b-instruct                 --context-length 65536 --gpu max -y
 ```
 
-> **Context note.** The published sweep ran Mistral at **32,768**, and three runs failed on the
-> longest papers because a 23-page document plus two page images consumes ~72 % of that budget
-> before generation. Use **65,536** for Mistral. Its published numbers are a floor, not its
-> capability.
+> **Context note.** The published sweep ran Mistral at **32,768**; the naive-prompt ablation and
+> the command above use **65,536**.
 
 64 GB is comfortable for one model at a time. The runners load one model, sweep all papers, then
 unload — 3 loads instead of 39.
@@ -49,14 +48,15 @@ pip install requests pymupdf pandas numpy scipy openpyxl matplotlib python-docx
 export PEEKBENCH_GT_DIR=/path/to/ground_truth
 python harness/extract10.py \
   --cf-id CF-P05 \
-  --pdf "/path/to/P2-data-source-papers/Bashir-2025-....pdf" \
+  --pdf "/path/to/P2-data-source-papers/<CF-P05 source PDF>.pdf" \
   --model gemma-3-27b-it \
+  --schema scoring/schema10.json \
   --max-tokens 16000 \
   --out results/CF-P05__gemma-r1.json
 ```
 
-`--max-turns` defaults to `0` = auto, computing `clamp(pages + 10, 14, 36)`. Do not pin it; a fixed
-budget starved long documents and produced zero-row runs.
+`--max-turns` defaults to `0` = auto, computing `clamp(pages + 10, 14, 36)`, which scales the turn
+budget with document length. Leave it on auto.
 
 ## 5. The full dev-13 sweep
 
@@ -69,6 +69,12 @@ python runners/progress.py                          # live progress + metrics, s
 
 `progress.py` scores completed runs on the fly (no GPU) and prints per-model and per-paper metrics,
 so you can compare against the published tables while it runs.
+
+The repeat and capacity runners (`runners/g27b_repeat.sh`, `runners/g4b_sweep_mac.sh`,
+`runners/g4b_sweep_asus.sh`) read the same `PEEKBENCH_ROOT`.
+
+`runners/g4b_sweep_asus.sh` also reads `PEEKBENCH_REMOTE_HOST`, the host of the second machine's
+LM Studio server.
 
 ## 6. Scoring and figures
 
@@ -89,9 +95,7 @@ Two checks before trusting a comparison:
    published text. Prompt drift is the most likely reason two machines disagree.
 
 Expect **run-to-run variance**: the same model on the same paper varies across repeats, which is
-why everything here is 3 repeats. Do not compare single runs. And do not silently drop failed runs
-— an earlier result reported `0.895 ± 0.002` that was actually two surviving runs out of three;
-with all three it was `0.681 ± 0.237`.
+why everything here is 3 repeats. Do not compare single runs, and average over all three.
 
 ## Reproducing the Claude rows
 
@@ -110,5 +114,5 @@ To reproduce:
    runs (`{cf_paper_id, model, rows, submitted_full}`), then score with the same `score10.py`.
 
 Cost for 39 runs was **$10.47** (Read-only) and **$13.50** (with tools) at $5/MTok input +
-$25/MTok output, ~90 % input share. Token counts are in the README so the figures recompute at any
-rate.
+$25/MTok output, ~90 % input share. Token counts are in [docs/v1_results.md](docs/v1_results.md) so
+the figures recompute at any rate.

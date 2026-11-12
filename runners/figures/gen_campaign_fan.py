@@ -10,7 +10,6 @@ on a log2 scale: the base ring is 8 % and every ring outward is another halving,
 a longer blade means a lower MAPE.  Whiskers are +-1 between-sweep SD pushed through
 the same scale; an end that leaves the axis is drawn uncapped and footnoted.  Arms
 worse than the base ring are clamped to a stub with the value folded into the label.
-Two grey stubs carry the negative results (no protocol drive), which are not scored.
 
 Sibling of runners/figures/gen_villain_fans.py and shares its visual language:
 dark header band, family colours, hatched NAIVE arms, gold for the Claude API arms,
@@ -47,7 +46,7 @@ RMAX = R0 + NRINGS * RING  # 715 = axis edge
 FAN_HALF = 78.0            # dashed rings span +-78 deg from vertical
 BLADE_EDGE = 72.7          # centre of the outermost blade slot
 BLADE_FRAC = 3.6 / 4.4     # blade width as a fraction of the slot pitch
-STUB_R = 202               # negative-result stubs
+STUB_R = 202               # radius of the STUBS blades
 CLAMP_R = 204              # off-scale (clamped) blades
 VALUE_OFFSETS = (24, 40, 54)  # stagger ladder for the in-blade value text
 VALUE_INSET = 2            # an in-blade value must clear each blade edge by this much;
@@ -71,7 +70,7 @@ FAMILIES = {
 LEGEND_HATCH = "qwen"      # family whose hatch is shown in the legend swatch
 STUB_FILL, STUB_STROKE, STUB_TEXT = "#d7dce1", "#8a939c", "#7c8690"
 WHISKER = "#233340"
-STUBS = ["EXAONE-4.5-33B — no protocol drive", "Fara1.5-9B — no protocol drive"]
+STUBS = []
 
 METRIC = "UTS_MAPE_pct"
 LOG_BASE = 8.0                              # value on the base ring
@@ -325,7 +324,6 @@ def footnote_lines(items, max_w=1200):
     for it in clamps:
         notes.append("%s off-scale at %s%%, blade clamped"
                      % (short_name(it["name"]), fmt_value(it["mean"])))
-    notes.append("EXAONE-4.5-33B & Fara1.5-9B: no protocol drive (negative results, not scored)")
     notes.append("min/run is host-specific — wall-clock never pooled across arms")
     notes.append("API arms have no min/run")
     lines, cur = [], ""
@@ -464,10 +462,6 @@ def render(items, cy):
     o.append('<rect x="330" y="112" width="20" height="13" rx="2" fill="url(#%s)" stroke="%s" '
              'stroke-width="1.2"/>' % (lh["hatch"], lh["stroke"]))
     o.append('<text x="358" y="123" font-size="12.5" fill="#233340">hatched = NAIVE-prompt arm</text>')
-    o.append('<rect x="330" y="138" width="20" height="13" rx="2" fill="%s" stroke="%s" '
-             'stroke-width="1.2"/>' % (STUB_FILL, STUB_STROKE))
-    o.append('<text x="358" y="149" font-size="12.5" fill="#233340" font-style="italic">'
-             'gray stub = negative result</text>')
     o.append('<line x1="332" y1="170" x2="350" y2="170" stroke="%s" stroke-width="2.6" '
              'stroke-linecap="round"/>' % WHISKER)
     o.append('<line x1="332" y1="165" x2="332" y2="175" stroke="%s" stroke-width="2.6" '
@@ -542,7 +536,7 @@ def main():
                  it["n_sweeps"], "%.1f" % it["r"], "; ".join(flags)))
     folded = [it["name"] for it in blades if it["fold"]]
     print("-" * 96)
-    print("blades: %d arms + %d negative-result stubs = %d slots"
+    print("blades: %d arms + %d stubs = %d slots"
           % (len(blades), len(STUBS), len(blades) + len(STUBS)))
     print("rings:  %s (base ring %g%%, one halving per ring)"
           % ("/".join(fmt_ring(v) for v in RING_VALUES), LOG_BASE))
