@@ -179,3 +179,5 @@ Full tables: [`villain6_leaderboard.csv`](tables/villain6_leaderboard.csv) (62 a
 - **Row F1:** ground-truth rows matched on the process parameters (Hungarian matching; UTS is not used for matching).
 - **UTS MAPE:** mean absolute percentage error of UTS over the matched rows.
 - **False-fill:** the share of cells the paper leaves blank that the model fills anyway.
+
+*Commit date and time: 2026-11-13 14:27 PST.*
