@@ -7,8 +7,8 @@
 </defs>
 <rect width="1760" height="1448" fill="#ffffff"/>
 <rect x="0" y="0" width="1760" height="78" fill="#0f2a43"/>
-<text x="40" y="36" font-size="28" font-weight="bold" fill="#ffffff">PEEK-Bench beta v0.4 — The Fan: false-fill (Dev-13)</text>
-<text x="40" y="62" font-size="15.5" fill="#bcd5ea">all 13 dev papers · every ranked arm (runs on all 13 papers) · 56 arms · runs to 2026-10-26 + Claude 11-03 + 3 arms 11-11 · updated 2026-11-11</text>
+<text x="40" y="36" font-size="28" font-weight="bold" fill="#ffffff">PEEK-Bench beta v0.5 — The Fan: false-fill (Dev-13)</text>
+<text x="40" y="62" font-size="15.5" fill="#bcd5ea">all 13 dev papers · every ranked arm (runs on all 13 papers) · 56 arms · runs to 2026-10-26 + Claude 11-03 & 11-17 + 3 arms 11-11 · updated 2026-11-17</text>
 <path d="M 694.2 1100.5 A 190.0 190.0 0 0 1 1065.8 1100.5" fill="none" stroke="#e3e8ee" stroke-width="1.4" stroke-dasharray="5 6"/>
 <text x="1070.8" y="1104.5" font-size="12.5" fill="#9aa7b4">false-fill 100%</text>
 <path d="M 565.8 1073.2 A 321.2 321.2 0 0 1 1194.2 1073.2" fill="none" stroke="#e3e8ee" stroke-width="1.4" stroke-dasharray="5 6"/>
@@ -23,11 +23,11 @@
 <text x="1584.4" y="995.3" font-size="12.5" fill="#9aa7b4">0%</text>
 <path d="M 697.6 1086.9 L 212.1 945.7 A 695.6 695.6 0 0 1 219.9 920.7 L 699.7 1080.1 A 190 190 0 0 0 697.6 1086.9 Z" fill="#d9a028" fill-opacity="0.88" stroke="#9a7217" stroke-width="1.5"/>
 <text x="238.8" y="940.3" font-size="11.5" font-weight="bold" fill="#ffffff" text-anchor="middle" transform="rotate(-72.7 238.8 940.3)">3.7</text>
-<text x="200.6" y="928.4" font-size="12" font-weight="bold" fill="#9a7217" text-anchor="end" transform="rotate(17.3 200.6 928.4)">Claude Fable 5.1</text>
+<text x="200.6" y="928.4" font-size="12" font-weight="bold" fill="#9a7217" text-anchor="end" transform="rotate(17.3 200.6 928.4)">Claude Fable 5.2</text>
 <line x1="221.4" y1="901.0" x2="204.5" y2="894.9" stroke="#c3ccd5" stroke-width="1" stroke-dasharray="2 3"/>
 <path d="M 700.2 1078.6 L 221.8 915.1 A 695.6 695.6 0 0 1 230.7 890.4 L 702.6 1071.8 A 190 190 0 0 0 700.2 1078.6 Z" fill="url(#hatch-gold)" stroke="#9a7217" stroke-width="1.5"/>
 <text x="263.7" y="916.4" font-size="11.5" font-weight="bold" fill="#9a7217" paint-order="stroke" stroke="#ffffff" stroke-width="3" text-anchor="middle" transform="rotate(-70.1 263.7 916.4)">3.7</text>
-<text x="199.8" y="893.2" font-size="12" font-weight="bold" fill="#9a7217" text-anchor="end" transform="rotate(19.9 199.8 893.2)">Claude Fable 5.1 (naive)</text>
+<text x="199.8" y="893.2" font-size="12" font-weight="bold" fill="#9a7217" text-anchor="end" transform="rotate(19.9 199.8 893.2)">Claude Fable 5.2 (naive)</text>
 <path d="M 703.2 1070.3 L 232.9 885.0 A 695.6 695.6 0 0 1 242.9 860.8 L 706.0 1063.7 A 190 190 0 0 0 703.2 1070.3 Z" fill="#d9a028" fill-opacity="0.88" stroke="#9a7217" stroke-width="1.5"/>
 <text x="259.9" y="882.1" font-size="11.5" font-weight="bold" fill="#ffffff" text-anchor="middle" transform="rotate(-67.4 259.9 882.1)">3.7</text>
 <text x="223.0" y="866.7" font-size="12" font-weight="bold" fill="#9a7217" text-anchor="end" transform="rotate(22.6 223.0 866.7)">Claude Opus 5.5</text>

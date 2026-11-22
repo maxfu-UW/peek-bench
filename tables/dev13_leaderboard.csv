@@ -1,15 +1,15 @@
 model,prompt,family,class,host,ranked,papers,runs,sweeps,value_aware_f1,row_f1,row_f1_sd,uts_credit,uts_mape_pct,false_fill_pct,row_recall,cell_acc,min_per_run,rank_va,rank_f1,arm_key
 Qwen3.8-27B,eng,Qwen,"Open-weight, dense",Mac mini M4 Pro (Metal),True,13,113,3,95.73,96.08,0.6065,99.59,0.5334,15.16,100,95.8,14.89,1,1,Qwen3.8-27B
-Claude Fable 5.1,eng,Claude API,Claude (API),API,True,13,39,3,95.72,96.05,0,99.56,0.3964,3.7,100,97.23,,2,2,Fable5.1 agentic eng-full
-Claude Opus 5.5,eng,Claude API,Claude (API),API,True,13,39,3,95.28,95.61,0.7772,99.56,0.3978,3.7,100,97.23,,3,3,Opus5.5 agentic eng-full
+Claude Opus 5.5,eng,Claude API,Claude (API),API,True,13,39,3,95.28,95.61,0.7772,99.56,0.3978,3.7,100,97.23,,2,2,Opus5.5 agentic eng-full
+Claude Fable 5.2,eng,Claude API,Claude (API),API,True,13,39,3,94.39,94.71,0,99.56,0.3939,3.7,100,97.23,,3,3,Fable5.2 agentic eng-full
 Qwen3.6-35B-A3B Q8_0,eng,Qwen,"Open-weight, MoE",Mac mini M4 Pro (Metal),True,13,39,1,93.18,93.93,,99.12,0.7714,14.81,99.49,95.63,4.759,4,6,Qwen3.6-35B Q8_0
 Holo4-35B-A3B,eng,Other VLMs,"Open-weight, MoE",Mac mini M4 Pro (Metal),True,13,37,1,93.1,94.14,,98.76,1.019,14.66,98.48,94.17,1.681,5,5,Holo4-35B-A3B (37)
-Claude Fable 5.1,naive,Claude API,Claude (API),API,True,13,39,3,91.89,92.23,0.06218,99.55,0.4061,3.7,100,97.52,,6,11,Fable5.1 agentic nv
-Claude Opus 5.5,naive,Claude API,Claude (API),API,True,13,39,3,91.56,91.89,0.849,99.56,0.4042,3.7,100,98.08,,7,13,Opus5.5 agentic nv
-Gemma4-31B,eng,Gemma,"Open-weight, dense",Mac mini M4 Pro (Metal),True,13,39,1,90.72,93.6,,97.03,1.772,19.75,99.39,95.08,15.19,8,8,Gemma4-31B dense
-Qwen3.6-35B-A3B,eng,Qwen,"Open-weight, MoE",Mac mini M4 Pro (Metal),True,13,117,3,90.69,91.72,0.7331,98.82,0.8329,13.99,96.01,95.3,4.375,9,14,Qwen3.6-35B-A3B
-Holo4-27B,eng,Other VLMs,"Open-weight, dense",Mac mini M4 Pro (Metal),True,13,39,1,90.38,90.96,,99.34,0.6897,10.25,96.15,97.16,10.8,10,15,Holo4-27B
-MiniCPM-V4.7-35B-A3B,eng,Other VLMs,"Open-weight, MoE",Mac mini M4 Pro (Metal),True,13,39,1,88.67,92.14,,96.39,1.664,3.704,99.23,93.89,1.182,11,12,MiniCPM-V4.7-35B-A3B
+Claude Opus 5.5,naive,Claude API,Claude (API),API,True,13,39,3,91.56,91.89,0.849,99.56,0.4042,3.7,100,98.08,,6,12,Opus5.5 agentic nv
+Gemma4-31B,eng,Gemma,"Open-weight, dense",Mac mini M4 Pro (Metal),True,13,39,1,90.72,93.6,,97.03,1.772,19.75,99.39,95.08,15.19,7,8,Gemma4-31B dense
+Qwen3.6-35B-A3B,eng,Qwen,"Open-weight, MoE",Mac mini M4 Pro (Metal),True,13,117,3,90.69,91.72,0.7331,98.82,0.8329,13.99,96.01,95.3,4.375,8,13,Qwen3.6-35B-A3B
+Claude Fable 5.2,naive,Claude API,Claude (API),API,True,13,39,3,90.6,90.92,0,99.56,0.3972,3.7,100,97.23,,9,15,Fable5.2 agentic nv
+Holo4-27B,eng,Other VLMs,"Open-weight, dense",Mac mini M4 Pro (Metal),True,13,39,1,90.38,90.96,,99.34,0.6897,10.25,96.15,97.16,10.8,10,14,Holo4-27B
+MiniCPM-V4.7-35B-A3B,eng,Other VLMs,"Open-weight, MoE",Mac mini M4 Pro (Metal),True,13,39,1,88.67,92.14,,96.39,1.664,3.704,99.23,93.89,1.182,11,11,MiniCPM-V4.7-35B-A3B
 Gemma4-26B-A4B,eng,Gemma,"Open-weight, MoE",Mac mini M4 Pro (Metal),True,13,117,3,87.91,92.56,0.3945,95.07,2.203,25.92,99.15,93.68,3.635,12,10,Gemma4-26B-A4B MoE
 Qwen3VL-30B-A3B,eng,Qwen,"Open-weight, MoE",Mac mini M4 Pro (Metal),True,13,109,3,87.14,94.4,1.684,91.82,3.173,89.47,94.59,89.51,5.109,13,4,Qwen3VL-30B-A3B
 Qwen3VL-32B,eng,Qwen,"Open-weight, dense",Mac mini M4 Pro (Metal),True,13,114,3,86.89,93.82,0.6535,92.17,2.921,54.86,96.1,92.42,8.332,14,7,Qwen3VL-32B

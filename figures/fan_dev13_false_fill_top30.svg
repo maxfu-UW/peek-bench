@@ -8,7 +8,7 @@
 <rect width="648" height="414" fill="#ffffff"/>
 <rect x="0" y="0" width="648" height="31" fill="#0f2a43"/>
 <text x="12.00" y="14.00" font-size="11" fill="#ffffff" text-anchor="start" font-weight="bold">The Fan: false-fill, top 30 arms (Dev-13)</text>
-<text x="12.00" y="25.50" font-size="7.5" fill="#bcd5ea" text-anchor="start">PEEK-Bench beta v0.4 · all 13 dev papers · runs to 2026-10-26 + Claude 11-03 + 3 arms 11-11</text>
+<text x="12.00" y="25.50" font-size="7.5" fill="#bcd5ea" text-anchor="start">PEEK-Bench beta v0.5 · all 13 dev papers · runs to 2026-10-26 + Claude 11-03 &amp; 11-17 + 3 arms 11-11</text>
 <path d="M 286.30 313.20 A 38.00 38.00 0 0 1 361.70 313.20" fill="none" stroke="#dfe5eb" stroke-width="0.6" stroke-dasharray="2 2.5"/>
 <path d="M 224.80 305.37 A 100.00 100.00 0 0 1 423.20 305.37" fill="none" stroke="#dfe5eb" stroke-width="0.6" stroke-dasharray="2 2.5"/>
 <text x="224.80" y="312.87" font-size="7" fill="#8794a1" text-anchor="middle">75%</text>
@@ -19,16 +19,16 @@
 <path d="M 64.89 285.01 A 261.20 261.20 0 0 1 583.11 285.01" fill="none" stroke="#dfe5eb" stroke-width="0.6" stroke-dasharray="2 2.5"/>
 <text x="64.89" y="292.51" font-size="7" fill="#8794a1" text-anchor="middle">10%</text>
 <path d="M 286.55 311.56 L 51.18 271.09 A 276.82 276.82 0 0 1 55.69 249.89 L 287.17 308.65 A 38 38 0 0 0 286.55 311.56 Z" fill="#d9a028" fill-opacity="0.92" stroke="#9a7217" stroke-width="0.7"/>
-<text x="57.14" y="261.28" font-size="8.5" fill="#1d2a35" text-anchor="start" font-weight="bold" transform="rotate(12.00 57.14 261.28)" dy="0.36em">Claude Fable 5.1</text>
+<text x="57.14" y="261.28" font-size="8.5" fill="#1d2a35" text-anchor="start" font-weight="bold" transform="rotate(12.00 57.14 261.28)" dy="0.36em">Claude Opus 5.5</text>
 <text x="49.80" y="259.72" font-size="8.5" fill="#9a7217" text-anchor="end" font-weight="bold" transform="rotate(12.00 49.80 259.72)" dy="0.36em">3.7</text>
 <path d="M 287.27 308.26 L 56.43 247.03 A 276.82 276.82 0 0 1 62.80 226.32 L 288.14 305.41 A 38 38 0 0 0 287.27 308.26 Z" fill="#d9a028" fill-opacity="0.92" stroke="#9a7217" stroke-width="0.7"/>
-<text x="63.23" y="237.79" font-size="8.5" fill="#1d2a35" text-anchor="start" font-weight="bold" transform="rotate(17.10 63.23 237.79)" dy="0.36em">Claude Opus 5.5</text>
+<text x="63.23" y="237.79" font-size="8.5" fill="#1d2a35" text-anchor="start" font-weight="bold" transform="rotate(17.10 63.23 237.79)" dy="0.36em">Claude Fable 5.2</text>
 <text x="56.07" y="235.58" font-size="8.5" fill="#9a7217" text-anchor="end" font-weight="bold" transform="rotate(17.10 56.07 235.58)" dy="0.36em">3.7</text>
 <path d="M 288.28 305.03 L 63.79 223.53 A 276.82 276.82 0 0 1 71.98 203.47 L 289.40 302.28 A 38 38 0 0 0 288.28 305.03 Z" fill="url(#hatch-gold)" stroke="#9a7217" stroke-width="0.7"/>
-<text x="71.39" y="214.93" font-size="8.5" fill="#1d2a35" text-anchor="start" font-weight="bold" transform="rotate(22.20 71.39 214.93)" dy="0.36em" paint-order="stroke" stroke="#f0d089" stroke-width="2.2" stroke-linejoin="round">Claude Fable 5.1 (naive)</text>
+<text x="71.39" y="214.93" font-size="8.5" fill="#1d2a35" text-anchor="start" font-weight="bold" transform="rotate(22.20 71.39 214.93)" dy="0.36em" paint-order="stroke" stroke="#f0d089" stroke-width="2.2" stroke-linejoin="round">Claude Opus 5.5 (naive)</text>
 <text x="64.45" y="212.10" font-size="8.5" fill="#9a7217" text-anchor="end" font-weight="bold" transform="rotate(22.20 64.45 212.10)" dy="0.36em">3.7</text>
 <path d="M 289.57 301.91 L 73.22 200.79 A 276.82 276.82 0 0 1 83.15 181.53 L 290.94 299.27 A 38 38 0 0 0 289.57 301.91 Z" fill="url(#hatch-gold)" stroke="#9a7217" stroke-width="0.7"/>
-<text x="81.55" y="192.89" font-size="8.5" fill="#1d2a35" text-anchor="start" font-weight="bold" transform="rotate(27.29 81.55 192.89)" dy="0.36em" paint-order="stroke" stroke="#f0d089" stroke-width="2.2" stroke-linejoin="round">Claude Opus 5.5 (naive)</text>
+<text x="81.55" y="192.89" font-size="8.5" fill="#1d2a35" text-anchor="start" font-weight="bold" transform="rotate(27.29 81.55 192.89)" dy="0.36em" paint-order="stroke" stroke="#f0d089" stroke-width="2.2" stroke-linejoin="round">Claude Fable 5.2 (naive)</text>
 <text x="74.89" y="189.46" font-size="8.5" fill="#9a7217" text-anchor="end" font-weight="bold" transform="rotate(27.29 74.89 189.46)" dy="0.36em">3.7</text>
 <path d="M 291.14 298.91 L 84.63 178.97 A 276.81 276.81 0 0 1 96.24 160.67 L 292.73 296.40 A 38 38 0 0 0 291.14 298.91 Z" fill="#96522e" fill-opacity="0.92" stroke="#6b3a20" stroke-width="0.7"/>
 <text x="93.63" y="171.85" font-size="8.5" fill="#ffffff" text-anchor="start" font-weight="bold" transform="rotate(32.39 93.63 171.85)" dy="0.36em">MiniCPM-V4.7-35B-A3B</text>

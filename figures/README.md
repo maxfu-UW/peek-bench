@@ -1,3 +1,3 @@
 # Figures
 
-Figures for [PEEK-Bench beta v0.4](../README.md).
+Figures for [PEEK-Bench beta v0.5](../README.md).
