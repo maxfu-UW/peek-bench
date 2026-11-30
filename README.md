@@ -44,6 +44,8 @@ Other Dev-13 fans: [value-aware F1](figures/fan_dev13_value_aware_f1_top30.svg) 
 
 ![Figure 4: Dev-13 speed](figures/fig4_dev13_speed.png)
 
+![Figure 6: Dev-13 naive prompt, row F1 vs value-aware F1](figures/fig6_dev13_naive_rowf1_vs_va.png)
+
 ### Tables
 
 **Top 30 arms by value-aware F1.** Row-F1 rank in brackets. Values are percentages except minutes per run, which
@@ -181,4 +183,4 @@ Full tables: [`villain6_leaderboard.csv`](tables/villain6_leaderboard.csv) (62 a
 - **UTS MAPE:** mean absolute percentage error of UTS over the matched rows.
 - **False-fill:** the share of cells the paper leaves blank that the model fills anyway.
 
-*Commit date and time: 2026-11-22 12:03 PST.*
+*Commit date and time: 2026-11-30 11:48 PST.*
