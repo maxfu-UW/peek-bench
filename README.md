@@ -183,4 +183,4 @@ Full tables: [`villain6_leaderboard.csv`](tables/villain6_leaderboard.csv) (62 a
 - **UTS MAPE:** mean absolute percentage error of UTS over the matched rows.
 - **False-fill:** the share of cells the paper leaves blank that the model fills anyway.
 
-*Commit date and time: 2026-12-20 23:35 PST.*
+*Commit date and time: 2026-12-21 00:17 PST.*
