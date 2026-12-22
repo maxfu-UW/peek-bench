@@ -1,0 +1,28 @@
+model,family,class,eng_arm,naive_arm,ranked,eng_value_aware_f1,naive_value_aware_f1,diff_value_aware_f1,eng_row_f1,naive_row_f1,diff_row_f1,eng_uts_mape_pct,naive_uts_mape_pct,eng_papers,naive_papers
+Nemotron-3.5-Bolt-E4B,Other VLMs,"Open-weight, dense",Bolt-E4B (34),Bolt-E4B NAIVE,False,59.81,28.5,31.3,78.86,33.02,45.84,9.194,6.29,5,6
+Holo4-27B,Other VLMs,"Open-weight, dense",Holo4-27B,Holo4-27B NAIVE,True,84.71,55.35,29.36,85.96,57.03,28.93,1.609,1.999,6,6
+Gemma4-E4B,Gemma,"Open-weight, dense",Gemma4-E4B eng x3,Gemma4-E4B naive x3,True,50.8,27.86,22.94,67.49,32.65,34.83,13.93,11.25,6,6
+Qwen3VL-8B,Qwen,"Open-weight, dense",Qwen3VL-8B (38),Qwen3VL-8B NAIVE (36),True,61.77,39.63,22.14,75.07,58.09,16.97,8.947,19.16,6,6
+GLM-4.6V-Flash,Other VLMs,"Open-weight, dense",GLM-4.6V-Flash,GLM-4.6V NAIVE (v-only),True,54.08,32.77,21.31,66.19,39.69,26.51,8.634,10.3,6,6
+Qwen3.6-35B-A3B,Qwen,"Open-weight, MoE",Qwen3.6-35B-A3B,Qwen3.6-35B NAIVE,True,82.03,62.79,19.24,83.82,68.34,15.48,1.823,6.863,6,6
+Qwen3.8-27B,Qwen,"Open-weight, dense",Qwen3.8-27B,Qwen3.8-27B NAIVE,True,90.3,71.24,19.05,91.05,72.96,18.1,1.327,1.794,6,6
+Gemma4-31B,Gemma,"Open-weight, dense",Gemma4-31B dense,Gemma4-31B NAIVE,True,80.6,61.58,19.01,87.78,66.96,20.82,4.513,5.077,6,6
+Qwen3VL-30B-A3B,Qwen,"Open-weight, MoE",Qwen3VL-30B-A3B,Qwen3VL-30B-A3B NAIVE,True,71.12,52.29,18.83,88.37,82.01,6.36,8.035,19.73,6,6
+Muse Glimmer 30B,Other VLMs,"Open-weight, dense",Muse Glimmer 30B,Muse Glimmer 30B NAIVE,True,73.1,56.06,17.04,78.83,59.51,19.32,4.742,3.899,6,6
+Qwen3.5-9B,Qwen,"Open-weight, dense",Qwen3.5-9B,Qwen3.5-9B NAIVE (v-only),True,65.42,48.67,16.75,67.95,55.43,12.52,2.255,7.568,6,6
+Holo4-35B-A3B,Other VLMs,"Open-weight, MoE",Holo4-35B-A3B (37),Holo4-35B-A3B NAIVE (37),True,84.71,68.26,16.45,87.11,76.36,10.76,2.445,6.248,6,6
+Qwen3.5-4B,Qwen,"Open-weight, dense",Qwen3.5-4B,Qwen3.5-4B NAIVE,True,50.48,34.17,16.32,57.47,36.94,20.52,5.559,8.653,6,6
+Gemma4-26B-A4B,Gemma,"Open-weight, MoE",Gemma4-26B-A4B MoE,Gemma4-26B-A4B NAIVE,True,73.64,59.23,14.41,84.17,70.15,14.02,5.626,8.576,6,6
+MiniCPM-V4.7-35B-A3B,Other VLMs,"Open-weight, MoE",MiniCPM-V4.7-35B-A3B,MiniCPM-V4.7-35B-A3B NAIVE,True,76.34,64.03,12.31,83.86,73.99,9.872,3.994,7.571,6,6
+Nemotron-Omni-30B-A3B,Other VLMs,"Open-weight, MoE",Nemotron-30B-A3B,Nemotron-30B-A3B NAIVE,True,41.95,30.95,11,53.66,37.77,15.89,9.966,15.07,6,6
+MiniCPM-V4.6,Other VLMs,"Open-weight, dense",MiniCPM-V4.6 (38),MiniCPM-V4.6 NAIVE,True,13.02,3.162,9.862,28.69,4.144,24.54,35.94,9.947,6,6
+Claude Fable 5.1,Claude API,Claude (API),Fable5.1 agentic eng-full,Fable5.1 agentic nv,True,90.74,82.43,8.307,91.45,83.16,8.294,0.9513,0.9747,6,6
+Claude Opus 5.5,Claude API,Claude (API),Opus5.5 agentic eng-full,Opus5.5 agentic nv,True,89.77,81.72,8.055,90.48,82.42,8.056,0.9547,0.97,6,6
+Gemma4-12B QAT,Gemma,"Open-weight, dense",Gemma4-12BQAT CUDA,Gemma4-12BQAT CUDA NAIVE,True,69.74,62.42,7.32,80.25,67.97,12.28,5.686,7.765,6,6
+Qwen3VL-32B,Qwen,"Open-weight, dense",Qwen3VL-32B,Qwen3VL-32B NAIVE,True,71.89,68.2,3.694,86.94,77.14,9.804,7.06,5.195,6,6
+Qianfan-OCR,Other VLMs,"Open-weight, dense",Qianfan-OCR (37),Qianfan-OCR NAIVE (38),True,20.11,16.96,3.151,37.44,27.11,10.33,30.3,18.59,6,6
+Ministral-3-8B,Other VLMs,"Open-weight, dense",Ministral-3-8B,Ministral-3-8B NAIVE (v-only),True,54.31,56.92,-2.605,74.41,80.82,-6.411,11.19,13.31,6,6
+Agents-A1-35B,Other VLMs,"Open-weight, MoE",Agents-A1-35B,Agents-A1-35B NAIVE,True,52.58,55.66,-3.089,55.79,58.51,-2.717,4.196,3.125,6,6
+Sage-A1.5,Other VLMs,"Open-weight, MoE",Sage-A1.5 (38),Sage-A1.5 NAIVE,True,51.16,54.75,-3.594,53.37,58.85,-5.479,2.27,3.744,6,6
+lift-9B,Other VLMs,"Open-weight, dense",lift-9B (21),lift-9B NAIVE (34),False,27.73,42.88,-15.15,32.18,53.11,-20.94,4.378,13.56,4,6
+Gemma3-4B (LM Studio),Gemma,"Open-weight, dense",Gemma3-4B A2000 (LMS),Gemma3-4B NAIVE,True,10.37,34.09,-23.72,21.3,59.03,-37.73,43.61,26.19,6,6

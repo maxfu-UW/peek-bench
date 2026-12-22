@@ -1,0 +1,10 @@
+# The curated research dataset and source PDFs are deliberately not published here.
+*.xlsx.orig
+ground_truth/
+**/PEEK2-CF-main-*.xlsx
+*.pdf
+__pycache__/
+__pycache__/
+*.pyc
+# Private corpus whitelist (names the source papers); it lives beside the GT, never in the repo.
+corpus_whitelist.json
