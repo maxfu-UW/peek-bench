@@ -28,7 +28,7 @@ Other Dev-13 fans: [value-aware F1](figures/fan_dev13_value_aware_f1_top30.svg) 
 
 ### Findings
 
-1. **A desktop model and Claude tie at the top.** Qwen3.8-27B reaches 95.73% value-aware F1 and 96.08% row F1 on a Mac mini; Claude Opus 5.6 under the engineered prompt reaches 95.73% and 96.05%. Claude Opus 5.5, Claude Sonnet 5.6 and Claude Fable 5.2 follow at 95.72%, and Claude Haiku 5.5 at 95.6%. Among the VLMs added since Oct 24, Holo4-35B-A3B reaches 93.1% at 1.7 min per run (Fig. 1).
+1. **A desktop model and Claude tie at the top.** Qwen3.8-27B reaches 95.73% value-aware F1 and 96.08% row F1 on a Mac mini; Claude Opus 5.6 under the engineered prompt reaches 95.73% and 96.05%. Claude Opus 5.5, Claude Sonnet 5.6 and Claude Fable 5.2 reach 95.72%; all five tie at 95.7%. Claude Haiku 5.5 follows at 95.6%. Among the VLMs added since Oct 24, Holo4-35B-A3B reaches 93.1% at 1.7 min per run (Fig. 1).
 2. **Claude makes the fewest value errors and rarely fills blanks.** Its 10 arms (Claude Opus 5.6, Claude Opus 5.5, Claude Sonnet 5.6, Claude Fable 5.2 and Claude Haiku 5.5, both prompts) have UTS MAPE 0.37–0.43% and false-fill 1.2–3.7%; the five open-weight arms with the highest value-aware F1 fill 14–20% of blank cells. Ranking by value-aware F1 instead of row F1 moves Qwen3VL-30B-A3B from #8 to #19.
 3. **The engineered prompt wins 24 of 28 pairs, Claude included.** Open-weight models gain a median +8.5 points of row F1; Claude Opus 5.6 +5.2; Claude Sonnet 5.6 +4.7; Claude Haiku 5.5 +4.4; Claude Fable 5.2 +3.8; Claude Opus 5.5 +3.7. Only the engineered prompt carries the scope notes of CF-P11 and CF-P18. Without those two papers the open-weight median is +3.4 (18 of 23 pairs still favour the engineered prompt), while the Claude gains are smaller (Claude Opus 5.6 +1.6; Claude Sonnet 5.6 +1.1; Claude Haiku 5.5 +0.5; Claude Fable 5.2 0.0; Claude Opus 5.5 −0.1). Value-aware F1 gives the same sign in 27 of 28 pairs. The link to accuracy is weak: Spearman ρ = −0.37 (p = 0.05) against the two-prompt mean F1 (Fig. 2 shows the 17 pairs among the models in the top 30 arms).
 4. **Six villain papers carry the differences.** The top 30 arms average 99.2% row F1 on the other seven papers and 82.7% on the villain papers, where single scores range from 15 to 100% (Fig. 3). The Villain-6 section scores these papers on their own.
@@ -124,7 +124,7 @@ Other Villain-6 fan: [row F1](figures/fan_villain6_row_f1_top30.svg)
 
 ### Findings
 
-1. **Claude Opus 5.6, Claude Opus 5.5, Claude Sonnet 5.6 and Claude Fable 5.2 tie at the top.** They reach 90.74% value-aware F1 (91.5% row F1). The next three arms are Claude Haiku 5.5 at 90.73%, Qwen3.8-27B at 90.3% and Qwen3.6-35B-A3B Q8_0 at 86.8% (Fig. 5).
+1. **Claude Opus 5.6, Claude Opus 5.5, Claude Sonnet 5.6, Claude Fable 5.2 and Claude Haiku 5.5 tie at the top.** They reach 90.73–90.74% value-aware F1 (91.5% row F1). The next three arms are Qwen3.8-27B at 90.3%, Qwen3.6-35B-A3B Q8_0 at 86.8% and Holo4-27B at 85.9% (Fig. 5).
 2. **Claude keeps its values; two Qwen3-VL models lose 15–17 points to UTS errors.** The 10 Claude arms stay within 0.8 points of their row F1 (UTS MAPE 0.88–1.03%). Qwen3VL-30B-A3B and Qwen3VL-32B lose 17.3 and 15.1 points (UTS MAPE 8.0 and 7.1%).
 3. **The engineered prompt wins 24 of 28 pairs on value-aware F1.** The 4 strongest open-weight models gain +16.4 to +30.5 points; Claude Opus 5.6 +10.8; Claude Sonnet 5.6 +10.0; Claude Haiku 5.5 +9.8; Claude Fable 5.2 +8.2; Claude Opus 5.5 +8.1. Both scope-note papers are villain papers: on the other four, Claude Opus 5.6 reads +4.0; Claude Sonnet 5.6 reads +2.8; Claude Haiku 5.5 reads +1.7; Claude Fable 5.2 reads 0.0; Claude Opus 5.5 reads −0.2.
 
@@ -183,4 +183,4 @@ Full tables: [`villain6_leaderboard.csv`](tables/villain6_leaderboard.csv) (68 a
 - **UTS MAPE:** mean absolute percentage error of UTS over the matched rows.
 - **False-fill:** the share of cells the paper leaves blank that the model fills anyway.
 
-*Commit date and time: 2026-12-22 00:06 PST.*
+*Commit date and time: 2026-12-22 09:48 PST.*
