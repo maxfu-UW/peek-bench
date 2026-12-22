@@ -20,6 +20,8 @@ Qwen3VL-30B-A3B,Qwen,"Open-weight, MoE",Qwen3VL-30B-A3B,Qwen3VL-30B-A3B NAIVE,Tr
 Holo4-35B-A3B,Other VLMs,"Open-weight, MoE",Holo4-35B-A3B (37),Holo4-35B-A3B NAIVE (37),True,93.1,84.5,8.606,94.14,87.99,6.146,91.07,1.019,2.619,13,13,"open-weight, mean F1 >= 90"
 Gemma4-12B QAT,Gemma,"Open-weight, dense",Gemma4-12BQAT CUDA,Gemma4-12BQAT CUDA NAIVE,True,86.3,82.83,3.471,91.17,85.41,5.765,88.29,2.278,3.235,13,13,"open-weight, mean F1 80-90"
 MiniCPM-V4.7-35B-A3B,Other VLMs,"Open-weight, MoE",MiniCPM-V4.7-35B-A3B,MiniCPM-V4.7-35B-A3B NAIVE,True,89.55,83.23,6.318,93.04,87.83,5.21,90.43,1.664,3.154,13,13,"open-weight, mean F1 >= 90"
+Claude Opus 5.6,Claude API,Claude (API),Opus5.6 agentic eng-full,Opus5.6 agentic nv,True,95.73,90.72,5.006,96.05,90.89,5.162,93.47,0.3925,0.3683,13,13,Claude
+Claude Sonnet 5.6,Claude API,Claude (API),Sonnet5.6 agentic eng-full,Sonnet5.6 agentic nv,True,95.72,91.09,4.636,96.05,91.35,4.705,93.7,0.3856,0.3906,13,13,Claude
 Claude Fable 5.2,Claude API,Claude (API),Fable5.2 agentic eng-full,Fable5.2 agentic nv,True,95.72,91.93,3.79,96.05,92.26,3.792,94.16,0.3939,0.3972,13,13,Claude
 Claude Opus 5.5,Claude API,Claude (API),Opus5.5 agentic eng-full,Opus5.5 agentic nv,True,95.72,92.01,3.718,96.05,92.34,3.718,94.19,0.3978,0.4042,13,13,Claude
 Nemotron-Omni-30B-A3B,Other VLMs,"Open-weight, MoE",Nemotron-30B-A3B,Nemotron-30B-A3B NAIVE,True,66.73,65.27,1.459,72.22,68.88,3.344,70.55,4.229,5.938,13,13,"open-weight, mean F1 < 80"

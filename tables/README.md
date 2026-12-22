@@ -1,3 +1,3 @@
 # Tables
 
-Tables for [PEEK-Bench beta v0.5](../README.md), as CSV.
+Tables for [PEEK-Bench beta v0.6](../README.md), as CSV.
